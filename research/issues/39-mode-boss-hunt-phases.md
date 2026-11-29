@@ -37,7 +37,7 @@ Each capture is a **region dump** (~2 s). Add a full scan only if candidates fal
 
 ## Phase B — Boss identity hunt (all bosses)
 
-**Goal:** identify a runtime slot/value for the active boss. Boss identity is omitted from the status line until validated; it must never be inferred from map.
+**Goal:** identify runtime boss identity where possible. For display, `Fighting {Boss}` may be derived from a confirmed 1:1 `+0xB238` map→boss lookup (#40). Runtime identity remains useful for validation/future-proofing; unknown/unmapped map hashes still omit boss text.
 
 **Why unresolved:** one boss run (Theater, user reported Stalker) produced no boss identity hash/enum in region dumps or the 5,007 MB full scan. 117 boss-specific hash candidates decoded only map hash `infected-theater` (`+0xB238`). `+0x1530..+0x1548` is rolling encounter history.
 
@@ -45,7 +45,7 @@ Each capture is a **region dump** (~2 s). Add a full scan only if candidates fal
 | Capture | Boss | Map | Evidence needed | Status |
 |---|---|---|---|---|
 | B1 | Arcade Bloater | Arcade | region start + full scan + score | TODO |
-| B2 | Theater Infestation | Theater | region start + full scan + score | TODO (captured; identity unresolved, user reported Stalker) |
+| B2 | Stalker | Theater / infected-theater | region start + full scan + score | MAP HASH CONFIRMED (`728547A3A517790D`); runtime identity unresolved |
 | B3 | Resort Farm Rattler Captain | Resort Farm | region start + full scan + score | TODO |
 | B4 | Garage Bloater | Garage | region start + full scan + score | TODO |
 | B5 | Stripmall Seraphite Elite | Stripmall | region start + full scan + score | TODO |
@@ -62,7 +62,7 @@ Each capture is a **region dump** (~2 s). Add a full scan only if candidates fal
 
 ### Per-boss tracking
 - [ ] #25 Arcade Bloater
-- [ ] #26 Theater Infestation
+- [ ] #26 Theater - Stalker
 - [ ] #27 Resort Farm Rattler Captain
 - [ ] #28 Garage Bloater
 - [ ] #29 Stripmall Seraphite Elite

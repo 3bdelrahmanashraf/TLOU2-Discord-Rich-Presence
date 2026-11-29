@@ -59,12 +59,12 @@ Related: #2, #3, #4, #5, #6, #39 (phase tracking), and individual No Return issu
 | TV Station | Encounter area | `nr-tv-station` | TODO | TODO | TODO | Fallback `tlou2` |
 | Ellie Hideout (Movie Theater maintenance room) | Hideout | `hideout-ellie` | partial | TODO | TODO | Hub `+0x58` = `8B579F47592E5421` `t2r-theater-hub` (Ellie-aligned) |
 | Abby Hideout (Abandoned Aquarium 2nd floor) | Hideout | `hideout-abby` | partial | TODO | TODO | Hub `+0x58` = `453772ACDC7E118F` `t2r-aquarium-hub` (Abby-aligned) |
-| Arcade Bloater | Boss | `nr-boss-arcade` | TODO | TODO | TODO | Boss identity unresolved; see #25 #39 |
-| Theater Infestation | Boss | `nr-boss-theater` | partial | TODO | TODO | Map hash `728547A3A517790D` = `infected-theater`; user reported Stalker, no runtime boss identity slot; see #26 #39 |
-| Resort Farm Rattler Captain | Boss | `nr-boss-resort-farm` | TODO | TODO | TODO | Boss identity unresolved; see #27 #39 |
-| Garage Bloater | Boss | `nr-boss-garage` | TODO | TODO | TODO | Boss identity unresolved; see #28 #39 |
-| Stripmall Seraphite Elite | Boss | `nr-boss-stripmall` | TODO | TODO | TODO | Boss identity unresolved; see #29 #39 |
-| Hospital Basement Rat King | Boss | `nr-boss-hospital-basement` | TODO | TODO | TODO | Boss identity unresolved; see #30 #39 |
+| Arcade (Bloater) | Boss | `nr-boss-arcade` | TODO | TODO | TODO | Boss name confirmed by user; map hash TBD; see #25 #40 |
+| Theater (Stalker) | Boss | `nr-boss-theater` | partial | TODO | TODO | Map hash `728547A3A517790D` = `infected-theater`; boss name confirmed by user; see #26 #40 |
+| Resort Farm (Rattler Captain) | Boss | `nr-boss-resort-farm` | TODO | TODO | TODO | Boss name confirmed by user; map hash TBD; see #27 #40 |
+| Garage (Bloater) | Boss | `nr-boss-garage` | TODO | TODO | TODO | Boss name confirmed by user; map hash TBD; see #28 #40 |
+| Stripmall (Seraphite Elite) | Boss | `nr-boss-stripmall` | TODO | TODO | TODO | Boss name confirmed by user; map hash TBD; see #29 #40 |
+| Hospital Basement (Rat King) | Boss | `nr-boss-hospital-basement` | TODO | TODO | TODO | Boss name confirmed by user; map hash TBD; see #30 #40 |
 
 ## Rules
 - Large image hover shows location name.
