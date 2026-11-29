@@ -12,8 +12,23 @@ Related: #2, #3, #4, #5, #6, #39 (phase tracking), and individual No Return issu
 ## Planned status line (updated 2026-11-29)
 - Line 1: `Playing as "{character}"`
 - Line 2: `{location} · {mode} · {score}` (omit unknown parts)
-- Large hover: location name. Small hover: character name.
+- **Large image = map/location** (Discord asset key per map/boss). Large hover = location name.
+- Small image = character. Small hover = character name.
 - **Kills removed.** **`Fighting {Boss}` removed** — no runtime boss identity slot found; do not infer from map.
+
+## Runtime map identity (confirmed slot `+0xB238`)
+`+0xB238` holds FNV1a of the current map name. It is constant within a map, changes across maps, and persists at the results screen. Use it as the large-image selector once mapped.
+
+| Map (display) | Hash | Decoded | Large-image key | Discord asset | Notes |
+|---|---|---|---|---:|---|
+| Jackson | `EBF58F494A7501A6` | `jackson` | `nr-jackson` | TODO | |
+| Hospital | `B54C5D3E3853F133` | `hospital` (variant) | `nr-hospital` | TODO | |
+| Logging Camp | `ECC71E9F8DA61CF0` | `logging-camp` (variant) | `nr-logging-camp` | TODO | |
+| Streets | `29EF30DB2D305A17` | user ground truth | `nr-streets` | TODO | Hash not decoded from strings |
+| Shipping Yard | `3DEE6CB26FC774FF` | user ground truth | `nr-shipping-yard` | TODO | Hash not decoded from strings |
+| Theater / infected-theater | `728547A3A517790D` | `infected-theater` | `nr-boss-theater` (TBD) | TODO | Boss map; user reported Stalker, identity unresolved |
+
+**Rule:** every new map encounter must record: map name, hash, dump label, decoded string (or "undecoded"), and planned large-image key.
 
 ## Checklist
 | Location | Type | Planned asset key | Data ID | Discord asset | Runtime | Notes |
