@@ -468,3 +468,23 @@ strings in `.rdata` around file offset `0x2b24208`-`0x2b247b8` with
 - Still open: boss identity, boss score record, confirmation that `+0x1978`
   maps 0=Assault / 1=Hunted / 2=Capture / 3=boss-or-Holdout. Next: `in boss`
   cue -> fast region dump + full ~7 min process scan.
+
+## 2026-11-29: fifth encounter (Assault, immediately before boss) - `+0x1978` REJECTED
+- `region_abby_assault2_live.txt`, user reported "in assault mode now, this is
+  the one before the boss". Operator/hub unchanged (`+0x40`, `+0x58`).
+- DECISIVE NEGATIVE RESULT: `+0x1978` = 3 during THIS Assault live, but the
+  first Assault live was 0. Therefore `+0x1978` is NOT a mode index. Reject.
+  It tracks encounter progress instead: it matches completed-encounter counter
+  `+0x19D8` minus one from Hunted #1's score screen onward (0,1,1,1,2,2,3,3),
+  so it is a results-array index / depth, not a mode name.
+- `+0x1540` = `EAEDB7187C4E95B5` here, different from the first Assault's
+  `4BADAE4504FDE494`; confirms it is a random per-encounter id, not a mode.
+- `+0x19D8` low = 4 (unchanged from Capture score). Score array slots and
+  component records still hold the four completed encounters unchanged; none
+  reset on returning to the hub or starting encounter 5.
+- Active mode pointer and boss identity remain UNRESOLVED. Do not use any
+  mode field in the shipped resolver until the boss full scan provides an
+  independently decoded slot.
+- Next: capture this Assault's score screen (expect score array `+0x6FD8`
+  and a fifth component record at `+0x2AB0`), then `in boss` -> fast region
+  dump + full ~7 min process scan.
