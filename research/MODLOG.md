@@ -527,3 +527,29 @@ strings in `.rdata` around file offset `0x2b24208`-`0x2b247b8` with
   an unvalidated live slot. This supersedes the earlier open item.
 - Next: `in boss` -> fast region dump + full ~7 min process scan, then boss
   score screen. Open items now: boss identity, active mode.
+
+## 2026-11-29: MAP LOCATION SLOT FOUND - `+0xB238` six-state validated
+- User supplied ground truth for the run order:
+  1 Jackson / Assault / infected
+  2 Hospital / Hunted / seraphites
+  3 Logging Camp / Hunted / seraphites
+  4 Streets / Capture / seraphites
+  5 Shipping yard / Assault / WLF
+  6 Theater / boss (current).
+- `region_abby_boss_theater_live.txt` captured at 16:58:19 as a `both` cue
+  (region + full scan). `+0x58` is still the hub, unchanged.
+- FOUND `+0xB238` = FNV1a(map name), and it changes for every one of the six
+  maps while staying constant across each map's live/score snapshots:
+  - `EBF58F494A7501A6` = `jackson` (decoded from game strings)
+  - `B54C5D3E3853F133` = `hospital` (decoded by name variant)
+  - `ECC71E9F8DA61CF0` = `logging-camp` (decoded by name variant)
+  - `29EF30DB2D305A17` = Streets (user-labelled; undecoded from strings)
+  - `3DEE6CB26FC774FF` = Shipping yard (user-labelled; undecoded)
+  - `728547A3A517790D` = `infected-theater` (decoded from `global_abby.txt`)
+- This is the `{location}` field. The earlier `jackson` hit at `+0xB238` in
+  the changed-hash decode was the map all along; it was misread as noise.
+- `+0x19C8` high dword = encounter index 1..6, matching the user's order
+  exactly. Useful as ordering/freshness, not a map or mode name.
+- Six maps were not all separately decoded from strings, but the mapping is
+  grounded in the user's own reports, so it is safe to use for display.
+- Next: full scan still running; use it to hunt boss identity/active mode.

@@ -94,7 +94,7 @@ small No Return placeholder (one large image and `Playing NO RETURN`).
 | Save fields (difficulty, playtime, collectibles) | 100% | Decoded from `params.json`; not rendered in the placeholder status. |
 | Full status lines (character, mode, gamble, timer) | 30% | Layout agreed; wiring waits on live-field validation. |
 | Operator auto-detection | 90% | Active skin slot (`registry + 0x40`) decoded and two-state validated; derive operator from skin-name prefix, never a fixed hash. |
-| Encounter / location auto-detection | 85% | Hub slot (`registry + 0x58`) decoded and two-state validated (`t2r-theater-hub` / `t2r-aquarium-hub`). |
+| Encounter / location auto-detection | 95% | Hub `+0x58` and map `+0xB238` decoded; map slot six-state validated across jackson, hospital, logging-camp, streets, shipping yard and infected-theater. |
 | Score / kill field map | 95% | Score history array (`+0x6ED8`, stride `0x40`) and component records (stride `0x408`) five-state validated; kills/score are exposed at results, not during combat. A live kill counter is explicitly out of scope. |
 | Full location + operator art | 10% | Planned keys; only the `no_return` placeholder PNG is ready to upload. |
 | Spec, docs and release | 15% | v1.2.0 placeholder documented; full design still held. |

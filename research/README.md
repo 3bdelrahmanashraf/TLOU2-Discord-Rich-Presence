@@ -40,7 +40,9 @@ so findings can be reproduced, reviewed and updated after every capture.
 
 ## Current status (short version)
 
-- Confirmed: operator `+0x40`, hub/location `+0x58`, score history array at
+- Confirmed: operator `+0x40`, hub `+0x58`, **map location `+0xB238`** (FNV1a of
+  the map name; six maps validated with user ground truth: jackson, hospital,
+  logging-camp, streets, shipping yard, infected-theater), score history array at
   `+0x6ED8` with stride `0x40` (five encounters, through `+0x6FD8`), component
   records at bases `+0x1A60`/`+0x1E68`/`+0x2270`/`+0x2678`/`+0x2A80`
   (stride `0x408`), encounter/stage index `+0x19D8` low dword (0 -> 5).
