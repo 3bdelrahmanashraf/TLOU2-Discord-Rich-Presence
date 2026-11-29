@@ -553,3 +553,35 @@ strings in `.rdata` around file offset `0x2b24208`-`0x2b247b8` with
 - Six maps were not all separately decoded from strings, but the mapping is
   grounded in the user's own reports, so it is safe to use for display.
 - Next: full scan still running; use it to hunt boss identity/active mode.
+
+## 2026-11-29: RUN COMPLETE - boss score + full scan, boss identity UNRESOLVED
+- `region_abby_boss_theater_score.txt` and `nr_abby_boss_theater_live.txt`
+  captured. Full scan cue finished `OK region=0 scan=0` at 17:03:08, 105,350
+  hits over 5,007 MB. User report: Theater / Boss / **Stalker**, completion
+  200, time 1 min 12 sec (72 s) for 100, damage 0 for 100, accuracy 91,
+  headshots 3 (15), difficulty 1.50x, map +0.50x, total score 506,
+  multiplier 2.00x (1.50 + 0.50), encounter total 1012 (506 × 2.00), grade S.
+- Score array confirmed to index 5: `+0x7018` high f32 506, low f32 1012.
+  Six-state validated: 426/1065, 311/528, 368/607, 427/640, 454/681, 506/1012.
+  `+0x7058` and later are 0.
+- Component record idx5 at `+0x2E88` = 72 (the reported 1:12 in seconds),
+  damage `+0x2EC8` = 0. Stride 0x408 confirmed across six records.
+- Map slot `+0x00B238` = `728547A3A517790D` (`infected-theater`) at BOTH boss
+  live and boss score; it does not clear at the results screen. (An earlier
+  apparent 0 was a lookup-key bug: keys are 6-char, not 7-char.)
+- Progress at final screen: `+0x1978` = 4, `+0x19C8` high = 6, `+0x19D8` low = 5.
+- BOSS IDENTITY: NOT FOUND. `find_boss_hash.py` checked stalker/boss-name FNV1a
+  variants in all three boss dumps: no hits. `decode_boss_hashes.py` brute-forced
+  117 boss-specific hash values against 1,033,262 game strings: only
+  `infected-theater` at `+0xB238` decoded. The full scan contains boss-related
+  *strings* (`PAK:t2r-assault-theater-fight-boss-audio`,
+  `PAK:t2r-rogue-boss-const-ingame`, `EXE:no-return-boss-health`) but no boss
+  identity hash. The `+0x1530`..`+0x1548` hash cluster is a rolling encounter
+  history, not a mode/boss slot (Hunted's old `+0x1540` hash reappeared at
+  `+0x1548` during boss).
+- User ground truth boss = Stalker, but with no runtime slot the resolver must
+  omit `Fighting {Boss}` rather than infer it from the map. `Fighting Theater
+  Infestation` in issue #26 is a wiki name, not a decoded runtime value.
+- ACTIVE MODE remains unresolved too. Run capture is complete; next step is
+  issue #4 profile/spec with confirmed fields only and explicit omissions,
+  unless the user wants another run to hunt mode/boss.

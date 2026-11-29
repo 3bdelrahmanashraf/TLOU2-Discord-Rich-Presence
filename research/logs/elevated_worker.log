@@ -15,3 +15,9 @@
 2026-11-29 15:37:09  cue abby_hunted2_live mode=region -> OK region=0
 2026-11-29 15:43:01  cue abby_hunted3_score mode=region -> OK region=0
 2026-11-29 15:51:30  cue abby_capture_live mode=region -> OK region=0
+2026-11-29 15:56:59  cue abby_capture_score mode=region -> OK region=0
+2026-11-29 16:01:23  cue abby_assault2_live mode=region -> OK region=0
+2026-11-29 16:03:26  cue abby_assault2_wave1_6kills mode=region -> OK region=0
+2026-11-29 16:10:14  cue abby_assault2_score mode=region -> OK region=0
+2026-11-29 17:03:08  cue abby_boss_theater_live mode=both -> OK region=0 scan=0
+2026-11-29 17:03:38  cue abby_boss_theater_score mode=region -> OK region=0

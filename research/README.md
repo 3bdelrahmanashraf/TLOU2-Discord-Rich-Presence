@@ -43,8 +43,8 @@ so findings can be reproduced, reviewed and updated after every capture.
 - Confirmed: operator `+0x40`, hub `+0x58`, **map location `+0xB238`** (FNV1a of
   the map name; six maps validated with user ground truth: jackson, hospital,
   logging-camp, streets, shipping yard, infected-theater), score history array at
-  `+0x6ED8` with stride `0x40` (five encounters, through `+0x6FD8`), component
-  records at bases `+0x1A60`/`+0x1E68`/`+0x2270`/`+0x2678`/`+0x2A80`
+  `+0x6ED8` with stride `0x40` (six encounters, through `+0x7018`), component
+  records at bases `+0x1A60`/`+0x1E68`/`+0x2270`/`+0x2678`/`+0x2A80`/`+0x2E88`
   (stride `0x408`), encounter/stage index `+0x19D8` low dword (0 -> 5).
 - Rejected: the 12/13-slot mode track as live mode, `+0xF238` as kills,
   `+0x3698` as melee kills, `+0x6ED8` as the only/current score slot,
@@ -55,8 +55,11 @@ so findings can be reproduced, reviewed and updated after every capture.
 - Out of scope by user decision: a live in-combat kill counter. Do not spend
   further captures on it; kills may only come from validated post-encounter
   component records.
-- Open: active-mode pointer and boss identity. Until validated, the resolver
-  must omit those parts of the status line.
+- Open: active-mode pointer and boss identity. The full boss-process scan
+  (105,350 hits) and 117 decoded hash candidates found only the map hash; the
+  user reported the boss as Stalker, but there is no runtime slot for it, so
+  `Fighting {Boss}` must be omitted rather than inferred from the map.
+  Until validated, the resolver must omit those parts of the status line.
 
 See `MODLOG.md` for the full evidence and exact offsets.
 

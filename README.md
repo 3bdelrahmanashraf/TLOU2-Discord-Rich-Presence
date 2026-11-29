@@ -65,7 +65,7 @@ small No Return placeholder (one large image and `Playing NO RETURN`).
 | Story mode (v1.1.0) | Shipped | 100% | Released build |
 | No Return placeholder (v1.2.0) | Shipped | 100% | [#6](https://github.com/3bdelrahmanashraf/tlou2-discord-rich-presence/issues/6) |
 | Universal No Return plan | Drafted | 40% | [#2](https://github.com/3bdelrahmanashraf/tlou2-discord-rich-presence/issues/2) |
-| Current-build snapshot capture | In progress | 85% | [#3](https://github.com/3bdelrahmanashraf/tlou2-discord-rich-presence/issues/3) |
+| Current-build snapshot capture | Complete | 100% | [#3](https://github.com/3bdelrahmanashraf/tlou2-discord-rich-presence/issues/3) |
 | Current-build profile & validation | Not started | 10% | [#4](https://github.com/3bdelrahmanashraf/tlou2-discord-rich-presence/issues/4) |
 | Memory resolver implementation | Not started | 0% | [#5](https://github.com/3bdelrahmanashraf/tlou2-discord-rich-presence/issues/5) |
 | Status, art, docs & release | Placeholder shipped; full support pending | 15% | [#6](https://github.com/3bdelrahmanashraf/tlou2-discord-rich-presence/issues/6) |
@@ -92,10 +92,10 @@ small No Return placeholder (one large image and `Playing NO RETURN`).
 | Save mode flag (`params.json` trailing struct) | 100% | Bytes 4-5 `00 80` = No Return, `00 00` = Story; detection is automatic. |
 | Placeholder presence + large art | 100% | `Playing NO RETURN` and the `no_return` large image; no small image, state line or timer. |
 | Save fields (difficulty, playtime, collectibles) | 100% | Decoded from `params.json`; not rendered in the placeholder status. |
-| Full status lines (character, mode, gamble, timer) | 30% | Layout agreed; wiring waits on live-field validation. |
+| Full status lines (character, mode, gamble, timer) | 50% | Layout agreed; operator, map, score and post-encounter kills validated. Mode and boss identity remain unvalidated and are omitted. |
 | Operator auto-detection | 90% | Active skin slot (`registry + 0x40`) decoded and two-state validated; derive operator from skin-name prefix, never a fixed hash. |
 | Encounter / location auto-detection | 95% | Hub `+0x58` and map `+0xB238` decoded; map slot six-state validated across jackson, hospital, logging-camp, streets, shipping yard and infected-theater. |
-| Score / kill field map | 95% | Score history array (`+0x6ED8`, stride `0x40`) and component records (stride `0x408`) five-state validated; kills/score are exposed at results, not during combat. A live kill counter is explicitly out of scope. |
+| Score / kill field map | 100% | Score history array (`+0x6ED8`, stride `0x40`) and component records (stride `0x408`) six-state validated through the boss; kills/score are exposed at results, not during combat. A live kill counter is explicitly out of scope. |
 | Full location + operator art | 10% | Planned keys; only the `no_return` placeholder PNG is ready to upload. |
 | Spec, docs and release | 15% | v1.2.0 placeholder documented; full design still held. |
 
@@ -471,17 +471,24 @@ and target values.
   derived from the skin-name prefix, but no single hash is safe to hardcode.
 - Confirmed that the script-native getter slots all point at one VM trampoline,
   so raw region snapshots are the practical way to finish the live slots.
+- Found the live **map location** slot at registry `+0xB238` (FNV1a of the map
+  name). Six maps were validated against the user's run order: jackson,
+  hospital, logging-camp, streets, shipping yard and infected-theater.
+- Completed all six encounters, including the boss. Score array and component
+  records are six-state validated through `506 / 1012` and 72 s at the boss.
 
 ### What's missing
 
 - Automatic operator detection: the active skin slot is decoded, but the
   skin-name prefix map and the implementation are not finished.
-- Automatic encounter / location and mode detection, including boss encounters.
+- Automatic **mode** detection and boss identity. Location detection is done via
+  `+0xB238`; no runtime slot has been found for active mode or boss identity, so
+  both are omitted rather than guessed.
 - The full status lines beyond the v1.2.0 placeholder: `Playing as "{character}"`,
   the `{location} · {mode} · {kills} · {score}` line, and the location hover on
   the large image. v1.2.0 renders only `Playing NO RETURN`.
 - Score and post-encounter kills: the score array and component records are
-  five-state validated and appear at results. A live in-combat kill counter is
+  six-state validated and appear at results. A live in-combat kill counter is
   explicitly out of scope, so Hunted's `7 kills` and Assault's `kills 2/6`
   remain design text, not working output.
 - Full No Return artwork: a large image per location/boss and a small operator
@@ -492,19 +499,20 @@ and target values.
 
 ### What's needed next
 
-1. Run the elevated raw-region dumper in fresh Ellie and Abby runs - the
-   operator cannot be swapped on the same planning board - and diff `+0x40`
-   plus the unknown state offsets.
-2. Take region snapshots at encounter start, after N kills, and in each mode
-   (Hunted, Assault, Capture, Holdout and a boss) to tie the decoded score/kill
-   fields to stable live slots.
+1. Capture is complete (#3): fresh Ellie/Abby runs, all six encounters, every
+   score screen, the boss region dump and a full 5,007 MB process scan are
+   archived in [`research/`](research/README.md).
+2. Write the current-build profile/spec (#4) from confirmed fields only:
+   operator `+0x40`, map `+0xB238`, score array `+0x6ED8` stride `0x40`,
+   component records stride `0x408`, progress indexes. Mode and boss stay
+   explicitly unknown.
 3. Map active skin hashes to the 12 operators by prefix; keep the guarded
    fallbacks so a missed read never blanks the status.
 4. Approve the status templates and asset-key naming above, then upload the
-   images.
-5. Implement the full live fields behind the guarded read path, document them
-   and agree the next version. The planned full design is unchanged and still
-   needed; v1.2.0 is only the small placeholder step, not a replacement.
+   images (`no_return` is still pending).
+5. Implement the full live fields behind the guarded read path (#5), document
+   them and agree the next version. Only a new capture can revisit mode/boss
+   identity; inference from the map is not allowed.
 
 ---
 
