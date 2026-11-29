@@ -41,17 +41,20 @@ so findings can be reproduced, reviewed and updated after every capture.
 ## Current status (short version)
 
 - Confirmed: operator `+0x40`, hub/location `+0x58`, score history array at
-  `+0x6ED8` with stride `0x40` (four encounters, through `+0x6F98`), component
-  records at bases `+0x1A60`/`+0x1E68`/`+0x2270`/`+0x2678` (stride `0x408`),
-  encounter/stage index `+0x19D8` low dword (0 -> 5 across the run).
+  `+0x6ED8` with stride `0x40` (five encounters, through `+0x6FD8`), component
+  records at bases `+0x1A60`/`+0x1E68`/`+0x2270`/`+0x2678`/`+0x2A80`
+  (stride `0x408`), encounter/stage index `+0x19D8` low dword (0 -> 5).
 - Rejected: the 12/13-slot mode track as live mode, `+0xF238` as kills,
   `+0x3698` as melee kills, `+0x6ED8` as the only/current score slot,
   `+0x1540`'s per-encounter hashes as mode.
 - Rejected as mode: `+0x1978` (the first Assault read 0 but the pre-boss
   Assault read 3; it tracks encounter progress, not mode), and `+0x1540`
   (changes per encounter even for the same mode).
-- Open: active-mode pointer, boss identity, live in-combat kill counter.
-  Until validated, the resolver must omit those parts of the status line.
+- Out of scope by user decision: a live in-combat kill counter. Do not spend
+  further captures on it; kills may only come from validated post-encounter
+  component records.
+- Open: active-mode pointer and boss identity. Until validated, the resolver
+  must omit those parts of the status line.
 
 See `MODLOG.md` for the full evidence and exact offsets.
 

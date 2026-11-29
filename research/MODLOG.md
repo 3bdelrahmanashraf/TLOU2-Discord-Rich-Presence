@@ -506,3 +506,24 @@ strings in `.rdata` around file offset `0x2b24208`-`0x2b247b8` with
   known 6-kill state. Live in-combat kills are NOT in the registry region.
   The boss full-process scan is now the only route to that field too.
 - Next: this Assault's score screen, then `in boss` region dump + full scan.
+
+## 2026-11-29: fifth score screen - score array index 4 CONFIRMED; live kills DROPPED
+- `region_abby_assault2_score.txt`, user report: completion 100, time 3 min 55
+  sec (235 s) for 89, damage taken none for 100, accuracy 60, no ally 20,
+  start in combat 20, gambit complete 20, stun 10, stealth kills 5, melee
+  kills 20, headshots 20, total score 454, multiplier 1.50x, encounter total
+  681 (454 * 1.50 = 681), grade S.
+- Score array confirmed to index 4: `+0x6FD8` high f32 454, low f32 681.
+  Five-state validated: 426/1065, 311/528, 368/607, 427/640, 454/681.
+  `+0x7018` and later are 0.
+- Component record idx4 at base `+0x2A80`: 235 = the reported 3 min 55 sec in
+  seconds; `+0x2A90` f32 89 = time score; `+0x2AD0` f32 100 = no-damage bonus.
+  Damage `+0x2AC0` = 0. Stride 0x408 confirmed across five records.
+- Progress slots at this screen: `+0x1978` = 4, `+0x19D8` low = 5.
+- SCOPE DECISION (user): "we can forget about live kills forever, we don't
+  need it". Stop hunting a live in-combat kill counter entirely. The boss
+  full-process scan is now only for boss identity and active mode. Any kills
+  text must come from validated post-encounter component records, never from
+  an unvalidated live slot. This supersedes the earlier open item.
+- Next: `in boss` -> fast region dump + full ~7 min process scan, then boss
+  score screen. Open items now: boss identity, active mode.

@@ -95,7 +95,7 @@ small No Return placeholder (one large image and `Playing NO RETURN`).
 | Full status lines (character, mode, gamble, timer) | 30% | Layout agreed; wiring waits on live-field validation. |
 | Operator auto-detection | 90% | Active skin slot (`registry + 0x40`) decoded and two-state validated; derive operator from skin-name prefix, never a fixed hash. |
 | Encounter / location auto-detection | 85% | Hub slot (`registry + 0x58`) decoded and two-state validated (`t2r-theater-hub` / `t2r-aquarium-hub`). |
-| Live score / kill field map | 90% | Score history array (`+0x6ED8`, stride `0x40`) and component records (stride `0x408`) four-state validated; kills/score are exposed at results, not during combat. |
+| Score / kill field map | 95% | Score history array (`+0x6ED8`, stride `0x40`) and component records (stride `0x408`) five-state validated; kills/score are exposed at results, not during combat. A live kill counter is explicitly out of scope. |
 | Full location + operator art | 10% | Planned keys; only the `no_return` placeholder PNG is ready to upload. |
 | Spec, docs and release | 15% | v1.2.0 placeholder documented; full design still held. |
 
@@ -480,9 +480,10 @@ and target values.
 - The full status lines beyond the v1.2.0 placeholder: `Playing as "{character}"`,
   the `{location} · {mode} · {kills} · {score}` line, and the location hover on
   the large image. v1.2.0 renders only `Playing NO RETURN`.
-- Live score and kill counters: the static field offsets are known, but no
-  runtime-stable slot or mode-specific target value has been confirmed yet, so
-  Hunted's `7 kills` and Assault's `kills 2/6` are design, not working output.
+- Score and post-encounter kills: the score array and component records are
+  five-state validated and appear at results. A live in-combat kill counter is
+  explicitly out of scope, so Hunted's `7 kills` and Assault's `kills 2/6`
+  remain design text, not working output.
 - Full No Return artwork: a large image per location/boss and a small operator
   portrait. v1.2.0 uses only the `no_return` placeholder large image and no
   small image.
