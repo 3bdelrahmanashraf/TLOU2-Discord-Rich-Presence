@@ -43,7 +43,7 @@ so findings can be reproduced, reviewed and updated after every capture.
 - Confirmed: operator `+0x40`, hub/location `+0x58`, score history array at
   `+0x6ED8` with stride `0x40` (four encounters, through `+0x6F98`), component
   records at bases `+0x1A60`/`+0x1E68`/`+0x2270`/`+0x2678` (stride `0x408`),
-  completed-encounter counter `+0x19D8` low dword (0 -> 4).
+  encounter/stage index `+0x19D8` low dword (0 -> 5 across the run).
 - Rejected: the 12/13-slot mode track as live mode, `+0xF238` as kills,
   `+0x3698` as melee kills, `+0x6ED8` as the only/current score slot,
   `+0x1540`'s per-encounter hashes as mode.

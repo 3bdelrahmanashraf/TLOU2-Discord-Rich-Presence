@@ -488,3 +488,21 @@ strings in `.rdata` around file offset `0x2b24208`-`0x2b247b8` with
 - Next: capture this Assault's score screen (expect score array `+0x6FD8`
   and a fifth component record at `+0x2AB0`), then `in boss` -> fast region
   dump + full ~7 min process scan.
+
+## 2026-11-29: wave-one 6 kills (pre-boss Assault) - no live kill slot in region
+- `region_abby_assault2_wave1_6kills.txt`, user reported "wave one cleared now,
+  killed 6". Only 21 qwords changed from `abby_assault2_live`:
+  - `+0x16B8` 0 -> 3 (wave/phase related, not kills)
+  - `+0x1978` 3 -> 4, `+0x19D8` low 4 -> 5, `+0x72B0` 4 -> 5
+  - `+0x00F230` 3/3 -> 2/2, `+0x00F238` 2/3 -> 4/2 (still oscillates; reject)
+  - NEW nonzero at `+0x15B8`/`+0x15C0`/`+0x15C8` (three 64-bit hashes, likely
+    spawned-enemy handles), `+0x6FE0`/`+0x6FE8` cleared from -1 to 0.
+- CORRECTION: `+0x19D8` low is NOT "completed encounters"; it incremented
+  4 -> 5 DURING this live encounter, as it did 0 -> 1 during the first
+  Assault's wave 1. It is a current encounter/stage index. Same for `+0x1978`
+  (3 -> 4 here). Both are progress counters, never mode. Still useful as a
+  freshness signal, but do not label them "completed" in the resolver.
+- NO slot in the 0x10000 region holds 6 in either dword or as a float at this
+  known 6-kill state. Live in-combat kills are NOT in the registry region.
+  The boss full-process scan is now the only route to that field too.
+- Next: this Assault's score screen, then `in boss` region dump + full scan.
