@@ -17,7 +17,7 @@ You are continuing work on **The Last of Us Part II Remastered (PC) Discord Rich
 - **Akane is dev-only RE tooling.** Never bundle, ship, or depend on it.
 - **No C: installs/caches.** All work stays under `G:\The Last of Us - Part II Remastered\discord-rpc\...`.
 - **Nexus title rule:** `[center][size=6][b]The Last of Us Part II - Discord Rich Presence[/b][/size][/center]`.
-- **No Return status layout:** Line 1 `Playing as "{character}"`; Line 2 `{location} · {mode} · {kills} · {score}`; large hover = location, small hover = character; boss phase `Fighting {Boss}` where applicable. Omit unknown parts; never guess.
+- **No Return status layout:** Line 1 `Playing as "{character}"`; Line 2 `{location} · {mode} · {score}`; large hover = location, small hover = character. Kills and `Fighting {Boss}` are removed because no reliable runtime value was found. Omit unknown parts; never guess.
 - **Universal/version-resilient plan comes first.** The current-build profile is a separate follow-up.
 - Do not fake GitHub stars, co-authors, sponsorships, or accepted answers.
 

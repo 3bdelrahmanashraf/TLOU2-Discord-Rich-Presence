@@ -95,7 +95,7 @@ small No Return placeholder (one large image and `Playing NO RETURN`).
 | Full status lines (character, mode, gamble, timer) | 50% | Layout agreed; operator, map, score and post-encounter kills validated. Mode and boss identity remain unvalidated and are omitted. |
 | Operator auto-detection | 90% | Active skin slot (`registry + 0x40`) decoded and two-state validated; derive operator from skin-name prefix, never a fixed hash. |
 | Encounter / location auto-detection | 95% | Hub `+0x58` and map `+0xB238` decoded; map slot six-state validated across jackson, hospital, logging-camp, streets, shipping yard and infected-theater. |
-| Score / kill field map | 100% | Score history array (`+0x6ED8`, stride `0x40`) and component records (stride `0x408`) six-state validated through the boss; kills/score are exposed at results, not during combat. A live kill counter is explicitly out of scope. |
+| Score field map | 100% | Score history array (`+0x6ED8`, stride `0x40`) and component records (stride `0x408`) six-state validated through the boss; score is exposed at results, not during combat. Kills are removed from the status line entirely. |
 | Full location + operator art | 10% | Planned keys; only the `no_return` placeholder PNG is ready to upload. |
 | Spec, docs and release | 15% | v1.2.0 placeholder documented; full design still held. |
 
@@ -304,24 +304,26 @@ state key.
 
 This is the full layout for a later version, **not** what v1.2.0 renders.
 Discord gives us two text lines plus the two image hover texts. The character
-is always shown; location and mode are always in line 2, with kills and score
-appended as soon as the game exposes live values. Hovering the large image
-shows the **location**, not the kills.
+is always shown; location and mode are always in line 2, with score appended
+as soon as the game exposes a live value. Kills are no longer part of the
+status line. Hovering the large image shows the **location**.
 
 | Field | Template | Example |
 |-------|----------|---------|
 | Line 1 (`details`) | `Playing as "{character}"` | `Playing as "Ellie"` |
-| Line 2 (`state`) | `{location} · {mode} · {kills} · {score}` | `jackson · hunted · 7 kills · 1,240 pts` |
+| Line 2 (`state`) | `{location} · {mode} · {score}` | `jackson · hunted · 1,240 pts` |
 | Large-image hover | `{location}` | `Jackson` |
 | Small-image hover | `{character}` | `Ellie` |
 
-Line 2 is built from optional parts, so `{kills}` and `{score}` disappear on
-their own when they are not known: `jackson · hunted · 7 kills` is valid until
-a score is exposed, and a boss encounter drops the kills part entirely
-(`arcade · boss · 1,240 pts`). At the planning board (no encounter running)
-line 2 falls back to `No Return · planning board`. Mode and location use
-lowercase in the status (`jackson · assault`). Nothing is guessed or carried
-over from the previous encounter.
+Line 2 is built from optional parts, so `{mode}` and `{score}` disappear on
+their own when they are not known: `jackson · 1,240 pts` is valid until a mode
+is resolved, and a boss encounter is just `infected-theater · 1,012 pts`
+because there are no kills or boss-name parts in the status. The earlier
+`Fighting {Boss}` idea is dropped for the same reason: no runtime boss identity
+was found. At the planning board (no encounter running) line 2 falls back to
+`No Return · planning board`. Mode and location use lowercase in the status
+(`jackson · assault`). Nothing is guessed or carried over from the previous
+encounter.
 
 ### What game metadata can and cannot tell us
 
@@ -360,17 +362,18 @@ process memory or omitted.
 
 ### Kills and progress by mode
 
-The four encounter types need different progress text because their objectives
-are different. This follows the
+**Kills are no longer part of the planned status line.** This section is kept
+only as game-mechanic context for why the component records exist; none of the
+kill strings below will be rendered. It follows the
 [No Return game-modes reference](https://thelastofus.fandom.com/wiki/No_Return#Game_modes):
 
-| Mode | Kills text (in line 2) | Update cadence | What the game does |
+| Mode | Game objective (not rendered) | When the game writes it | What the game does |
 |------|------------------------|----------------|--------------------|
 | Hunted | `7 kills` | every few seconds, or on each kill | Continuous reinforcements until the timer ends, with a cap on how many enemies are alive at once. Supply drops spawn after kill thresholds. Kills award 10 score points **only in Hunted**, so a live counter is meaningful here. |
 | Assault | `kills 2/6` | on each kill | Three waves of a random human faction (Search or Combat start), with a supply cache after each wave. The required kill count rises the deeper the run goes, so the target is read from memory, not hardcoded. |
 | Capture | `kills 4` | on each kill | Unlock the guarded safe before the timer to get the `Safe Captured` +50 bonus. Reaching the safe unseen works too. If the timer expires the safe locks and the player must kill every enemy instead, so the counter has no fixed target. |
 | Holdout | `kills 11` | on each kill | Protect an AI ally against infected; the encounter ends only when every enemy is dead and fails if the ally dies. More loot and trap mines spawn, and a bloater can appear in the second half. |
-| Boss | no kills part | score only | Six bosses: Arcade Bloater, Theater Infestation, Resort Farm Rattler Captain, Garage Bloater, Stripmall Seraphite Elite and Hospital Basement Rat King. |
+| Boss | no kill objective | score only | Six bosses: Arcade Bloater, Theater Infestation, Resort Farm Rattler Captain, Garage Bloater, Stripmall Seraphite Elite and Hospital Basement Rat King. |
 
 "Progressive difficulty" means the numbers grow with run depth: more required
 kills in Assault, Capture and Holdout, and a longer survival timer in Hunted.
@@ -485,7 +488,7 @@ and target values.
   `+0xB238`; no runtime slot has been found for active mode or boss identity, so
   both are omitted rather than guessed.
 - The full status lines beyond the v1.2.0 placeholder: `Playing as "{character}"`,
-  the `{location} · {mode} · {kills} · {score}` line, and the location hover on
+  the `{location} · {mode} · {score}` line, and the location hover on
   the large image. v1.2.0 renders only `Playing NO RETURN`.
 - Score and post-encounter kills: the score array and component records are
   six-state validated and appear at results. A live in-combat kill counter is

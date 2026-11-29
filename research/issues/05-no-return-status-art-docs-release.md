@@ -4,19 +4,19 @@
 Once No Return live fields are reliably resolved, integrate them into Discord presence, assets, docs, and release process. No release until approved.
 
 ## Depends on
-- No Return memory resolver implementation (#TBD / issue 04)
+- No Return memory resolver implementation (#5)
 
-## Status layout (planned)
+## Status layout (planned, updated 2026-11-29)
 - Line 1: `Playing as "{character}"`
-- Line 2: `{location} · {mode} · {kills} · {score}` (omit unknown parts)
+- Line 2: `{location} · {mode} · {score}` (omit unknown parts)
 - Large image hover: `{location}`
 - Small image hover: `{character}`
-- Boss: no kills part; score only if known.
+- Kills and `Fighting {Boss}` are removed from the status line: no reliable runtime value was found. Boss encounters use score only if known.
 - Planning board/no encounter: `No Return · planning board` or approved equivalent.
 
 ## Art/tasks
 - Large image keys per location/boss.
-- Small operator portrait keys.
+- [x] Small operator portrait keys - 12 operators uploaded/verified in Discord Developer App (512x512 PNG).
 - Fallback to `tlou2` + character portrait.
 - Update `DISCORD-ASSETS.txt` and upload checklist.
 
