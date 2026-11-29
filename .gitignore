@@ -3,3 +3,4 @@
 # package can be reproduced end to end. Only runtime noise is ignored.
 __pycache__/
 *.log
+!research/logs/*.log

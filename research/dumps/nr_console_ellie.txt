@@ -1,0 +1,13 @@
+=== ELLIE scan Sun 11/22/2026 22:18:59.47 === 
+  scanned 256 / 2750 MB, 78 distinct hits
+  scanned 512 / 2750 MB, 2647 distinct hits
+  scanned 930 / 2750 MB, 2647 distinct hits
+  scanned 1024 / 2750 MB, 2647 distinct hits
+  scanned 1280 / 2750 MB, 2654 distinct hits
+  scanned 1614 / 2750 MB, 2654 distinct hits
+  scanned 1850 / 2750 MB, 14460 distinct hits
+  scanned 2076 / 2750 MB, 14460 distinct hits
+  scanned 2342 / 2750 MB, 14460 distinct hits
+  scanned 2560 / 2750 MB, 14474 distinct hits
+done -> G:\The Last of Us - Part II Remastered\discord-rpc\tlou2-diag\nr_ellie.txt (85269 hits)
+exit=0 

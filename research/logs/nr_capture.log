@@ -1,0 +1,1381 @@
+
+
+=== capture started 2026-11-21 22:47:24.295220 ===
+22:47:24  slot=SAVEFILE00  atime=1789737107.5090382
+  title='The Last of Us™ Part II '  subTitle='MANUAL SAVE 1'
+  detail:
+    | Seattle Day 2 - The Seraphites
+    | 12 hr 34 min 49 sec
+    | Challenge MODERATE
+    | Collectibles 94
+    | Speedrun ON
+    | 
+    | [021102030000005E0000B0E9]
+22:47:24  slot=SAVEFILE01  atime=1795045576.136764
+  title='The Last of Us™ Part II '  subTitle='MANUAL SAVE 2'
+  detail:
+    | Seattle Day 1 - The Birthday Gift
+    | 9 hr 19 min 59 sec
+    | Challenge MODERATE
+    | Collectibles 73
+    | Speedrun ON
+    | 
+    | [020E0103000000490000833F]
+22:47:24  slot=SAVEFILE02  atime=1789737107.1713212
+  title='The Last of Us™ Part II '  subTitle='MANUAL SAVE 3'
+  detail:
+    | Seattle Day 3 - Infiltration
+    | 18 hr 23 min 9 sec
+    | Challenge MODERATE
+    | Collectibles 127
+    | Speedrun ON
+    | 
+    | [021503030000007F0001028D]
+22:47:24  slot=SAVEFILE03  atime=1795279775.8559432
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 4'
+  detail:
+    | COMPLETE
+    | 33 hr 23 min 39 sec
+    | Challenge MODERATE
+    | Collectibles 201
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF03000C00C90001D59B]
+22:47:24  slot=SAVEFILE04  atime=1789737107.225009
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 5'
+  detail:
+    | Jackson - The Horde
+    | 48 min 32 sec
+    | Challenge VERY LIGHT
+    | Collectibles 14
+    | Speedrun WHOLE GAME
+    | 
+    | [000400030008000E00000B60]
+22:47:24  slot=SAVEFILE05  atime=1789737107.2808378
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 6'
+  detail:
+    | Santa Barbara - The Resort
+    | 8 min 2 sec
+    | Challenge VERY LIGHT
+    | Collectibles 200
+    | Speedrun WHOLE GAME
+    | 
+    | [002B0903000800C8000001E2]
+22:47:24  slot=SAVEFILE06  atime=1789737107.4509237
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 7'
+  detail:
+    | Seattle Day 3 - The Island
+    | 8 min 16 sec
+    | Challenge LIGHT
+    | Collectibles 186
+    | Speedrun WHOLE GAME
+    | 
+    | [01250703000800BA000001F0]
+22:47:24  slot=SAVEFILE07  atime=1789737107.4569435
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 8'
+  detail:
+    | Seattle Day 3 - The Marina
+    | 3 min 37 sec
+    | Challenge LIGHT
+    | Collectibles 184
+    | Speedrun WHOLE GAME
+    | 
+    | [01240703000800B8000000D9]
+22:47:24  slot=SAVEFILE08  atime=1789737107.2335534
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 9'
+  detail:
+    | Seattle Day 2 - The Descent
+    | 19 min 14 sec
+    | Challenge LIGHT
+    | Collectibles 177
+    | Speedrun WHOLE GAME
+    | 
+    | [01210603000800B100000482]
+22:47:24  slot=SAVEFILE09  atime=1789737107.4312758
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 10'
+  detail:
+    | Seattle Day 2 - The Shortcut
+    | 7 min
+    | Challenge LIGHT
+    | Collectibles 167
+    | Speedrun WHOLE GAME
+    | 
+    | [01200603000800A7000001A4]
+22:47:24  slot=SAVEFILE0A  atime=1795293813.7446
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | Santa Barbara - The Resort
+    | less than 1 sec
+    | Challenge MODERATE
+    | Collectibles 28
+    | Speedrun WHOLE GAME
+    | 
+    | [022B09030000001C00000000]
+22:47:24  slot=SAVEFILE0P  atime=1795293697.3810074
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+22:47:24  slot=SAVEFILE10  atime=1789737107.2707806
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 11'
+  detail:
+    | Seattle Day 1 - Hostile Territory
+    | 19 min 52 sec
+    | Challenge LIGHT
+    | Collectibles 148
+    | Speedrun WHOLE GAME
+    | 
+    | [011B050300080094000004A8]
+22:47:24  slot=SAVEFILE11  atime=1789737107.3755603
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 12'
+  detail:
+    | Seattle Day 1 - The Forward Base
+    | 23 sec
+    | Challenge LIGHT
+    | Collectibles 139
+    | Speedrun WHOLE GAME
+    | 
+    | [011905030008008B00000017]
+22:47:24  slot=SAVEFILE12  atime=1789737107.5463269
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 13'
+  detail:
+    | Seattle Day 1 - On Foot
+    | 10 min 25 sec
+    | Challenge LIGHT
+    | Collectibles 135
+    | Speedrun WHOLE GAME
+    | 
+    | [011805030008008700000271]
+22:47:24  slot=SAVEFILE13  atime=1789737107.443794
+  title='The Last of Us™ Part II '  subTitle='MANUAL SAVE 14'
+  detail:
+    | Seattle Day 1 - Capitol Hill
+    | New Game+ (Full Loadout) (3 hr 15 min 21 sec)
+    | Challenge GROUNDED+
+    | Collectibles 12
+    | Speedrun WHOLE GAME
+    | 
+    | [060A01030021000C00002DC9]
+22:47:24  slot=SAVEFILE14  atime=1789737107.5205617
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 15'
+  detail:
+    | Seattle Day 1 - The Stadium
+    | 7 min 35 sec
+    | Challenge LIGHT
+    | Collectibles 133
+    | Speedrun WHOLE GAME
+    | 
+    | [0117050300080085000001C7]
+22:47:24  slot=SAVEFILE15  atime=1789737107.212463
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 16'
+  detail:
+    | Seattle Day 3 - Road to the Aquarium
+    | 11 min 25 sec
+    | Challenge LIGHT
+    | Collectibles 112
+    | Speedrun WHOLE GAME
+    | 
+    | [0113030300080070000002AD]
+22:47:24  slot=SAVEFILE16  atime=1789737107.2883117
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 17'
+  detail:
+    | Seattle Day 2 - The Seraphites
+    | 7 min 2 sec
+    | Challenge LIGHT
+    | Collectibles 96
+    | Speedrun WHOLE GAME
+    | 
+    | [0111020300080060000001A6]
+22:47:24  slot=SAVEFILE17  atime=1789737107.1653197
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 18'
+  detail:
+    | Seattle Day 2 - Hillcrest
+    | 16 min 58 sec
+    | Challenge LIGHT
+    | Collectibles 81
+    | Speedrun WHOLE GAME
+    | 
+    | [010F020300080051000003FA]
+22:47:24  slot=SAVEFILE18  atime=1789737107.3346813
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 19'
+  detail:
+    | Seattle Day 1 - The Birthday Gift
+    | 5 min 21 sec
+    | Challenge LIGHT
+    | Collectibles 74
+    | Speedrun WHOLE GAME
+    | 
+    | [010E01030008004A00000141]
+22:47:24  slot=SAVEFILE19  atime=1794706161.583293
+  title='The Last of Us™ Part II '  subTitle='MANUAL SAVE 20'
+  detail:
+    | COMPLETE
+    | New Game+ (Full Loadout) (7 hr 40 min 6 sec)
+    | Challenge VERY LIGHT+
+    | Collectibles 21
+    | Permadeath PER CHAPTER
+    | 
+    | [402EFF030027001500006BD6]
+22:47:24  slot=SAVEFILE50  atime=1789737107.342681
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 1 CHRONOLOGICAL'
+  detail:
+    | COMPLETE
+    | 6 hr 37 min 5 sec
+    | Challenge VERY LIGHT (CHRONOLOGICAL)
+    | Collectibles 21
+    | Speedrun WHOLE GAME
+    | 
+    | [002EFF03004C001500005D11]
+22:47:24  slot=SAVEFILE51  atime=1789737107.41862
+  title='The Last of Us™ Part II '  subTitle='MANUAL SAVE 2 CHRONOLOGICAL'
+  detail:
+    | Santa Barbara - The Resort
+    | 15 hr 30 min 6 sec
+    | Challenge GROUNDED (CHRONOLOGICAL)
+    | Collectibles 68
+    | Speedrun WHOLE GAME
+    | 
+    | [062B0703004000440000D9FE]
+22:47:24  slot=SAVEFILE52  atime=1789737107.3670418
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 3 CHRONOLOGICAL'
+  detail:
+    | COMPLETE
+    | 16 hr 43 min 40 sec
+    | Challenge GROUNDED (CHRONOLOGICAL)
+    | Collectibles 69
+    | Speedrun WHOLE GAME
+    | 
+    | [062EFF03004C00450000EB3C]
+22:47:24  slot=SAVEFILE53  atime=1789737107.353799
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 4 CHRONOLOGICAL'
+  detail:
+    | Seattle Day 3 - The Island
+    | New Game+ (Full Loadout) (8 hr 40 min 56 sec)
+    | Challenge MODERATE+ (CHRONOLOGICAL)
+    | Collectibles 23
+    | Speedrun WHOLE GAME
+    | 
+    | [022505030069001700007A18]
+22:47:24  slot=SAVEFILE54  atime=1789737107.1327603
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 5 CHRONOLOGICAL'
+  detail:
+    | Flashback - Tracking Lesson
+    | New Game+ (Full Loadout) (1 min 22 sec)
+    | Challenge MODERATE+ (CHRONOLOGICAL)
+    | Collectibles 2
+    | Speedrun WHOLE GAME
+    | 
+    | [020000030069000200000052]
+22:47:24  slot=SAVEFILE55  atime=1789737107.4247665
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 6 CHRONOLOGICAL'
+  detail:
+    | Prologue - Packing Up
+    | New Game+ (Full Loadout) (8 min 43 sec)
+    | Challenge MODERATE+ (CHRONOLOGICAL)
+    | Collectibles 3
+    | Speedrun WHOLE GAME
+    | 
+    | [020C0103006900030000020B]
+22:47:24  slot=SAVEFILE56  atime=1789737107.5398042
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 7 CHRONOLOGICAL'
+  detail:
+    | Seattle Day 1 - Downtown
+    | New Game+ (Full Loadout) (55 min 27 sec)
+    | Challenge MODERATE+ (CHRONOLOGICAL)
+    | Collectibles 10
+    | Speedrun WHOLE GAME
+    | 
+    | [021002030069000A00000CFF]
+22:47:24  slot=SAVEFILE57  atime=1789737107.2179928
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 8 CHRONOLOGICAL'
+  detail:
+    | COMPLETE
+    | 1 hr 46 min 11 sec
+    | Challenge MODERATE (CHRONOLOGICAL)
+    | Collectibles 20
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF03004C0014000018E3]
+22:47:24  slot=SAVEFILE5A  atime=1789737107.4699538
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE CHRONOLOGICAL'
+  detail:
+    | COMPLETE
+    | 1 hr 46 min 19 sec
+    | Challenge MODERATE (CHRONOLOGICAL)
+    | Collectibles 20
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF0300440014000018EB]
+22:47:24  slot=SAVEFILER0A  atime=1795293859.423362
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 3 min 50 sec
+    | Challenge MODERATE
+    | Collectibles 0
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF0300800000000000E6]
+22:47:26  slot=SAVEFILE0A  atime=1795294045.8911674
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | Santa Barbara - The Resort
+    | less than 1 sec
+    | Challenge MODERATE
+    | Collectibles 28
+    | Speedrun WHOLE GAME
+    | 
+    | [022B09030000001C00000000]
+22:47:26  slot=SAVEFILE0P  atime=1795294045.5921042
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+22:47:29  slot=SAVEFILE0P  atime=1795294048.7837956
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | 
+    | [0F0000000000000000000000]
+22:47:59  slot=SAVEFILE0P  atime=1795294079.4860559
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+22:47:59  slot=SAVEFILER0A  atime=1795294079.5472808
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 3 min 50 sec
+    | Challenge MODERATE
+    | Collectibles 0
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF0300800000000000E6]
+22:48:03  slot=SAVEFILE0P  atime=1795294083.4559286
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+22:48:03  slot=SAVEFILER0A  atime=1795294083.4936202
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 3 min 50 sec
+    | Challenge MODERATE
+    | Collectibles 0
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF0300800000000000E6]
+22:48:04  slot=SAVEFILER0A  atime=1795294084.2893238
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 3 min 50 sec
+    | Challenge MODERATE
+    | Collectibles 0
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF0300800000000000E6]
+22:51:19  slot=SAVEFILE0P  atime=1795294278.717069
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+22:51:19  slot=SAVEFILER0A  atime=1795294278.757645
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 4 min 40 sec
+    | Challenge MODERATE
+    | Collectible 1
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF030080000100000118]
+22:57:04  slot=SAVEFILE0P  atime=1795294624.110885
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+22:57:04  slot=SAVEFILER0A  atime=1795294624.1974146
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 7 min 37 sec
+    | Challenge MODERATE
+    | Collectibles 0
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF0300800000000001C9]
+23:00:41  slot=SAVEFILE0P  atime=1795294841.6344745
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+23:00:41  slot=SAVEFILER0A  atime=1795294841.6765647
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 10 min 53 sec
+    | Challenge MODERATE
+    | Collectibles 0
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF03008000000000028D]
+23:00:42  slot=SAVEFILE0P  atime=1795294841.8221548
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+23:01:10  slot=SAVEFILE0P  atime=1795294870.6059413
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+23:01:10  slot=SAVEFILER0A  atime=1795294870.6454349
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 11 min 3 sec
+    | Challenge MODERATE
+    | Collectibles 2
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF030080000200000297]
+23:01:22  slot=SAVEFILE0P  atime=1795294882.14766
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+23:01:22  slot=SAVEFILER0A  atime=1795294881.870342
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 11 min 6 sec
+    | Challenge MODERATE
+    | Collectibles 2
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF03008000020000029A]
+23:11:57  slot=SAVEFILE0P  atime=1795295516.6813443
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+23:11:57  slot=SAVEFILER0A  atime=1795295516.4866865
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 19 min
+    | Challenge MODERATE
+    | Collectibles 0
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF030080000000000474]
+23:12:00  slot=SAVEFILE0P  atime=1795295519.5947752
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+23:12:01  slot=SAVEFILE0P  atime=1795295521.0986905
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+23:12:17  slot=SAVEFILE0P  atime=1795295537.5748448
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+23:12:17  slot=SAVEFILER0A  atime=1795295537.3677232
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 19 min
+    | Challenge MODERATE
+    | Collectibles 0
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF030080000000000474]
+23:12:24  slot=SAVEFILE0P  atime=1795295543.7984872
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+23:12:24  slot=SAVEFILER0A  atime=1795295543.6219878
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 19 min
+    | Challenge MODERATE
+    | Collectibles 0
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF030080000000000474]
+
+
+=== capture started 2026-11-29 14:28:57.167608 ===
+14:28:57  slot=SAVEFILE00  atime=1789737107.5090382
+  title='The Last of Us™ Part II '  subTitle='MANUAL SAVE 1'
+  detail:
+    | Seattle Day 2 - The Seraphites
+    | 12 hr 34 min 49 sec
+    | Challenge MODERATE
+    | Collectibles 94
+    | Speedrun ON
+    | 
+    | [021102030000005E0000B0E9]
+14:28:57  slot=SAVEFILE01  atime=1795045576.136764
+  title='The Last of Us™ Part II '  subTitle='MANUAL SAVE 2'
+  detail:
+    | Seattle Day 1 - The Birthday Gift
+    | 9 hr 19 min 59 sec
+    | Challenge MODERATE
+    | Collectibles 73
+    | Speedrun ON
+    | 
+    | [020E0103000000490000833F]
+14:28:57  slot=SAVEFILE02  atime=1789737107.1713212
+  title='The Last of Us™ Part II '  subTitle='MANUAL SAVE 3'
+  detail:
+    | Seattle Day 3 - Infiltration
+    | 18 hr 23 min 9 sec
+    | Challenge MODERATE
+    | Collectibles 127
+    | Speedrun ON
+    | 
+    | [021503030000007F0001028D]
+14:28:57  slot=SAVEFILE03  atime=1795279775.8559432
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 4'
+  detail:
+    | COMPLETE
+    | 33 hr 23 min 39 sec
+    | Challenge MODERATE
+    | Collectibles 201
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF03000C00C90001D59B]
+14:28:57  slot=SAVEFILE04  atime=1789737107.225009
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 5'
+  detail:
+    | Jackson - The Horde
+    | 48 min 32 sec
+    | Challenge VERY LIGHT
+    | Collectibles 14
+    | Speedrun WHOLE GAME
+    | 
+    | [000400030008000E00000B60]
+14:28:57  slot=SAVEFILE05  atime=1789737107.2808378
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 6'
+  detail:
+    | Santa Barbara - The Resort
+    | 8 min 2 sec
+    | Challenge VERY LIGHT
+    | Collectibles 200
+    | Speedrun WHOLE GAME
+    | 
+    | [002B0903000800C8000001E2]
+14:28:57  slot=SAVEFILE06  atime=1789737107.4509237
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 7'
+  detail:
+    | Seattle Day 3 - The Island
+    | 8 min 16 sec
+    | Challenge LIGHT
+    | Collectibles 186
+    | Speedrun WHOLE GAME
+    | 
+    | [01250703000800BA000001F0]
+14:28:57  slot=SAVEFILE07  atime=1789737107.4569435
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 8'
+  detail:
+    | Seattle Day 3 - The Marina
+    | 3 min 37 sec
+    | Challenge LIGHT
+    | Collectibles 184
+    | Speedrun WHOLE GAME
+    | 
+    | [01240703000800B8000000D9]
+14:28:57  slot=SAVEFILE08  atime=1789737107.2335534
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 9'
+  detail:
+    | Seattle Day 2 - The Descent
+    | 19 min 14 sec
+    | Challenge LIGHT
+    | Collectibles 177
+    | Speedrun WHOLE GAME
+    | 
+    | [01210603000800B100000482]
+14:28:57  slot=SAVEFILE09  atime=1789737107.4312758
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 10'
+  detail:
+    | Seattle Day 2 - The Shortcut
+    | 7 min
+    | Challenge LIGHT
+    | Collectibles 167
+    | Speedrun WHOLE GAME
+    | 
+    | [01200603000800A7000001A4]
+14:28:57  slot=SAVEFILE0A  atime=1795904087.7813575
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | Santa Barbara - The Resort
+    | less than 1 sec
+    | Challenge MODERATE
+    | Collectibles 28
+    | Speedrun WHOLE GAME
+    | 
+    | [022B09030000001C00000000]
+14:28:57  slot=SAVEFILE0P  atime=1795904087.4329221
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+14:28:57  slot=SAVEFILE10  atime=1789737107.2707806
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 11'
+  detail:
+    | Seattle Day 1 - Hostile Territory
+    | 19 min 52 sec
+    | Challenge LIGHT
+    | Collectibles 148
+    | Speedrun WHOLE GAME
+    | 
+    | [011B050300080094000004A8]
+14:28:57  slot=SAVEFILE11  atime=1789737107.3755603
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 12'
+  detail:
+    | Seattle Day 1 - The Forward Base
+    | 23 sec
+    | Challenge LIGHT
+    | Collectibles 139
+    | Speedrun WHOLE GAME
+    | 
+    | [011905030008008B00000017]
+14:28:57  slot=SAVEFILE12  atime=1789737107.5463269
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 13'
+  detail:
+    | Seattle Day 1 - On Foot
+    | 10 min 25 sec
+    | Challenge LIGHT
+    | Collectibles 135
+    | Speedrun WHOLE GAME
+    | 
+    | [011805030008008700000271]
+14:28:57  slot=SAVEFILE13  atime=1789737107.443794
+  title='The Last of Us™ Part II '  subTitle='MANUAL SAVE 14'
+  detail:
+    | Seattle Day 1 - Capitol Hill
+    | New Game+ (Full Loadout) (3 hr 15 min 21 sec)
+    | Challenge GROUNDED+
+    | Collectibles 12
+    | Speedrun WHOLE GAME
+    | 
+    | [060A01030021000C00002DC9]
+14:28:57  slot=SAVEFILE14  atime=1789737107.5205617
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 15'
+  detail:
+    | Seattle Day 1 - The Stadium
+    | 7 min 35 sec
+    | Challenge LIGHT
+    | Collectibles 133
+    | Speedrun WHOLE GAME
+    | 
+    | [0117050300080085000001C7]
+14:28:57  slot=SAVEFILE15  atime=1789737107.212463
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 16'
+  detail:
+    | Seattle Day 3 - Road to the Aquarium
+    | 11 min 25 sec
+    | Challenge LIGHT
+    | Collectibles 112
+    | Speedrun WHOLE GAME
+    | 
+    | [0113030300080070000002AD]
+14:28:57  slot=SAVEFILE16  atime=1789737107.2883117
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 17'
+  detail:
+    | Seattle Day 2 - The Seraphites
+    | 7 min 2 sec
+    | Challenge LIGHT
+    | Collectibles 96
+    | Speedrun WHOLE GAME
+    | 
+    | [0111020300080060000001A6]
+14:28:57  slot=SAVEFILE17  atime=1789737107.1653197
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 18'
+  detail:
+    | Seattle Day 2 - Hillcrest
+    | 16 min 58 sec
+    | Challenge LIGHT
+    | Collectibles 81
+    | Speedrun WHOLE GAME
+    | 
+    | [010F020300080051000003FA]
+14:28:57  slot=SAVEFILE18  atime=1789737107.3346813
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 19'
+  detail:
+    | Seattle Day 1 - The Birthday Gift
+    | 5 min 21 sec
+    | Challenge LIGHT
+    | Collectibles 74
+    | Speedrun WHOLE GAME
+    | 
+    | [010E01030008004A00000141]
+14:28:57  slot=SAVEFILE19  atime=1794706161.583293
+  title='The Last of Us™ Part II '  subTitle='MANUAL SAVE 20'
+  detail:
+    | COMPLETE
+    | New Game+ (Full Loadout) (7 hr 40 min 6 sec)
+    | Challenge VERY LIGHT+
+    | Collectibles 21
+    | Permadeath PER CHAPTER
+    | 
+    | [402EFF030027001500006BD6]
+14:28:57  slot=SAVEFILE50  atime=1789737107.342681
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 1 CHRONOLOGICAL'
+  detail:
+    | COMPLETE
+    | 6 hr 37 min 5 sec
+    | Challenge VERY LIGHT (CHRONOLOGICAL)
+    | Collectibles 21
+    | Speedrun WHOLE GAME
+    | 
+    | [002EFF03004C001500005D11]
+14:28:57  slot=SAVEFILE51  atime=1789737107.41862
+  title='The Last of Us™ Part II '  subTitle='MANUAL SAVE 2 CHRONOLOGICAL'
+  detail:
+    | Santa Barbara - The Resort
+    | 15 hr 30 min 6 sec
+    | Challenge GROUNDED (CHRONOLOGICAL)
+    | Collectibles 68
+    | Speedrun WHOLE GAME
+    | 
+    | [062B0703004000440000D9FE]
+14:28:57  slot=SAVEFILE52  atime=1789737107.3670418
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 3 CHRONOLOGICAL'
+  detail:
+    | COMPLETE
+    | 16 hr 43 min 40 sec
+    | Challenge GROUNDED (CHRONOLOGICAL)
+    | Collectibles 69
+    | Speedrun WHOLE GAME
+    | 
+    | [062EFF03004C00450000EB3C]
+14:28:57  slot=SAVEFILE53  atime=1789737107.353799
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 4 CHRONOLOGICAL'
+  detail:
+    | Seattle Day 3 - The Island
+    | New Game+ (Full Loadout) (8 hr 40 min 56 sec)
+    | Challenge MODERATE+ (CHRONOLOGICAL)
+    | Collectibles 23
+    | Speedrun WHOLE GAME
+    | 
+    | [022505030069001700007A18]
+14:28:57  slot=SAVEFILE54  atime=1789737107.1327603
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 5 CHRONOLOGICAL'
+  detail:
+    | Flashback - Tracking Lesson
+    | New Game+ (Full Loadout) (1 min 22 sec)
+    | Challenge MODERATE+ (CHRONOLOGICAL)
+    | Collectibles 2
+    | Speedrun WHOLE GAME
+    | 
+    | [020000030069000200000052]
+14:28:57  slot=SAVEFILE55  atime=1789737107.4247665
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 6 CHRONOLOGICAL'
+  detail:
+    | Prologue - Packing Up
+    | New Game+ (Full Loadout) (8 min 43 sec)
+    | Challenge MODERATE+ (CHRONOLOGICAL)
+    | Collectibles 3
+    | Speedrun WHOLE GAME
+    | 
+    | [020C0103006900030000020B]
+14:28:57  slot=SAVEFILE56  atime=1789737107.5398042
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 7 CHRONOLOGICAL'
+  detail:
+    | Seattle Day 1 - Downtown
+    | New Game+ (Full Loadout) (55 min 27 sec)
+    | Challenge MODERATE+ (CHRONOLOGICAL)
+    | Collectibles 10
+    | Speedrun WHOLE GAME
+    | 
+    | [021002030069000A00000CFF]
+14:28:57  slot=SAVEFILE57  atime=1789737107.2179928
+  title='The Last of Us™ Part II '  subTitle='AUTOSAVE BACKUP 8 CHRONOLOGICAL'
+  detail:
+    | COMPLETE
+    | 1 hr 46 min 11 sec
+    | Challenge MODERATE (CHRONOLOGICAL)
+    | Collectibles 20
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF03004C0014000018E3]
+14:28:57  slot=SAVEFILE5A  atime=1789737107.4699538
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE CHRONOLOGICAL'
+  detail:
+    | COMPLETE
+    | 1 hr 46 min 19 sec
+    | Challenge MODERATE (CHRONOLOGICAL)
+    | Collectibles 20
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF0300440014000018EB]
+14:28:57  slot=SAVEFILER0A  atime=1795712767.7542114
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 5 sec
+    | Challenge MODERATE
+    | Collectibles 0
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF030080000000000005]
+14:32:43  slot=SAVEFILE0P  atime=1795955563.0099714
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | 
+    | [0F0000000000000000000000]
+14:32:44  slot=SAVEFILE0A  atime=1795955564.16314
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | Santa Barbara - The Resort
+    | less than 1 sec
+    | Challenge MODERATE
+    | Collectibles 28
+    | Speedrun WHOLE GAME
+    | 
+    | [022B09030000001C00000000]
+14:32:44  slot=SAVEFILE0P  atime=1795955563.8401673
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | 
+    | [0F0000000000000000000000]
+14:32:53  slot=SAVEFILE0P  atime=1795955572.8414888
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | 
+    | [0F0000000000000000000000]
+14:33:11  slot=SAVEFILER0A  atime=1795955590.2031195
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 5 sec
+    | Challenge MODERATE
+    | Collectibles 0
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF030080000000000005]
+14:33:27  slot=SAVEFILE0P  atime=1795955606.5964622
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+14:33:27  slot=SAVEFILER0A  atime=1795955606.6359231
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 5 sec
+    | Challenge MODERATE
+    | Collectibles 0
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF030080000000000005]
+14:33:31  slot=SAVEFILE0P  atime=1795955610.5324163
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+14:33:34  slot=SAVEFILE0P  atime=1795955613.6126378
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+14:33:34  slot=SAVEFILER0A  atime=1795955613.648682
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NEW MANUAL SAVE
+    | 
+    | [000000010000000000000000]
+14:36:02  slot=SAVEFILE0P  atime=1795955762.2447646
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+14:36:02  slot=SAVEFILER0A  atime=1795955762.2966373
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 1 sec
+    | Challenge MODERATE
+    | Collectibles 0
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF030080000000000001]
+14:36:09  slot=SAVEFILE0P  atime=1795955769.2720008
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+14:36:09  slot=SAVEFILER0A  atime=1795955769.3171785
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 21 sec
+    | Challenge MODERATE
+    | Collectibles 0
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF030080000000000015]
+14:36:15  slot=SAVEFILE0P  atime=1795955775.5320642
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+14:36:17  slot=SAVEFILE0P  atime=1795955777.286307
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+14:36:17  slot=SAVEFILER0A  atime=1795955777.333746
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 27 sec
+    | Challenge MODERATE
+    | Collectibles 0
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF03008000000000001B]
+14:44:50  slot=SAVEFILE0P  atime=1795956289.1835985
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+14:44:50  slot=SAVEFILER0A  atime=1795956289.234458
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 6 min 30 sec
+    | Challenge MODERATE
+    | Collectibles 0
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF030080000000000186]
+14:44:54  slot=SAVEFILE0P  atime=1795956294.2059543
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+14:44:57  slot=SAVEFILE0P  atime=1795956296.3159297
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+14:45:00  slot=SAVEFILE0P  atime=1795956299.7164934
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+14:45:00  slot=SAVEFILER0A  atime=1795956299.7662666
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NEW MANUAL SAVE
+    | 
+    | [000000010000000000000000]
+14:47:05  slot=SAVEFILE0P  atime=1795956424.8147728
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+14:47:05  slot=SAVEFILER0A  atime=1795956424.8597562
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 1 sec
+    | Challenge MODERATE
+    | Collectibles 0
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF030080000000000001]
+14:50:50  slot=SAVEFILE0P  atime=1795956649.9932652
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+14:50:50  slot=SAVEFILER0A  atime=1795956650.032896
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 2 min 37 sec
+    | Challenge MODERATE
+    | Collectibles 0
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF03008000000000009D]
+14:50:51  slot=SAVEFILE0P  atime=1795956650.6044912
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+14:50:51  slot=SAVEFILER0A  atime=1795956650.382712
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 2 min 37 sec
+    | Challenge MODERATE
+    | Collectibles 0
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF03008000000000009D]
+14:54:27  slot=SAVEFILE0A  atime=1795956867.453875
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | Santa Barbara - The Resort
+    | less than 1 sec
+    | Challenge MODERATE
+    | Collectibles 28
+    | Speedrun WHOLE GAME
+    | 
+    | [022B09030000001C00000000]
+14:54:27  slot=SAVEFILE0P  atime=1795956867.110955
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+14:54:30  slot=SAVEFILE0P  atime=1795956870.4715583
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | 
+    | [0F0000000000000000000000]
+14:55:41  slot=SAVEFILER0A  atime=1795956940.8238611
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 2 min 37 sec
+    | Challenge MODERATE
+    | Collectibles 0
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF03008000000000009D]
+14:55:44  slot=SAVEFILE0P  atime=1795956944.4443946
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+14:55:45  slot=SAVEFILE0P  atime=1795956945.57478
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+14:55:45  slot=SAVEFILER0A  atime=1795956944.491823
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 2 min 37 sec
+    | Challenge MODERATE
+    | Collectibles 0
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF03008000000000009D]
+14:55:46  slot=SAVEFILE0P  atime=1795956946.5281107
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+14:55:50  slot=SAVEFILE0P  atime=1795956950.02424
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+14:55:50  slot=SAVEFILER0A  atime=1795956950.0670872
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NEW MANUAL SAVE
+    | 
+    | [000000010000000000000000]
+14:58:43  slot=SAVEFILE0P  atime=1795957123.66163
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+14:58:43  slot=SAVEFILER0A  atime=1795957123.6933982
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 23 sec
+    | Challenge MODERATE
+    | Collectibles 0
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF030080000000000017]
+14:58:44  slot=SAVEFILE0P  atime=1795957123.9995885
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+14:58:49  slot=SAVEFILE0P  atime=1795957129.899748
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+15:00:37  slot=SAVEFILE0P  atime=1795957237.749218
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+15:00:37  slot=SAVEFILER0A  atime=1795957123.6933982
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 45 sec
+    | Challenge MODERATE
+    | Collectible 1
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF03008000010000002D]
+15:00:38  slot=SAVEFILER0A  atime=1795957237.7958672
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 45 sec
+    | Challenge MODERATE
+    | Collectible 1
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF03008000010000002D]
+15:01:13  slot=SAVEFILE0P  atime=1795957272.9532783
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+15:01:13  slot=SAVEFILER0A  atime=1795957273.0030537
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 1 min 11 sec
+    | Challenge MODERATE
+    | Collectible 1
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF030080000100000047]
+15:01:52  slot=SAVEFILE0P  atime=1795957311.3754754
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+15:01:52  slot=SAVEFILER0A  atime=1795957311.4192803
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 1 min 21 sec
+    | Challenge MODERATE
+    | Collectible 1
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF030080000100000051]
+15:04:21  slot=SAVEFILE0P  atime=1795957461.3012655
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+15:04:21  slot=SAVEFILER0A  atime=1795957311.4192803
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 2 min 7 sec
+    | Challenge MODERATE
+    | Collectible 1
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF03008000010000007F]
+15:04:22  slot=SAVEFILER0A  atime=1795957461.3491733
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 2 min 7 sec
+    | Challenge MODERATE
+    | Collectible 1
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF03008000010000007F]
+15:13:05  slot=SAVEFILE0P  atime=1795957985.017394
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+15:13:05  slot=SAVEFILER0A  atime=1795957985.0509775
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 2 min 23 sec
+    | Challenge MODERATE
+    | Collectible 1
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF03008000010000008F]
+15:13:09  slot=SAVEFILE0P  atime=1795957988.954371
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+15:13:09  slot=SAVEFILER0A  atime=1795957988.8156085
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 2 min 25 sec
+    | Challenge MODERATE
+    | Collectible 1
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF030080000100000091]
+15:13:22  slot=SAVEFILE0P  atime=1795958002.5388186
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+15:13:22  slot=SAVEFILER0A  atime=1795958002.4170332
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 2 min 25 sec
+    | Challenge MODERATE
+    | Collectible 1
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF030080000100000091]
+15:23:12  slot=SAVEFILE0P  atime=1795958591.7723725
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+15:23:12  slot=SAVEFILER0A  atime=1795958591.9009655
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 8 min 30 sec
+    | Challenge MODERATE
+    | Collectibles 0
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF0300800000000001FE]
+15:23:13  slot=SAVEFILE0P  atime=1795958592.6669862
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+15:23:13  slot=SAVEFILER0A  atime=1795958592.7144458
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 8 min 30 sec
+    | Challenge MODERATE
+    | Collectibles 0
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF0300800000000001FE]
+15:23:14  slot=SAVEFILE0P  atime=1795958593.1509838
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+15:34:16  slot=SAVEFILE0P  atime=1795959256.375103
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+15:34:16  slot=SAVEFILER0A  atime=1795959256.2096689
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 15 min 46 sec
+    | Challenge MODERATE
+    | Collectibles 0
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF0300800000000003B2]
+15:37:03  slot=SAVEFILE0P  atime=1795959423.1208544
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+15:50:06  slot=SAVEFILE0P  atime=1795960206.0632086
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+15:50:06  slot=SAVEFILER0A  atime=1795960206.11072
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 26 min 19 sec
+    | Challenge MODERATE
+    | Collectibles 0
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF03008000000000062B]
+15:50:07  slot=SAVEFILE0P  atime=1795960207.3462145
+  title='The Last of Us™ Part II '  subTitle='Profile'
+  detail:
+    | Completed on GROUNDED
+    | 
+    | [060000000000000000000000]
+15:50:07  slot=SAVEFILER0A  atime=1795960206.8825967
+  title='The Last of Us™ Part II '  subTitle='CURRENT AUTOSAVE'
+  detail:
+    | NO CHAPTER NAMES
+    | 26 min 20 sec
+    | Challenge MODERATE
+    | Collectibles 0
+    | Speedrun WHOLE GAME
+    | 
+    | [022EFF03008000000000062C]

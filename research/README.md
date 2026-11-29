@@ -1,0 +1,62 @@
+# No Return research archive
+
+Read-only reverse-engineering evidence for the automatic No Return status work.
+Nothing in this folder is bundled into the released mod; it is source evidence
+so findings can be reproduced, reviewed and updated after every capture.
+
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| `MODLOG.md` | Chronological findings, classifications, accepted/rejected slots and next steps. **This is the source of truth.** |
+| `dumps/` | Raw labelled memory dumps (`region_*.txt`, `nr_*.txt`, `global_*.txt`) plus telemetry/registry text extracts. |
+| `tools/` | Read-only dumper, scanner and analysis scripts used to produce and decode the dumps. |
+| `logs/` | Worker/capture logs and cue-status receipts proving each dump completed. |
+| `issues/` | Issue bodies and comment snapshots from the tracking repo. |
+| `notes/` | Planning docs, wiki extracts and the handoff note. |
+
+## Method
+
+1. `elevated_dump_worker.py` runs with administrator rights. A small cue file in
+   `cues/` requests `region` (about 2 s), `scan` (about 7 min) or `both`.
+2. `dump_region.py` writes a 0x10000-byte labelled qword dump of the script
+   registry area; `nr_scan.py` performs the full labelled process scan.
+3. Every dump is classified in `MODLOG.md` only after a second (preferably
+   third) independent state confirms it. Single-state matches are marked
+   PROBABLE and are never used by the shipped resolver.
+4. No game files are modified. No save edits, no manual picker, no config UX.
+
+## Safety / exclusions
+
+- `akane_strings.txt` (large extracted game string table) is **intentionally
+  not published**. Some dev-only decoders in `tools/` expect a local copy;
+  they are research conveniences, never runtime dependencies.
+- `github-token.ps1` (credential-manager helper) is excluded. It reads a token
+  at runtime and contains no secret, but has no research value.
+- Tool caches, virtualenvs, pip caches, downloaded release zips and scratch
+  images are excluded.
+- The game process is opened read-only. The mod itself never reads process
+  memory on a player's machine unless a validated guarded resolver ships.
+
+## Current status (short version)
+
+- Confirmed: operator `+0x40`, hub/location `+0x58`, score history array at
+  `+0x6ED8` with stride `0x40`, component records with stride `0x408`,
+  completed-encounter counter `+0x19D8` low dword.
+- Rejected: the 12/13-slot mode track as live mode, `+0xF238` as kills,
+  `+0x3698` as melee kills, `+0x6ED8` as the only/current score slot.
+- Open: active-mode pointer, boss identity, live in-combat kill counter.
+  Until validated, the resolver must omit those parts of the status line.
+
+See `MODLOG.md` for the full evidence and exact offsets.
+
+## Update rule
+
+After **every** new capture:
+
+1. Append findings to `discord-rpc/tlou2-diag/MODLOG.md`.
+2. Copy the updated `MODLOG.md`, new dumps, new logs and new analysis scripts
+   into this folder.
+3. Update this README's status list if a field changes state.
+4. Update the related GitHub issue(s) with a progress comment.
+5. Commit and push the repo.

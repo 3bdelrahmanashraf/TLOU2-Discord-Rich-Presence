@@ -65,7 +65,7 @@ small No Return placeholder (one large image and `Playing NO RETURN`).
 | Story mode (v1.1.0) | Shipped | 100% | Released build |
 | No Return placeholder (v1.2.0) | Shipped | 100% | [#6](https://github.com/3bdelrahmanashraf/tlou2-discord-rich-presence/issues/6) |
 | Universal No Return plan | Drafted | 40% | [#2](https://github.com/3bdelrahmanashraf/tlou2-discord-rich-presence/issues/2) |
-| Current-build snapshot capture | In progress | 20% | [#3](https://github.com/3bdelrahmanashraf/tlou2-discord-rich-presence/issues/3) |
+| Current-build snapshot capture | In progress | 75% | [#3](https://github.com/3bdelrahmanashraf/tlou2-discord-rich-presence/issues/3) |
 | Current-build profile & validation | Not started | 10% | [#4](https://github.com/3bdelrahmanashraf/tlou2-discord-rich-presence/issues/4) |
 | Memory resolver implementation | Not started | 0% | [#5](https://github.com/3bdelrahmanashraf/tlou2-discord-rich-presence/issues/5) |
 | Status, art, docs & release | Placeholder shipped; full support pending | 15% | [#6](https://github.com/3bdelrahmanashraf/tlou2-discord-rich-presence/issues/6) |
@@ -93,11 +93,15 @@ small No Return placeholder (one large image and `Playing NO RETURN`).
 | Placeholder presence + large art | 100% | `Playing NO RETURN` and the `no_return` large image; no small image, state line or timer. |
 | Save fields (difficulty, playtime, collectibles) | 100% | Decoded from `params.json`; not rendered in the placeholder status. |
 | Full status lines (character, mode, gamble, timer) | 30% | Layout agreed; wiring waits on live-field validation. |
-| Operator auto-detection | 45% | Active skin slot (`registry + 0x40`) decoded; skin-prefix map and live validation pending. |
-| Encounter / location auto-detection | 25% | Level emitter and script-native names decoded; no live location slot confirmed yet. |
-| Live score / kill field map | 45% | Static field offsets and the score global are decoded; state snapshots pending. |
+| Operator auto-detection | 90% | Active skin slot (`registry + 0x40`) decoded and two-state validated; derive operator from skin-name prefix, never a fixed hash. |
+| Encounter / location auto-detection | 85% | Hub slot (`registry + 0x58`) decoded and two-state validated (`t2r-theater-hub` / `t2r-aquarium-hub`). |
+| Live score / kill field map | 80% | Score history array (`+0x6ED8`, stride `0x40`) and component records (stride `0x408`) three-state validated; kills/score are exposed at results, not during combat. |
 | Full location + operator art | 10% | Planned keys; only the `no_return` placeholder PNG is ready to upload. |
 | Spec, docs and release | 15% | v1.2.0 placeholder documented; full design still held. |
+
+Raw dumps, decoders, logs and the chronological findings log live in the
+[research archive](research/README.md). Every new capture is written up there
+and pushed with the related issue updates.
 
 See [No Return (in development)](#no-return-in-development) for the full
 added / missing / needed breakdown.

@@ -1,0 +1,442 @@
+# MODLOG — TLOU2 No Return memory RE
+
+Keep all findings here. Never publish this file.
+
+## Environment
+- Game: `G:\The Last of Us - Part II Remastered\tlou-ii.exe` (Steam-emulated build, no EAC/BattlEye)
+- Process name: `tlou-ii.exe`
+- Python scanner: `G:\The Last of Us - Part II Remastered\discord-rpc\tlou2-diag\memscan.py` (read-only, ctypes ReadProcessMemory)
+- Cheat Engine installed at `C:\Program Files\Cheat Engine` (fallback)
+
+## Confirmed from save metadata (passive capture 2026-11-21 22:47–23:12)
+- No Return slot: `SAVEFILER0A` (subtitle `CURRENT AUTOSAVE`)
+- `params.json` detail: `NO CHAPTER NAMES\n<playtime>\nChallenge MODERATE\nCollectibles 0\nSpeedrun WHOLE GAME\n\n[HEX]`
+- Trailing 12-byte struct decoded:
+  - byte 0: `02` fixed
+  - byte 1: `2E` (46) — No Return chapter sentinel (story saves: chapter id)
+  - byte 2: `FF` — subchapter sentinel (story saves: subchapter id)
+  - byte 3: `03` fixed
+  - bytes 4-5: `00 80` — mode flag (story saves: `00 00`)
+  - bytes 6-7: u16 collectibles
+  - bytes 8-9: `00 00` unused
+  - bytes 10-11: u16 playtime seconds (verified: 0x0474=1140s=19:00 ✓)
+- `nr.bin` = `20197:0:0` unchanged all run; `ICN-ID` = `D0-15-CC-83` unchanged
+- `USR-DATA` encrypted (no ASCII/UTF-16 strings, no compression headers)
+- **Not exposed in metadata**: operator, encounter/location, act, score, kills, gamble/mods
+
+## Wiki reference (https://thelastofus.fandom.com/wiki/No_Return)
+- 12 operators: Ellie, Abby, Joel, Tommy, Dina, Lev, Manny, Mel, Jesse, Yara, Marlene, Bill
+- 24 encounter areas: Brewery, Forest, Gas Station, Gondola Station, Hospital, Houses, Jackson,
+  Logging Camp, Motel Lobby, Nest, Office 1F, Office 2F, Overlook, Overpass, Resort, Restaurant,
+  School, Shipping Yard, State Street, Subway Station, Supermarket, Streets, TV Station
+- 6 bosses: Arcade (Bloater), Theater (Infestation), Resort Farm (Rattler Captain),
+  Garage (Bloater), Stripmall (Seraphite Elite), Hospital Basement (Rat King)
+- 4 encounter types: Assault, Hunted, Capture, Holdout
+
+## Memory access environment
+- `tlou-ii.exe` has `RUNASADMIN` in `HKCU\Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers`
+  -> runs elevated. Agent shell is medium integrity, so `OpenProcess(PROCESS_VM_READ)` fails with error 5.
+- Agent shell is non-interactive: `Start-Process -Verb RunAs` cannot show UAC, and `schtasks /rl HIGHEST`
+  is access-denied. Workaround: user runs `run_discover.bat` via right-click -> Run as administrator.
+- `TLOU2DiscordRPC.asi` calls `CreateProcessW` from inside the elevated game, so the spawned
+  `pythonw.exe` helper inherits elevation. **Final mod can read memory from its existing Python helper
+  without any UAC change.** Important for the shipping design.
+- Orphaned helper after a game crash holds the app mutex and blocks new helpers until killed.
+
+## New finding from new-run save (2026-11-21 23:20)
+- On starting a fresh No Return run the difficulty changed to GROUNDED, and the struct became
+  `[06 2E FF 03 00 80 00 00 00 00 00 0A]`.
+- Therefore byte 0 of the 12-byte struct = difficulty id (`02`=MODERATE, `06`=GROUNDED),
+  matching the same encoding in story saves (`00`=VERY LIGHT, `01`=LIGHT, `02`=MODERATE, `06`=GROUNDED).
+
+## Tools
+- `memscan.py` — read-only scanner (ctypes). Bug fixed: `VirtualQueryEx.argtypes` must use the real
+  `MBI` class, not the string `"MBI"`, otherwise native crash. Region enumeration verified locally
+  (273 readable regions on a test process).
+- `discover.py` — comprehensive dump: struct hits + context, operator/area/boss string scans.
+- `run_discover.bat` — user runs elevated to produce `discover_out.txt`.
+
+## Memory RE log
+
+### NR_Probe2 results (2026-11-22 19:49)
+- `MenuPTR` anchor is reliable across runs: instruction `00007FF60A1F9310`,
+  `[MenuPTR]` -> menu root `00007FF60C0209C0`.
+- Menu root children: `+78` = "Quick Menu", `+80` = "Dev Menu", `+88` = "Favorites Menu".
+  These are UI objects only. The dev-menu CT writes a visibility byte at `[[MenuPTR]+80]+C0`;
+  the whole community table is just 3 menu toggles — it exposes NO character/encounter values.
+- **AOBScan for `2E FF 03 00 80` and the full 12-byte save struct returned 0 hits.**
+  Conclusion: the `[06 2E FF 03 00 80 00 00 00 00 00 0B]` block is a *save-file serialization*
+  assembled when `params.json` is written, not a contiguous live structure in process memory.
+  Scanning for those raw bytes is a dead end.
+- `AOBScan` works in this CE version; `AOBScanModule` does not (nil global). Always use `AOBScan`.
+
+### Save folder audit (2026-11-22 19:41)
+- `savedata` contains only `params.json`, encrypted `USR-DATA`, `ICN-ID` and backups.
+- Plaintext strings in `USR-DATA` = the same fields already in `params.json` + `48.png`.
+  No operator, encounter, boss, score or level name anywhere on disk.
+- Confirms: operator + encounter must come from process memory.
+
+### State caveat
+- User is at the No Return planning board with Ellie selected, NOT in an encounter.
+  No live encounter state exists yet. The board's *selection* is what we need to diff, which
+  is actually easier — no encounter start required.
+
+### Akane 1.7 mod-menu inspection (2026-11-22, read-only, files NOT copied into game)
+- Folder: `D:\RE Mods\Akane 710 1.7 2026-10-23T14-53Z 5bW5s4TJc\Akane 1.7`
+  (Akane.asi 1,844,736 B; Akane.Loader.asi; AkaneCore.dll; winmm.dll; README.txt).
+- README 1.7 (23/10/26): "Model Changer now works in No Return runs". So the binary must
+  read the live current character/operator. This is the first concrete proof it is doable.
+- Recovered the **complete in-game character model-ID table** from Akane.asi strings
+  (offset ~0x0FA0B4..0x0FDF00 in the ASCII dump). Exact model IDs:
+  `abby, ellie, joel, dina, tommy, lev, mel, owen, yara, jesse, manny, maria,
+  marlene, jerry, isaac, jordan, leah, nick, seth, gustavo, ellie-14, ellie-16, abby-young`.
+  Many outfit variants per character (e.g. `abby-tracking`, `ellie-seattle`, `joel-t1-hero`).
+- No Return ("rogue"/"survival") evidence in binary:
+  `t2r-rogue-encounters-const`, `RogueSwapLook`, `SwapPlayerModel`,
+  `[rogue] player respawned as '%s'`, `[survival] run started on %s, %s, %s`,
+  `[survival] fight as %s`, `[survival] no model for %s`,
+  `backpack-rogue-ellie-base`, `SEC:No Return`, `t2r-hub-character`,
+  and all `t2r-*-survival / -assault / -defense / -siege` level names.
+- **Key RE finding:** disassembly of Akane.asi shows FNV-1a 64-bit hashing
+  (offset basis `0xCBF29CE484222325`, prime `0x100000001B3`) of symbol-name strings,
+  then a call into a game-exported resolver at `[gameBase + 0x1357770]` to turn the
+  hash into a memory pointer. i.e. the game/SDK uses Naughty-Dog StringIds.
+  Therefore the live current operator/encounter is very likely stored as an **8-byte
+  FNV-1a StringId**, not as a plaintext string. This gives a much cleaner scan target
+  than the earlier string/pointer diffing.
+- Built `discover_fnv.py` + `run_fnv.bat`: numpy single-pass scan of writable memory for
+  FNV-1a hashes of all operator model IDs, display names, `t2r-*` levels and area names.
+  Syntax-checked (numpy 2.4.6). Not yet run (needs elevation).
+- Disassembly tooling: installed `capstone` 5.0.7 + `pefile` into isolated
+  `re-venv` under the temp diag folder (nothing in the game). Helper scripts:
+  `find_xrefs.py`, `raw_xref.py`, `disasm_around.py`, `hash_match.py`, `model_hashes.py`.
+
+## Static telemetry RE (2026-11-22 21:30-22:10)
+No Return telemetry field writes are a tight cluster in `.text` around
+`0x14039e200`-`0x1403a0900`. Found by xref-scanning the ASCII field-name
+strings in `.rdata` around file offset `0x2b24208`-`0x2b247b8` with
+`find_telemetry_xrefs.py` + `disasm_range.py`. Tools live in this folder.
+
+- `.pdata` function boundaries (PE exception table, need `fast_load=False`):
+  - kills emitter `0x1403a06f0`-`0x1403a08bc` (size `0x1cc`)
+  - score emitter `0x14039f4bb`-`0x14039f635` (size `0x17a`)
+  - level emitter `0x14039edd0`-`0x14039efb2` (size `0x1e2`)
+- Kills emitter (entry `rcx`=source state, `rdx`=telemetry builder):
+  - `call 0x14126cc80(9)` allocates a 9-int stats buffer
+  - `rdx = [source+0x50]`, `call 0x14033c320` resolves a per-source stats entry
+    (`0x14033c320` searches a table at `[container+0x14380]` with stride `0x50`)
+  - writes `kills` <- `dword [stats+8]`, `fired` <- `+0x10`,
+    `hit` <- `+0x1c`, `headshot` <- `+0x20`
+  - 0 direct callers: registered in a function-pointer table; kills emitter
+    pointer at file offset `0x2b25ef8` (RVA `0x2b274f8`). No xrefs found to
+    that VA (dispatch via computed base), so this path needs runtime confirmation.
+- Score emitter:
+  - element index `r12`; container stride `0x408`
+  - `performance`/`bonus` sub-blocks at container +`0x1a08` / +`0x3640`
+  - `multiplier` at +`0x5278`; nested count at +`0x5678`, stride `0x40`
+  - `encounter_score` (float) at +`0x6edc`, `total_score` (float) +`0x6ed8`,
+    `encounter_grade` (int) +`0x6ec8`
+  - global base VA `0x14415aa30` (RVA `0x415aa30`, `.data` +`0xc21a30`)
+    from three `lea rip` instructions in the function.
+- Level emitter: `level_id` <- `qword [qword [source+0x50]]`; also passes six
+  `movabs` constants through a virtual call `[rax+0x28]`:
+  `0x7772876571845ebb`, `0xd3deba2c41dadb2`, `0xcb5cd7669b7203d`,
+  `0x43fbc3741068ce62`, `0x467f35a74c6e4a70`, `0x766634e967eb2328`.
+  Two more at `0x1403a2e4a`: `0xc50c831e7d7755ed`, `0xda00f2403e1feed5`.
+  `match_fnv_consts.py` hashed ~3.5M variants (FNV-1a/FNV-1, ASCII/UTF-16,
+  +/-NUL, all strings in the exe + generated name variants) with NO match ->
+  these are StringIds of names stored only in the game data archives, not
+  plaintext in the exe.
+- Telemetry field names present in exe: `game_id`, `level_id`, `challenge_id`,
+  `end_reason`, `previous_run_id`, `duration_secs`, `kills`, `encounter_score`,
+  `total_score`, `encounter_grade`, `time_since_encounterstart`,
+  `time_since_runstart`, `character_track`, `character_skin_id`, `modes`,
+  `factions`, `bosses`, `mods_enabled`.
+- Game archives: `build\pc\main\world-rogue.psarc` (4.75 GB) is the No Return
+  world; `bin.psarc` 77 MB; `common.psarc` 4.99 GB; `core.psarc` 2.78 GB.
+  `paks.txt` lists asset names incl. `t2r-*-survival/-assault/-defense/-siege`,
+  `*-player-rogue-ui`, `t2r-rogue-modifiers`. No PSARC extractor installed.
+- **Decision:** static analysis has given the schema but live addresses still
+  need runtime confirmation. The final mod is injected into the game so it can
+  read these directly once offsets are confirmed; the elevated scanner is only
+  a discovery tool.
+
+## IMPORTANT constraint (user, 2026-11-22)
+- The live operator CANNOT be changed on the No Return board; a **new run must
+  be started** to change character. Do not plan any A/B scan that assumes you
+  can swap Ellie->Abby on the same board. Each operator comparison requires a
+  separate fresh run.
+
+## Correction to earlier note
+- `run_fnv.bat` / `nr_scan.py` use the SYSTEM `python` (Python 3.11 at
+  `C:\Users\3bdelrahman\AppData\Local\Programs\Python\Python311\python.exe`),
+  which DOES have numpy 2.4.6. The `re-venv` python has pefile/capstone but
+  NO numpy and must not be used for the scanners. (Earlier claim it would
+  fail was wrong.)
+
+## Next
+- Differential scan must compare two FRESH RUN STARTS (before any encounter):
+  one run as Ellie, exit, new run as Abby. Scan each immediately at run start.
+- Then repeat inside Hunted/Assault/Capture/Holdout and boss states for score/kills.
+
+## 2026-11-22 late: script-native registry decoded (big breakthrough)
+- Abby fresh-run dump (`global_abby.txt`) decoded: `+0x40 = 0x550CDEBFE56C8265`
+  = FNV1a(`abby-holster`) via `brute_hash.py`. So `+0x40` is the **active skin id**,
+  not a plain operator field. Ellie's value is `ellie` (default skin). Operator
+  can still be derived from the skin-name prefix, but do NOT hardcode the exact
+  hash: skins vary. `+0x1D8` stayed `ellie` in both dumps (run/menu history noise).
+- `diff_global.py`: only 15 offsets differ between Ellie/Abby runs. Most are the
+  map/encounter roster (`dina`, `jesse`, `yara`, `manny`, `lev`, `t2r-assault`,
+  `t2r-survival`, `time-limit`, `hardware`) — encounter generation noise, not
+  stable state.
+- The 0x10000 region at `module_base + 0x415aa30` is the **script-native registry**:
+  entries at 0x18-byte stride with layout `{func_ptr, name_hash, next}`.
+  Confirmed by hashes like `rogue-get-player-character`, `rogue-get-overall-mode`,
+  `rogue-get-run-active`, `rogue-get-all-score-data`, `track-rogue-encounter-score`
+  at +0xC000..+0xD000, and by the register routine at `0x141352100`:
+  `mov rax,[rdx]; mov [rcx],rax; mov [rcx+8],r8; mov [rcx+0x10],global`
+  with registry list head at VA `0x14823f600`, counter at `0x14823f608`.
+- `recover_thunks.py`: 248 tiny registration thunks at `0x140185ba0`-`0x140187fxx`.
+  Each does `lea rax,[rip+...]` (runtime .data slot), `movabs r8,<name hash>`,
+  `lea rcx,[rip+...]` (registry entry), `call 0x141352100`.
+  Key script natives (name hash lives at registry entry+8):
+    - `rogue-get-player-character`      entry `0x1441677a8` hash `0x1352EF2B4731BAB8`
+    - `rogue-get-player-character-look` entry `0x144167648`
+    - `rogue-get-overall-mode`          entry `0x144166d18`
+    - `rogue-get-run-active`            entry `0x144166c70`
+    - `rogue-get-all-score-data`        entry `0x144166e80`
+    - `rogue-get-most-recent-character` entry `0x1441670c8`
+    - `rogue-get-run-structure`         entry `0x144166d70`
+    - `rogue-player-in-encounter?`      entry `0x1441675f0`
+  Function pointers are stored in runtime-initialised `.data` slots, so they
+  cannot be read statically. `dump_slots.py` / `dump_slots.bat` now resolve them
+  live and dump every `.text` pointer adjacent to each hash in the registry.
+- `nr_ellie.txt` also pins live hash addresses for script names and No Return HUD
+  names (`no-return-encounter-info`, `no-return-count-down`, `no-return-header`,
+  `get-no-return-*`), plus `t2r-assault`/`t2r-survival` in `.data`.
+- Next: run `dump_slots.bat` elevated, then disassemble the recovered getters to
+  find the true roots/offsets for operator, mode, location, kills and score.
+- Tooling note: PowerShell `python -c @'...'@` mangles embedded double quotes.
+  Always save a `.py` file and run it instead.
+
+## 2026-11-22: slots_live.txt results
+- Every thunk slot resolves to the SAME generic script-VM trampoline
+  `0x7ff60b136270` (RVA `0x2e36270`) — individual getters are dispatched by
+  name hash inside the VM, so static getter disasm via those slots is a dead end.
+- But raw `+0xC1D8..+0xC278` shows per-hash code pointers around each registry
+  hash (e.g. `rogue-set-custom-run-type` hash at +0xC1F0 with code ptrs at
+  +0xC1E0/+0xC1E8/+0xC1F8/+0xC200, stride 0x18). Need the full region raw to
+  extract the same for the getters we care about -> `dump_region.py/.bat`.
+- `disasm_score_global.py` confirmed the RVA `0x415aa30` global is a large static
+  score array: element stride `0x408`, sub-blocks `+0x1a08`, `+0x3640`, `+0x5278`,
+  nested stride `0x40`; `encounter_score` float `+0x6edc`, `total_score` float
+  `+0x6ed8`, `encounter_grade` int `+0x6ec8`, all reachable inside our 0x10000
+  region. So a full raw dump gives us the score fields directly.
+- The 7 unknown hashes at state-struct offsets +0x50..+0x78 and +0xF8 did NOT
+  match ~11.5M FNV variants from pak/actor name lists (`brute_state.py`).
+- `dump_region.bat` now asks for a snapshot label; run it in different No Return
+  states (fresh run, encounter start, after N kills, different modes) and diff
+  `region_<label>.txt` to locate mode/location/kills without full VM reversing.
+
+## 2026-11-22: workspace relocated to G: (user request)
+- User has no space left on C: and asked that ALL work live in the Discord mod
+  folder. Both workspaces were copied to G: and the C: originals deleted:
+  - diagnostics: `G:\The Last of Us - Part II Remastered\discord-rpc\tlou2-diag`
+  - GitHub clone: `G:\The Last of Us - Part II Remastered\discord-rpc\tlou2-gh-repo`
+    (git intact, `main` still at `3d8966b`)
+- All hardcoded `C:\...\opencode\tlou2-diag` path strings in scripts/docs were
+  rewritten to the new G: path. `dump_*.bat` / `run_*.bat` use `%~dp0`, so they
+  run from the new folder without changes.
+- Verified after move: `recover_thunks.py` (system Python) and
+  `re-venv\Scripts\python.exe` (capstone/pefile) both still work.
+- No new software installed on C:; the `.bat` files still invoke the *existing*
+  system Python at `C:\Users\3bdelrahman\AppData\Local\Programs\Python\Python311\python.exe`.
+
+## 2026-11-29: issue #3 capture setup (user plays, agent captures)
+- Passive `nr_capture.py` is running (save `params.json` + `USR-DATA` atime only);
+  log marker `=== capture started ===` written to `nr_capture.log`.
+- Without elevation `OpenProcess` only grants `PROCESS_QUERY_LIMITED_INFORMATION`;
+  `ReadProcessMemory` and `EnumProcessModulesEx` fail (error 5). `procinfo`
+  listing regions is NOT proof memory can be read - always test an actual read.
+- One elevated, cue-driven worker is used so UAC is approved once:
+  `elevated_dump_worker.py` watches `cues\*.cue` (`region`, `scan`, `both`),
+  writes `dump_<label>.log` / `nr_scan_<label>.log`, `cue_<label>.status`, and
+  moves cues to `cues_done\`. Stop with `cues\stop.cue`.
+- `py -3` has NO numpy; `dump_region.py` / `nr_scan.py` MUST use the system
+  Python `C:\Users\3bdelrahman\AppData\Local\Programs\Python\Python311\python.exe`
+  (numpy 2.4.6). The elevated worker uses that interpreter explicitly.
+- Smoke dump `region_smoke_menu.txt` succeeded at game PID 3928, module base
+  `0x7ff7bb5a0000` (ASLR, not `0x140000000`), region `base+0x415aa30`. At the
+  menu `+0x40` already labels `EXE:ellie`, so that slot is default skin state
+  and must not be read as an operator picker without fresh-run comparison.
+- Next: capture `ellie_start` and `abby_start` as two FRESH run starts before
+  any encounter, then mode/boss states. Diff before promoting any slot.
+
+## 2026-11-29: fresh-run diff (ellie_start vs abby_start)
+- Files: `region_ellie_start.txt`, `region_abby_start.txt` (both ~0.8 MB),
+  `nr_ellie_start.txt` (1.45 MB full labelled scan, 417,215 targets,
+  4,180 MB writable, ~7 min). Region dumps take ~2 s; use them for state series.
+- CONFIRMED operator: `+0x40`. Ellie `C7B0F9AD15CF8832` = FNV1a(`ellie`);
+  Abby `550CDEBFE56C8265` = FNV1a(`abby-holster`). Two-state validated. Derive
+  operator from the skin-name prefix; never hardcode one exact hash.
+- CONFIRMED hub/location: `+0x58`. Ellie `8B579F47592E5421` =
+  FNV1a(`t2r-theater-hub`); Abby `453772ACDC7E118F` = FNV1a(`t2r-aquarium-hub`).
+  Two-state validated and decoded. Strong candidate for the `{location}` field.
+- PROBABLE encounter-mode slots: `+0x638`, `+0x6B8`, `+0x738`. Ellie has
+  `9C762D7360CD85FD` = FNV1a(`t2r-siege`) in all three; Abby has
+  `EBCE53DE89C1EBE5` = FNV1a(`t2r-assault`) at `+0x638` and
+  `C71AF6B131B27D98` = FNV1a(`t2r-survival`) at `+0x6B8`/`+0x738`. Validate
+  inside live encounters before calling any of these confirmed live mode.
+- REJECT as operator (constant across both fresh runs despite different
+  operators): `+0x1B8` = `abby-holster`, `+0x1D8` = `ellie`,
+  `+0x1F8` = `ellie-astro`. These are stale/default slots.
+- UNKNOWN / session-specific, not promoted: `+0x38`, `+0x480` (49 vs 100),
+  `+0x520`, `+0x528`, `+0x560`, `+0x568`, `+0x5A8`, `+0x5C8` (`yara`),
+  `+0x68`, `+0x70`, `+0x78`. Some may be kills/score/session ids; need
+  encounter-state and after-kill snapshots.
+- Passive-capture caution: at Abby run start the autosave briefly showed
+  `NEW MANUAL SAVE` with struct `[000000010000000000000000]` (mode flag
+  `00 00` = Story). Mode flips can be transient; guard transitions in resolver.
+- Decoders used: `decode_diff_hashes.py`, `find_hash_string.py` (read-only).
+- Next: start the encounter from Abby's current planning screen, capture at
+  encounter start before kills (`abby_encounter_start`), then after N kills
+  (`abby_after_kills`), then repeat for Ellie and for each requested mode/boss.
+
+## 2026-11-29: Abby encounter / kill captures
+- Snapshots: `region_abby_encounter_ready.txt`, `region_abby_encounter_live.txt`,
+  `region_abby_wave1_3kills.txt`, `region_abby_6kills_wave2.txt`.
+- `+0x40` (`abby-holster`) and `+0x58` (`t2r-aquarium-hub`) stayed stable from
+  planning screen through live combat. Operator/hub confirmed live.
+- Encounter track is 12 mode slots `+0x538` to `+0xB38`, stride `0x80`. In all
+  four captures: `t2r-assault` at `+0x538`/`+0x5B8`/`+0xAB8`/`+0xB38`,
+  `t2r-survival` and `t2r-siege` in the rest. User reported Assault, so the
+  track content is plausible, but no active-slot pointer was found yet - do
+  NOT promote one slot as "current mode" without a mode-change diff.
+- REJECT `+0xF238` as kill counter: packed low dword went `1 -> 3 -> 2` while
+  user kills went `0 -> 3 -> 6`. It is wave/enemy state, not cumulative kills.
+- No qword or low dword in this region equals 6 at 6 kills; a cumulative kill
+  field was not located here. May live in another region or be derived.
+- PROBABLE score, needs display correlation before confirming: doubles at
+  `+0x4A8` = 207.288 -> 378.045 -> 541.271 and `+0x4B0` = 122.595 ->
+  176.034 -> 228.6 across the same three states. Fixed-point slots `+0xF240`,
+  `+0xFA48`, `+0xFA60` also increase; units unknown.
+- PROBABLE wave counters: packed high dwords at `+0x1998` (0/1/2), `+0x8ED8`
+  (0/1/2) track wave clears.
+- Next: capture end of this encounter with the user's reported final score and
+  kills, then cover Hunted/Capture/Holdout/boss modes.
+
+## 2026-11-29: Abby score screen correlation
+- User-reported display at `region_abby_score_screen.txt`: melee kills 7,
+  total score 426, total multiplier 2.50x, encounter total 1065, total kills 9.
+- CONFIRMED (display-correlated): `+0x6ED8` packs two f32 values -
+  high dword `0x43D50000` = 426.0 (total score), low dword `0x44852000` =
+  1065.0 (encounter total). Both exact matches. Slack in `dump_global.py` was
+  right about `+0x6ed8`; this is the score slot. Validate on a second encounter
+  before treating as universally live.
+- PROBABLE: `+0x3698` low dword = 7 at score screen, 0 in all earlier states,
+  matches reported melee kills 7. Needs a second melee-kill value.
+- REJECT as kill counter: `+0x1968` low dword = 9 from encounter start through
+  score screen (total enemies/roster, not kills). `+0x1998` high dword goes
+  0/1/2/2/3 across waves - wave counter, not kills.
+- Cumulative kills still NOT located as a plain integer in this region. Do not
+  invent one. Multiplier 2.50x was not found as an f32 in this region.
+- Next: capture one encounter each for Hunted, Capture, Holdout and a boss;
+  record the user's displayed mode at each so the track-mode slots can be tied
+  to the active mode.
+
+## 2026-11-29: Abby Hunted encounter
+- `region_abby_hunted_live.txt`, user-confirmed mode Hunted.
+- All 12 track mode slots `+0x538`..`+0xB38` are IDENTICAL to the Assault
+  encounter dump. They describe the whole run's encounter list, not the
+  currently active mode. Do NOT use one track slot as the live mode.
+- Active-mode pointer still not found. `+0x1998` high dword is 0 at Assault
+  start, 3 at Assault score screen and 3 at Hunted start - it tracks completed
+  waves across the run, not the active mode.
+- STALE SCORE WARNING: at Hunted encounter start `+0x6ED8` still held the
+  previous screen's 426 / 1065 floats. The score slot is not reset on entry;
+  a resolver must not report it as current encounter score without a reset
+  signal or active-encounter guard.
+- `+0x480` holds an encounter id string (random hex), not a mode name.
+- Next: capture Capture, Holdout and a boss encounter and look for a slot whose
+  hash follows the user-reported mode across encounters.
+
+## 2026-11-29: Hunted score screen (SECOND score sample) - score slot corrected
+- `region_abby_hunted_score.txt`, user report: kills 7 (70 pts), damage taken 92
+  (54), accuracy 52.63 (52), completion 100, no ally 20, melee kills 2 (10),
+  headshots 1 (5), difficulty 1.50x, map +0.20x, total score 311,
+  total multiplier 1.70x, encounter total 528, grade B.
+- CORRECTION: `+0x6ED8` FAILED two-state validation as "current score". It still
+  held Assault's `43D5000044852000` (1065/426) at Hunted live AND Hunted score.
+  It is not a universal live-score slot; treat as a per-encounter/history slot.
+- NEW CONFIRMED (display-correlated, 2nd sample): `+0x6F18` =
+  `439B800044040000`, high f32 311.0 (total score), low f32 528.0 (encounter
+  total). Zero in every earlier snapshot, so it was written by the Hunted
+  score screen. Slots `+0x6ED8` and `+0x6F18` are 0x40 apart -> likely a
+  per-encounter score history array. Need a THIRD score screen to confirm the
+  slot advances (expected next around `+0x6F58`) before promoting a resolver.
+- Score math confirmed from user's component report: 70+54+52+100+20+10+5 = 311
+  (total score); 311 * 1.70 = 528.7 -> 528 (encounter total). Assault:
+  426 * 2.50 = 1065. So low f32 = total*multiplier, high f32 = component sum.
+- PROBABLE from Hunted score: `+0x1E68` low = 7 (total kills), `+0x1EA8` low =
+  92 (damage taken), `+0x3A78` high = 20 (no ally), `+0x56A8` f32 = 1.5
+  (difficulty), `+0x56E8` f32 = 0.2 (map bonus). All 0 in earlier states.
+  `+0x3698` low = 7 is STALE (Assault melee 7), not Hunted melee 2 - REJECT as
+  melee-kill slot. Melee kills 2 not located as a clean slot yet.
+- Melee/kill values must not be inferred from `+0x3698` or `+0x6ED8` without a
+  sign that the current encounter's score block is the active one.
+- Next: third score screen (Capture/Holdout/boss) to confirm score-array index
+  and to find a live cumulative-kill slot. Capture immediately when the score
+  appears - the Hunted capture landed minutes later but still held the data.
+
+## 2026-11-29: third score screen - score array CONFIRMED
+- User report (Hunted #2, encounter 3): completion 100, kills 13 (130),
+  damage taken 117 (42), accuracy 51.19 (51), no ally 20, headshots 5 (25),
+  difficulty 1.50x, map +0.20x, mods -0.05x, total score 368,
+  multiplier 1.65x, encounter total 607, grade B.
+- CONFIRMED score history array, stride 0x40, one entry per completed encounter:
+  - `+0x6ED8` encounter 1 (Assault): high f32 426, low f32 1065
+  - `+0x6F18` encounter 2 (Hunted): high f32 311, low f32 528
+  - `+0x6F58` encounter 3 (Hunted): high f32 368, low f32 607
+  - All later slots (`+0x6F98`, `+0x6FD8`, ...) are 0. Three-state validated.
+  - high f32 = total score (sum of components), low f32 = total*multiplier.
+- CONFIRMED component records, stride 0x408:
+  - kills: `+0x1E68` = 7 (encounter 2), `+0x2270` = 13 (encounter 3)
+  - damage: `+0x1EA8` = 92 (encounter 2), `+0x22B0` = 117 (encounter 3)
+  - headshots: `+0x3EA8` = 5 (encounter 3); encounter 2's record is elsewhere
+    (likely `+0x3AA0`), so intra-record layout needs one more sample.
+  - Assault's record (encounter 1) is at a lower index than `+0x1E68`; the
+    component array does not start at `+0x1E68`. Do not assume index 0.
+  - These records are written at the score screen. They were 0 during combat,
+    so kills/score are NOT available live - only at results.
+- REJECT as mode candidates after exhaustive diff:
+  - 12/13-slot track `+0x538`..`+0xB38` is static across Assault and both
+    Hunted encounters; never contains a `t2r-hunted` hash.
+  - `+0x15B0` oscillates 5 during Assault live, 4 during Hunted live, 5 at
+    every score screen regardless of mode - screen-state, not mode.
+  - `+0xA0`/`+0xA8` change within a single Hunted encounter (17->27, 70->125).
+  - Brute-forcing 216 changed hash-like qwords against 1,033,262 game strings
+    decoded only `jackson` and `time`; no mode name.
+- Active mode pointer is NOT in the 0x10000-byte region. Boss identity also
+  unknown. Resolver must omit `{mode}` and boss text until found.
+- `+0x19D8` low dword = completed-encounter counter (0 during Assault,
+  1 at Assault score, 2 at Hunted score, 3 at Hunted #2 score). Usable as a
+  freshness signal for score/kill records.
+- Next: decide whether to keep hunting mode/boss (full process scan during a
+  live encounter, ~7 min) or proceed to issue #4 profile/spec with confirmed
+  fields only and explicit omissions.
+
+## 2026-11-29: Capture encounter (4th encounter), user continuing run to boss
+- `region_abby_capture_live.txt`, user-reported mode Capture, modifier "open a
+  safe". Operator/hub unchanged; completed-encounter counter `+0x19D8` low = 3.
+- Three-mode stable-differing slots: `+0x1978` = 0 (Assault live) / 1 (both
+  Hunted lives) / 2 (Capture live); `+0x1540` has three distinct 64-bit hashes.
+  `+0x1540` hashes are UNDECODED against 1,033,262 game strings -> likely a
+  random per-encounter id, REJECT as mode.
+- `+0x1978` AMBIGUOUS: score screens show 1 after Assault, 1 after Hunted #1,
+  2 after Hunted #2. It may be a distinct-mode index or encounter-depth value,
+  not a mode name. Do NOT use for `{mode}` until a 4th mode (Holdout/boss)
+  disambiguates it. If boss sets it to 3, still ambiguous between mode-index
+  and encounter-index; a Holdout sample after Capture would be decisive.
+- Plan agreed with user: continue the run to the boss. Capture each remaining
+  score screen, then at boss start run a fast region dump + full ~7 min scan
+  to hunt boss identity and active mode.

@@ -1,0 +1,250 @@
+=== global dump abby 2026-11-22 22:33:23.925391 ===
+base=0x7ff6082e0000 va=0x7ff60c43aa30 size=0x10000
+hits=148
+
++0x0001D8  C7B0F9AD15CF8832  EXE:ellie
++0x0001F8  013E9AA791C01074  EXE:ellie-astro
++0x000298  013E9AA791C01074  EXE:ellie-astro
++0x0002B8  013E9AA791C01074  EXE:ellie-astro
++0x000340  013E9AA791C01074  EXE:ellie-astro
++0x000380  013E9AA791C01074  EXE:ellie-astro
++0x000538  EBCE53DE89C1EBE5  GEN:t2r-assault
++0x0005C8  A0EFFA498C7EB732  EXE:yara
++0x000638  C71AF6B131B27D98  GEN:t2r-survival
++0x0006B8  EBCE53DE89C1EBE5  GEN:t2r-assault
++0x0007C8  F938CAA51D024F5E  EXE:manny
++0x000838  C71AF6B131B27D98  GEN:t2r-survival
++0x0008B8  C71AF6B131B27D98  GEN:t2r-survival
++0x000948  127282191DCC5414  EXE:lev
++0x0009B8  C71AF6B131B27D98  GEN:t2r-survival
++0x000A38  EBCE53DE89C1EBE5  GEN:t2r-assault
++0x000AB8  C71AF6B131B27D98  GEN:t2r-survival
++0x000B28  C3AC1A5D82CFFD39  EXE:hardware
++0x000B38  EBCE53DE89C1EBE5  GEN:t2r-assault
++0x000B70  DA94362BD238ACB6  EXE:time-limit
++0x000BA8  728547A3A517790D  EXE:infected-theater
++0x00B4C0  DA94362BD238ACB6  EXE:time-limit
++0x00C1F0  780F9AAC56FC54BB  EXE:rogue-set-custom-run-type
++0x00C208  5E22848122583AF6  EXE:rogue-force-remember-checkpoint
++0x00C220  8ACC5AAE69BFCC57  EXE:is-rogue-mode?
++0x00C280  9F622548FC9F992C  EXE:custom-run--get-blacklisted-skulls
++0x00C298  455BCCC12E856D27  EXE:rogue-is-custom-run-valid
++0x00C2B0  10176D1568E44B29  EXE:init-map-table-widget-offsets
++0x00C2C8  E8035E04E1197D3C  EXE:track-rogue-encounter-score
++0x00C320  CABD290A43FCCD41  EXE:custom-run--get-blacklisted-photo-filters-ui
++0x00C380  516C8542ED6AD1B4  EXE:rogue-get-all-score-data
++0x00C3C0  2878B72A9B7EEC7F  EXE:custom-run--set-skulls-enabled-by-unlock-level
++0x00C3D8  7D8C15B0E602F4E8  EXE:rogue-get-overall-mode
++0x00C3F0  AD5D475DF69EFD65  EXE:rogue-get-run-active
++0x00C430  D60C4DC9FB59F2C4  EXE:t2r-meta-trial-on-complete
++0x00C4E8  2AE55D59897ADBC3  EXE:custom-run--skulls-enabled?
++0x00C500  738232787B8B50F4  EXE:rogue-get-custom-run-name
++0x00C518  B89A68184A0F416B  EXE:track-rogue-encounter-end
++0x00C540  4CD524F86C8BC9A7  EXE:custom-run--is-hub-workbench-enabled?
++0x00C568  0C7A44489C51D108  EXE:track-rogue-run-score
++0x00C5C0  6A3037DF5BAC6510  EXE:custom-run--gambits-enabled?
++0x00C5E8  61C0A10A8CD6A551  EXE:rogue-get-next-random-number-for-category
++0x00C610  FE160BBBBCE6998A  EXE:rogue-get-most-recent-character
++0x00C628  F9F32B4822B8A98C  EXE:custom-run--is-chained-infected-blacklisted?
++0x00C640  0B9ACD0429C8CF73  EXE:get-photo-filter-modifer-render-setting-priority
++0x00C658  DA823185EC22D48A  EXE:rogue-get-daily-run-seed
++0x00C670  E9D64BEDAF6CDB09  EXE:rogue-set-run-active
++0x00C688  B4D62935DC269D72  EXE:custom-run--get-blacklisted-buddies
++0x00C6B0  4C5B3160F5EAA6F9  EXE:rogue-set-prng-category-seed
++0x00C7A8  021D6E4114B8AC1C  EXE:rogue-player-in-encounter?
++0x00C7C0  8CFEB382157E7E7E  EXE:track-rogue-encounter-start
++0x00C7D8  006E58EC322C04A2  EXE:rogue-update-run-checkpoint
++0x00C7F0  65F4284D046990BD  EXE:rogue-get-hub-subnode
++0x00C838  65318E39CF4E472C  EXE:was-previous-mode-daily
++0x00C868  BA7C825AFBDA03E1  EXE:should-show-rogue-spoiler?
++0x00C890  531877AE580EB428  EXE:is-rogue-mode-grounded?
++0x00C8C8  3226E578D9B07937  EXE:custom-run--get-max-num-skulls
++0x00C8E0  BAF4FADE52B94CAD  EXE:rogue-get-hub-node
++0x00C8F8  A7B5F8FC5AA1A18D  EXE:move-between-photos
++0x00C920  9261E1B2DD523647  EXE:rogue-get-is-resumed-run
++0x00C938  72145F464D66CC4E  EXE:custom-run--get-blacklisted-modes
++0x00C950  9B6DEF3F53A0D3DE  EXE:rogue-player-in-hub?
++0x00C968  BC572E292890D5AE  EXE:custom-run--is-vendor-enabled?
++0x00C980  AF157314B0686BB0  EXE:rogue-set-allow-quit
++0x00C9A8  63334930A88F1008  EXE:rogue-set-all-score-data
++0x00CA28  ED2566A1537CAD01  EXE:rogue-lookup-future-random-number-for-category
++0x00CA40  3CA2C79144C97CD4  EXE:is-rogue-menu-for-daily-run
++0x00CA58  5818F14C57292DC7  EXE:custom-run--get-override-seed
++0x00CA70  591F639BC3EF0A61  EXE:rogue-set-vendor-darray
++0x00CA98  AFDD10B7EE589D80  EXE:rogue-get-custom-run
++0x00CAC8  EB50622C963C17F2  EXE:custom-run--get-blacklisted-characters
++0x00CAF0  3B41498B8542EE37  EXE:custom-run--get-blacklisted-factions
++0x00CB20  1A41FFEDAB6639D3  EXE:rogue-set-run-info
++0x00CB48  B579C6707CFBF32F  EXE:track-rogue-skin-selected
++0x00CB80  1352EF2B4731BAB8  EXE:rogue-get-player-character
++0x00CB98  5AEFCC38AEADF7B6  EXE:custom-run--get-timer-preference
++0x00CBB0  2EFBA125E0D84CAE  EXE:rogue-check-for-prev-unlock-rewards
++0x00CC08  1DE475DAA1F421F0  EXE:rogue-menu-set-player-gun-skins
++0x00CC48  E2BD638301356EF3  EXE:rogue-does-prng-category-exist?
++0x00CC90  B8AB4D2D8939C2CF  EXE:rogue-run-complete
++0x00CCB8  A0A407DE75286E0C  EXE:custom-run--get-blacklisted-photo-filters
++0x00CCD0  8433024A77D110CB  EXE:custom-run--get-blacklisted-bosses
++0x00CCE8  4846FFB420172C82  EXE:rogue-menu-set-player-character
++0x00CD00  738232787B8B50F4  EXE:rogue-get-custom-run-name
++0x00CD38  FF8693FA47B7B31D  EXE:rogue-get-vendor-darray
++0x00CD70  1A9D40DF55931345  EXE:custom-run--are-dead-drops-enabled?
++0x00CD98  7657A54085BBB346  EXE:zoom-map-table-photos
++0x00CDB0  7D868659201A3F88  EXE:rogue-set-custom-run-name
++0x00CDC8  82EA9015ABA0D179  EXE:rogue-get-run-template
++0x00CE00  05234BBFB7DBAB1D  EXE:rogue-debug-backup-checkpoint
++0x00CE28  CB628927F6923982  EXE:set-active-photo-filter
++0x00CE60  DEA96864C04E3CC0  EXE:custom-run--using-override-seed?
++0x00CE88  F001AD69D49445AB  EXE:rogue-get-primary-seed
++0x00CEB0  A2FE7E7541B6B38A  EXE:set-gambit-stealth-kill-active
++0x00CEF8  0902C1A30E371F90  EXE:custom-run--filter-gambits-for-accessibility-enabled?
++0x00CF10  AF1345B05E9AFA1C  EXE:custom-run--has-blacklisted-factions?
++0x00CF38  11A4E1D3CED13973  EXE:rogue-store-hub
++0x00CF50  7E9C08D7FEB67918  EXE:debug-rogue-is-player-spawning-in-last-position?
++0x00CF68  0EB86C87ADEB07D8  EXE:custom-run--get-blacklisted-factions-ui
++0x00CF80  A3FCBC8490406922  EXE:rogue-debug-restore-backup-checkpoint
++0x00CFA0  8EB3EE245399936D  EXE:rogue-init-prngs
++0x00CFD8  08FE8BAD98B793E7  EXE:rogue-daily-run-waiting-for-score-response?
++0x00CFF0  29A04832F5A35CBE  EXE:rogue-menu-get-player-character
++0x00D008  A43B4BC284B58694  EXE:rogue-get-player-character-look
++0x00D060  CA924EF44CF427F4  EXE:custom-run--is-assault-mode-enabled-ui?
++0x00D078  FED5328A0676BCED  EXE:custom-run--is-dog-blacklisted?
++0x00D0C0  28034CE79B16E824  EXE:rogue-set-prng-seed
++0x00D0D8  3F45A4E45F66DF37  EXE:rogue-record-high-score
++0x00D0F0  078A944903FD326B  EXE:set-photo-filter-modifer-active
++0x00D108  ACDF9E15E3CC7E30  EXE:rogue-get-run-structure
++0x00D150  0EB6961FE8323B9E  EXE:rogue-debug-print-prng-seeds
++0x00D190  620B9E94887D7AC4  EXE:rogue-daily-run-score-post-failed?
++0x00D210  15D5ADBEB51628CF  EXE:Menu2::Page
++0x00D340  A66F075C5E15C15A  EXE:vendor-any-affordable?
++0x00D3F0  0DAA52DF04927C11  EXE:QuestionnairePage
++0x00D400  15D5ADBEB51628CF  EXE:Menu2::Page
++0x00D4E0  471F03020E2778F6  EXE:get-questionnaire-answer-string
++0x00D560  451FD3E63E320884  EXE:DataSourceQuestion
++0x00D570  9684C10F7501C4CF  EXE:Menu2::IDataSourceSelector
++0x00D660  7BA41F8D4EE92E65  EXE:DataSourceQuestionCheckbox
++0x00D670  451FD3E63E320884  EXE:DataSourceQuestion
++0x00D788  A62AEC7F2E6D976A  EXE:wait-show-questionnaire
++0x00D7A0  80E4535BD190498C  EXE:get-questionnaire-answer
++0x00E4A0  275E8941632A9AFA  EXE:Process
++0x00E5E0  1393CA34F80AF5A8  EXE:TaskManagerTimer
++0x00E5F0  9D2B1958A320A1B3  EXE:TaskManager
++0x00E6D0  1207556711E9191B  EXE:TaskManagerPlayMovie
++0x00E6E0  9D2B1958A320A1B3  EXE:TaskManager
++0x00E7C0  4FF5847CA3B9F2BC  EXE:TaskManagerCinematic
++0x00E7D0  9D2B1958A320A1B3  EXE:TaskManager
++0x00E8B0  7C6E831953B7CB6D  EXE:TaskManagerAi
++0x00E8C0  9D2B1958A320A1B3  EXE:TaskManager
++0x00EA00  0E7E211766836BCA  EXE:TaskManagerMessageDialog
++0x00EA10  9D2B1958A320A1B3  EXE:TaskManager
++0x00EB10  B63B35176D3EF748  EXE:TaskManagerPlayTask
++0x00EB20  9D2B1958A320A1B3  EXE:TaskManager
++0x00EC50  9D2B1958A320A1B3  EXE:TaskManager
++0x00EC60  3DCC22E271C19DE5  EXE:NdTaskManager
++0x00EE60  579080CAF119D111  EXE:select-mode-mark-complete
++0x00EED0  EDDBFE7A3468E7A7  EXE:go-select-mode-over
++0x00FB68  98CF36C8BC2D052C  EXE:reset-all-card-progress-event
++0x00FB88  8958D442DBF974E0  EXE:update-availability-card-event
++0x00FBA0  9B064F90039FE44B  EXE:collectible-objective-completed
++0x00FC70  8A25DDEF3673AFFE  EXE:*activities*
++0x00FD50  F09A755EF2225102  EXE:end-card-event
++0x00FD80  6F4C88BAE24CE9E2  EXE:menu-update-media-share-data
++0x00FDC0  FED48B01765D541C  EXE:collectible-stat-objective-completed
++0x00FDD8  E949B3C098A4CED9  EXE:start-card-event
+
+--- raw first 0x600 ---
+00000000  60 CE 04 0B F6 7F 00 00 00 00 00 00 00 00 00 00  `...............
+00000010  00 00 00 00 01 00 00 00 00 00 00 00 0C 00 00 00  ................
+00000020  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00000030  00 00 00 00 00 00 00 00 01 00 00 00 01 00 00 00  ................
+00000040  65 82 6C E5 BF DE 0C 55 00 00 00 00 00 00 00 00  e.l....U........
+00000050  0A A7 79 DF 61 8F 18 79 8F 11 7E DC AC 72 37 45  ..y.a..y..~..r7E
+00000060  39 26 7C FF 57 92 2C 6F 6F 5B 5F DF AA B2 80 54  9&|.W.,oo[_....T
+00000070  2B 05 54 DF AA 3A 73 54 CD 8C B2 90 F7 E5 BC 9B  +.T..:sT........
+00000080  01 00 00 00 00 00 00 00 FF FF FF FF E5 4E 00 00  .............N..
+00000090  00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00  ................
+000000A0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+000000B0  A8 54 0A 0B F6 7F 00 00 00 00 00 00 00 00 00 00  .T..............
+000000C0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+000000D0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+000000E0  00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+000000F0  70 CE 04 0B F6 7F 00 00 38 20 54 16 CF 81 5E D8  p.......8 T...^.
+00000100  01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00000110  00 40 F2 C5 11 00 00 00 00 40 F2 C5 11 00 00 00  .@.......@......
+00000120  00 C0 01 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00000130  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00000140  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00000150  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00000160  00 40 F2 C5 11 00 00 00 00 00 00 00 00 00 00 00  .@..............
+00000170  00 00 00 00 00 00 00 00 00 70 00 00 00 00 00 00  .........p......
+00000180  01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00000190  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+000001A0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+000001B0  A5 1B 00 00 01 00 00 00 65 82 6C E5 BF DE 0C 55  ........e.l....U
+000001C0  05 00 00 00 78 08 00 00 02 00 00 00 E5 4E 00 00  ....x........N..
+000001D0  7E 16 00 00 00 00 00 00 32 88 CF 15 AD F9 B0 C7  ~.......2.......
+000001E0  02 00 00 00 50 04 00 00 00 00 00 00 2A 51 00 00  ....P.......*Q..
+000001F0  F9 11 00 00 00 00 00 00 74 10 C0 91 A7 9A 3E 01  ........t.....>.
+00000200  00 00 00 00 88 06 00 00 00 00 00 00 E0 4E 00 00  .............N..
+00000210  7B 11 00 00 05 00 00 00 09 3A DF B9 1A A1 BF 66  {........:.....f
+00000220  00 00 00 00 24 08 00 00 00 00 00 00 E0 4E 00 00  ....$........N..
+00000230  31 10 00 00 02 00 00 00 13 68 D3 62 8E AD E7 57  1........h.b...W
+00000240  02 00 00 00 EA 08 00 00 00 00 00 00 E0 4E 00 00  .............N..
+00000250  D6 0F 00 00 01 00 00 00 35 84 EA 7E E3 9A 45 CA  ........5..~..E.
+00000260  00 00 00 00 A5 06 00 00 00 00 00 00 E0 4E 00 00  .............N..
+00000270  B1 0F 00 00 08 00 00 00 74 06 7B AB AA 93 95 B3  ........t.{.....
+00000280  00 00 00 00 F7 05 00 00 00 00 00 00 E0 4E 00 00  .............N..
+00000290  AF 0F 00 00 00 00 00 00 74 10 C0 91 A7 9A 3E 01  ........t.....>.
+000002A0  02 00 00 00 18 09 00 00 00 00 00 00 E0 4E 00 00  .............N..
+000002B0  AF 0F 00 00 00 00 00 00 74 10 C0 91 A7 9A 3E 01  ........t.....>.
+000002C0  02 00 00 00 18 09 00 00 00 00 00 00 E0 4E 00 00  .............N..
+000002D0  61 0F 00 00 09 00 00 00 69 EF 1B A4 19 D3 A0 9C  a.......i.......
+000002E0  00 00 00 00 5B 05 00 00 00 00 00 00 E0 4E 00 00  ....[........N..
+000002F0  0A 00 00 00 00 00 00 00 59 16 00 00 05 00 00 00  ........Y.......
+00000300  09 3A DF B9 1A A1 BF 66 05 00 00 00 E8 05 00 00  .:.....f........
+00000310  01 00 00 00 E1 4E 00 00 49 13 00 00 09 00 00 00  .....N..I.......
+00000320  69 EF 1B A4 19 D3 A0 9C 05 00 00 00 AA 06 00 00  i...............
+00000330  01 00 00 00 E2 4E 00 00 52 0D 00 00 00 00 00 00  .....N..R.......
+00000340  74 10 C0 91 A7 9A 3E 01 00 00 00 00 AE 05 00 00  t.....>.........
+00000350  01 00 00 00 E0 4E 00 00 4F 0C 00 00 03 00 00 00  .....N..O.......
+00000360  5F 71 F5 AD 52 EB 62 9D 00 00 00 00 0E 04 00 00  _q..R.b.........
+00000370  01 00 00 00 E0 4E 00 00 20 0C 00 00 00 00 00 00  .....N.. .......
+00000380  74 10 C0 91 A7 9A 3E 01 00 00 00 00 5D 05 00 00  t.....>.....]...
+00000390  01 00 00 00 E0 4E 00 00 FD 0B 00 00 0A 00 00 00  .....N..........
+000003A0  F7 A0 18 96 AD A0 86 A8 00 00 00 00 82 06 00 00  ................
+000003B0  01 00 00 00 E1 4E 00 00 9F 0B 00 00 05 00 00 00  .....N..........
+000003C0  09 3A DF B9 1A A1 BF 66 00 00 00 00 1E 05 00 00  .:.....f........
+000003D0  01 00 00 00 E0 4E 00 00 7F 0B 00 00 03 00 00 00  .....N..........
+000003E0  5F 71 F5 AD 52 EB 62 9D 00 00 00 00 E8 05 00 00  _q..R.b.........
+000003F0  01 00 00 00 E0 4E 00 00 75 0B 00 00 0B 00 00 00  .....N..u.......
+00000400  72 D2 9A B4 19 3F C9 7B 00 00 00 00 06 09 00 00  r....?.{........
+00000410  01 00 00 00 E1 4E 00 00 4A 0B 00 00 0A 00 00 00  .....N..J.......
+00000420  F7 A0 18 96 AD A0 86 A8 05 00 00 00 3C 03 00 00  ............<...
+00000430  01 00 00 00 E3 4E 00 00 0A 00 00 00 00 00 00 00  .....N..........
+00000440  62 33 64 37 35 63 38 63 62 35 32 64 63 35 37 33  b3d75c8cb52dc573
+00000450  64 62 38 35 31 34 61 38 36 37 62 62 62 37 65 65  db8514a867bbb7ee
+00000460  00 62 33 64 37 35 63 38 63 62 35 32 64 63 35 37  .b3d75c8cb52dc57
+00000470  33 64 62 38 35 31 34 61 38 36 37 62 62 62 37 65  3db8514a867bbb7e
+00000480  65 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  e...............
+00000490  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+000004A0  00 00 00 00 00 00 00 00 00 00 C2 10 B1 AA 40 40  ..............@@
+000004B0  00 00 6D 01 17 D3 39 40 00 00 00 00 00 00 00 00  ..m...9@........
+000004C0  00 00 00 00 58 02 00 00 00 00 00 00 00 00 00 00  ....X...........
+000004D0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+000004E0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+000004F0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00000500  00 00 00 00 00 00 00 00 00 00 00 00 FF FF FF FF  ................
+00000510  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00000520  01 00 00 00 00 00 00 00 FF 74 C7 6F B2 6C EE 3D  .........t.o.l.=
+00000530  00 00 00 00 00 00 00 00 E5 EB C1 89 DE 53 CE EB  .............S..
+00000540  5A 08 CD C2 BD 17 E4 47 00 00 00 00 00 00 00 00  Z......G........
+00000550  00 00 00 00 00 00 00 00 C0 37 F5 08 32 A0 53 56  .........7..2.SV
+00000560  00 00 00 00 03 00 00 00 03 00 00 00 00 00 00 00  ................
+00000570  83 16 54 9B 11 78 6A 59 00 00 00 00 00 00 00 00  ..T..xjY........
+00000580  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00000590  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+000005A0  01 00 00 00 00 00 00 00 4C DE 93 08 7D 57 12 F2  ........L...}W..
+000005B0  03 00 00 00 00 00 00 00 FD 85 CD 60 73 2D 76 9C  ...........`s-v.
+000005C0  D9 E8 FB 4C D8 E9 A6 38 32 B7 7E 8C 49 FA EF A0  ...L...82.~.I...
+000005D0  79 D2 5C 58 39 78 FE A3 CA B8 8D A2 9D 28 29 64  y.\X9x.......()d
+000005E0  00 00 00 00 00 00 00 00 05 00 00 00 00 00 00 00  ................
+000005F0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................

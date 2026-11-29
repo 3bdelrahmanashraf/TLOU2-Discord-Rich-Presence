@@ -1,0 +1,17 @@
+2026-11-29 14:31:12  worker started pid=3148 admin=True python=C:\Users\3bdelrahman\AppData\Local\Programs\Python\Python311\python.exe
+2026-11-29 14:31:12  mem_check pid=3928 regions=2512 readable=True
+2026-11-29 14:31:38  cue smoke_menu mode=region -> OK region=0
+2026-11-29 14:43:46  cue ellie_start mode=both -> OK region=0 scan=0
+2026-11-29 14:46:53  cue abby_start mode=region -> OK region=0
+2026-11-29 14:54:57  cue relaunch_smoke mode=region -> OK region=0
+2026-11-29 14:56:56  cue abby_encounter_ready mode=region -> OK region=0
+2026-11-29 14:59:18  cue abby_encounter_live mode=region -> OK region=0
+2026-11-29 15:02:13  cue abby_wave1_3kills mode=region -> OK region=0
+2026-11-29 15:04:58  cue abby_6kills_wave2 mode=region -> OK region=0
+2026-11-29 15:15:14  cue abby_complete_paused mode=region -> OK region=0
+2026-11-29 15:17:53  cue abby_score_screen mode=region -> OK region=0
+2026-11-29 15:24:51  cue abby_hunted_live mode=region -> OK region=0
+2026-11-29 15:31:16  cue abby_hunted_score mode=region -> OK region=0
+2026-11-29 15:37:09  cue abby_hunted2_live mode=region -> OK region=0
+2026-11-29 15:43:01  cue abby_hunted3_score mode=region -> OK region=0
+2026-11-29 15:51:30  cue abby_capture_live mode=region -> OK region=0

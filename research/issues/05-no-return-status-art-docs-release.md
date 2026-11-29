@@ -1,0 +1,38 @@
+# No Return status, art, docs, and release readiness
+
+## Summary
+Once No Return live fields are reliably resolved, integrate them into Discord presence, assets, docs, and release process. No release until approved.
+
+## Depends on
+- No Return memory resolver implementation (#TBD / issue 04)
+
+## Status layout (planned)
+- Line 1: `Playing as "{character}"`
+- Line 2: `{location} · {mode} · {kills} · {score}` (omit unknown parts)
+- Large image hover: `{location}`
+- Small image hover: `{character}`
+- Boss: no kills part; score only if known.
+- Planning board/no encounter: `No Return · planning board` or approved equivalent.
+
+## Art/tasks
+- Large image keys per location/boss.
+- Small operator portrait keys.
+- Fallback to `tlou2` + character portrait.
+- Update `DISCORD-ASSETS.txt` and upload checklist.
+
+## Docs/tasks
+- Update README No Return section from "in development" to actual shipped state only when true.
+- Add build/profile compatibility notes.
+- Update progress chart and changelog.
+- Add troubleshooting for unknown build/profile fallback.
+
+## Release gates
+- [ ] Spec approved.
+- [ ] Current build validated.
+- [ ] Offline tests pass.
+- [ ] Live smoke tests pass (Ellie/Abby, Hunted, Assault/Capture/Holdout, boss, planning board).
+- [ ] No wrong-value cases observed in smoke tests.
+- [ ] Art keys/fallbacks verified.
+- [ ] Docs/changelog/package updated.
+- [ ] Version bump decided/approved (v1.2.0 only proposed until approved).
+- [ ] Nexus/GitHub release prepared after approval.

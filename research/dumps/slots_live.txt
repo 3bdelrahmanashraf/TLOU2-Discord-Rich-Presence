@@ -1,0 +1,507 @@
+=== slots live 2026-11-22 22:55:51.311660 ===
+base=0x7ff6082e0000 region=0x7ff60c43aa30+0x10000
+
+registry counter=6112 list=0x7ff6118b8d48
+
+=== named hashes with neighboring .text pointers ===
++0x0001D8 C7B0F9AD15CF8832 EXE:ellie                                  
++0x0001F8 013E9AA791C01074 EXE:ellie-astro                            
++0x000298 013E9AA791C01074 EXE:ellie-astro                            
++0x0002B8 013E9AA791C01074 EXE:ellie-astro                            
++0x000340 013E9AA791C01074 EXE:ellie-astro                            
++0x000380 013E9AA791C01074 EXE:ellie-astro                            
++0x000538 EBCE53DE89C1EBE5 GEN:t2r-assault                            
++0x0005C8 A0EFFA498C7EB732 EXE:yara                                   
++0x000638 C71AF6B131B27D98 GEN:t2r-survival                           
++0x0006B8 EBCE53DE89C1EBE5 GEN:t2r-assault                            
++0x0007C8 F938CAA51D024F5E EXE:manny                                  
++0x000838 C71AF6B131B27D98 GEN:t2r-survival                           
++0x0008B8 C71AF6B131B27D98 GEN:t2r-survival                           
++0x000948 127282191DCC5414 EXE:lev                                    
++0x0009B8 C71AF6B131B27D98 GEN:t2r-survival                           
++0x000A38 EBCE53DE89C1EBE5 GEN:t2r-assault                            
++0x000AB8 C71AF6B131B27D98 GEN:t2r-survival                           
++0x000B28 C3AC1A5D82CFFD39 EXE:hardware                               
++0x000B38 EBCE53DE89C1EBE5 GEN:t2r-assault                            
++0x000B70 DA94362BD238ACB6 EXE:time-limit                             
++0x000BA8 728547A3A517790D EXE:infected-theater                       
++0x00B4C0 DA94362BD238ACB6 EXE:time-limit                             
++0x00C1F0 780F9AAC56FC54BB EXE:rogue-set-custom-run-type              
++0x00C208 5E22848122583AF6 EXE:rogue-force-remember-checkpoint        
++0x00C220 8ACC5AAE69BFCC57 EXE:is-rogue-mode?                         
++0x00C280 9F622548FC9F992C EXE:custom-run--get-blacklisted-skulls     
++0x00C298 455BCCC12E856D27 EXE:rogue-is-custom-run-valid              
++0x00C2B0 10176D1568E44B29 EXE:init-map-table-widget-offsets          
++0x00C2C8 E8035E04E1197D3C EXE:track-rogue-encounter-score            
++0x00C320 CABD290A43FCCD41 EXE:custom-run--get-blacklisted-photo-filters-ui 
++0x00C380 516C8542ED6AD1B4 EXE:rogue-get-all-score-data               
++0x00C3C0 2878B72A9B7EEC7F EXE:custom-run--set-skulls-enabled-by-unlock-level 
++0x00C3D8 7D8C15B0E602F4E8 EXE:rogue-get-overall-mode                 
++0x00C3F0 AD5D475DF69EFD65 EXE:rogue-get-run-active                   
++0x00C430 D60C4DC9FB59F2C4 EXE:t2r-meta-trial-on-complete             
++0x00C4E8 2AE55D59897ADBC3 EXE:custom-run--skulls-enabled?            
++0x00C500 738232787B8B50F4 EXE:rogue-get-custom-run-name              
++0x00C518 B89A68184A0F416B EXE:track-rogue-encounter-end              
++0x00C540 4CD524F86C8BC9A7 EXE:custom-run--is-hub-workbench-enabled?  
++0x00C568 0C7A44489C51D108 EXE:track-rogue-run-score                  
++0x00C5C0 6A3037DF5BAC6510 EXE:custom-run--gambits-enabled?           
++0x00C5E8 61C0A10A8CD6A551 EXE:rogue-get-next-random-number-for-category 
++0x00C610 FE160BBBBCE6998A EXE:rogue-get-most-recent-character        
++0x00C628 F9F32B4822B8A98C EXE:custom-run--is-chained-infected-blacklisted? 
++0x00C640 0B9ACD0429C8CF73 EXE:get-photo-filter-modifer-render-setting-priority 
++0x00C658 DA823185EC22D48A EXE:rogue-get-daily-run-seed               
++0x00C670 E9D64BEDAF6CDB09 EXE:rogue-set-run-active                   
++0x00C688 B4D62935DC269D72 EXE:custom-run--get-blacklisted-buddies    
++0x00C6B0 4C5B3160F5EAA6F9 EXE:rogue-set-prng-category-seed           
++0x00C7A8 021D6E4114B8AC1C EXE:rogue-player-in-encounter?             
++0x00C7C0 8CFEB382157E7E7E EXE:track-rogue-encounter-start            
++0x00C7D8 006E58EC322C04A2 EXE:rogue-update-run-checkpoint            
++0x00C7F0 65F4284D046990BD EXE:rogue-get-hub-subnode                  
++0x00C838 65318E39CF4E472C EXE:was-previous-mode-daily                
++0x00C868 BA7C825AFBDA03E1 EXE:should-show-rogue-spoiler?             
++0x00C890 531877AE580EB428 EXE:is-rogue-mode-grounded?                
++0x00C8C8 3226E578D9B07937 EXE:custom-run--get-max-num-skulls         
++0x00C8E0 BAF4FADE52B94CAD EXE:rogue-get-hub-node                     
++0x00C8F8 A7B5F8FC5AA1A18D EXE:move-between-photos                    
++0x00C920 9261E1B2DD523647 EXE:rogue-get-is-resumed-run               
++0x00C938 72145F464D66CC4E EXE:custom-run--get-blacklisted-modes      
++0x00C950 9B6DEF3F53A0D3DE EXE:rogue-player-in-hub?                   
++0x00C968 BC572E292890D5AE EXE:custom-run--is-vendor-enabled?         
++0x00C980 AF157314B0686BB0 EXE:rogue-set-allow-quit                   
++0x00C9A8 63334930A88F1008 EXE:rogue-set-all-score-data               
++0x00CA28 ED2566A1537CAD01 EXE:rogue-lookup-future-random-number-for-category 
++0x00CA40 3CA2C79144C97CD4 EXE:is-rogue-menu-for-daily-run            
++0x00CA58 5818F14C57292DC7 EXE:custom-run--get-override-seed          
++0x00CA70 591F639BC3EF0A61 EXE:rogue-set-vendor-darray                
++0x00CA98 AFDD10B7EE589D80 EXE:rogue-get-custom-run                   
++0x00CAC8 EB50622C963C17F2 EXE:custom-run--get-blacklisted-characters 
++0x00CAF0 3B41498B8542EE37 EXE:custom-run--get-blacklisted-factions   
++0x00CB20 1A41FFEDAB6639D3 EXE:rogue-set-run-info                     
++0x00CB48 B579C6707CFBF32F EXE:track-rogue-skin-selected              
++0x00CB80 1352EF2B4731BAB8 EXE:rogue-get-player-character             
++0x00CB98 5AEFCC38AEADF7B6 EXE:custom-run--get-timer-preference       
++0x00CBB0 2EFBA125E0D84CAE EXE:rogue-check-for-prev-unlock-rewards    
++0x00CC08 1DE475DAA1F421F0 EXE:rogue-menu-set-player-gun-skins        
++0x00CC48 E2BD638301356EF3 EXE:rogue-does-prng-category-exist?        
++0x00CC90 B8AB4D2D8939C2CF EXE:rogue-run-complete                     
++0x00CCB8 A0A407DE75286E0C EXE:custom-run--get-blacklisted-photo-filters 
++0x00CCD0 8433024A77D110CB EXE:custom-run--get-blacklisted-bosses     
++0x00CCE8 4846FFB420172C82 EXE:rogue-menu-set-player-character        
++0x00CD00 738232787B8B50F4 EXE:rogue-get-custom-run-name              
++0x00CD38 FF8693FA47B7B31D EXE:rogue-get-vendor-darray                
++0x00CD70 1A9D40DF55931345 EXE:custom-run--are-dead-drops-enabled?    
++0x00CD98 7657A54085BBB346 EXE:zoom-map-table-photos                  
++0x00CDB0 7D868659201A3F88 EXE:rogue-set-custom-run-name              
++0x00CDC8 82EA9015ABA0D179 EXE:rogue-get-run-template                 
++0x00CE00 05234BBFB7DBAB1D EXE:rogue-debug-backup-checkpoint          
++0x00CE28 CB628927F6923982 EXE:set-active-photo-filter                
++0x00CE60 DEA96864C04E3CC0 EXE:custom-run--using-override-seed?       
++0x00CE88 F001AD69D49445AB EXE:rogue-get-primary-seed                 
++0x00CEB0 A2FE7E7541B6B38A EXE:set-gambit-stealth-kill-active         
++0x00CEF8 0902C1A30E371F90 EXE:custom-run--filter-gambits-for-accessibility-enabled? 
++0x00CF10 AF1345B05E9AFA1C EXE:custom-run--has-blacklisted-factions?  
++0x00CF38 11A4E1D3CED13973 EXE:rogue-store-hub                        
++0x00CF50 7E9C08D7FEB67918 EXE:debug-rogue-is-player-spawning-in-last-position? 
++0x00CF68 0EB86C87ADEB07D8 EXE:custom-run--get-blacklisted-factions-ui 
++0x00CF80 A3FCBC8490406922 EXE:rogue-debug-restore-backup-checkpoint  
++0x00CFA0 8EB3EE245399936D EXE:rogue-init-prngs                       
++0x00CFD8 08FE8BAD98B793E7 EXE:rogue-daily-run-waiting-for-score-response? 
++0x00CFF0 29A04832F5A35CBE EXE:rogue-menu-get-player-character        
++0x00D008 A43B4BC284B58694 EXE:rogue-get-player-character-look        
++0x00D060 CA924EF44CF427F4 EXE:custom-run--is-assault-mode-enabled-ui? 
++0x00D078 FED5328A0676BCED EXE:custom-run--is-dog-blacklisted?        
++0x00D0C0 28034CE79B16E824 EXE:rogue-set-prng-seed                    
++0x00D0D8 3F45A4E45F66DF37 EXE:rogue-record-high-score                
++0x00D0F0 078A944903FD326B EXE:set-photo-filter-modifer-active        
++0x00D108 ACDF9E15E3CC7E30 EXE:rogue-get-run-structure                
++0x00D150 0EB6961FE8323B9E EXE:rogue-debug-print-prng-seeds           
++0x00D190 620B9E94887D7AC4 EXE:rogue-daily-run-score-post-failed?     
++0x00D210 15D5ADBEB51628CF EXE:Menu2::Page                            
++0x00D340 A66F075C5E15C15A EXE:vendor-any-affordable?                 
++0x00D3F0 0DAA52DF04927C11 EXE:QuestionnairePage                      
++0x00D400 15D5ADBEB51628CF EXE:Menu2::Page                            
++0x00D4E0 471F03020E2778F6 EXE:get-questionnaire-answer-string        
++0x00D560 451FD3E63E320884 EXE:DataSourceQuestion                     
++0x00D570 9684C10F7501C4CF EXE:Menu2::IDataSourceSelector             
++0x00D660 7BA41F8D4EE92E65 EXE:DataSourceQuestionCheckbox             
++0x00D670 451FD3E63E320884 EXE:DataSourceQuestion                     
++0x00D788 A62AEC7F2E6D976A EXE:wait-show-questionnaire                
++0x00D7A0 80E4535BD190498C EXE:get-questionnaire-answer               
++0x00E4A0 275E8941632A9AFA EXE:Process                                
++0x00E5E0 1393CA34F80AF5A8 EXE:TaskManagerTimer                       
++0x00E5F0 9D2B1958A320A1B3 EXE:TaskManager                            
++0x00E6D0 1207556711E9191B EXE:TaskManagerPlayMovie                   
++0x00E6E0 9D2B1958A320A1B3 EXE:TaskManager                            
++0x00E7C0 4FF5847CA3B9F2BC EXE:TaskManagerCinematic                   
++0x00E7D0 9D2B1958A320A1B3 EXE:TaskManager                            
++0x00E8B0 7C6E831953B7CB6D EXE:TaskManagerAi                          
++0x00E8C0 9D2B1958A320A1B3 EXE:TaskManager                            
++0x00EA00 0E7E211766836BCA EXE:TaskManagerMessageDialog               
++0x00EA10 9D2B1958A320A1B3 EXE:TaskManager                            
++0x00EB10 B63B35176D3EF748 EXE:TaskManagerPlayTask                    
++0x00EB20 9D2B1958A320A1B3 EXE:TaskManager                            
++0x00EC50 9D2B1958A320A1B3 EXE:TaskManager                            
++0x00EC60 3DCC22E271C19DE5 EXE:NdTaskManager                          
++0x00EE60 579080CAF119D111 EXE:select-mode-mark-complete              
++0x00EED0 EDDBFE7A3468E7A7 EXE:go-select-mode-over                    
++0x00FB68 98CF36C8BC2D052C EXE:reset-all-card-progress-event          
++0x00FB88 8958D442DBF974E0 EXE:update-availability-card-event         
++0x00FBA0 9B064F90039FE44B EXE:collectible-objective-completed        
++0x00FC70 8A25DDEF3673AFFE EXE:*activities*                           
++0x00FD50 F09A755EF2225102 EXE:end-card-event                         
++0x00FD80 6F4C88BAE24CE9E2 EXE:menu-update-media-share-data           
++0x00FDC0 FED48B01765D541C EXE:collectible-stat-objective-completed   
++0x00FDD8 E949B3C098A4CED9 EXE:start-card-event                       
+
+=== all .text pointers in region ===
+
+=== raw around +0x00..+0x100 and +0xC000 ===
+-- +0x0 --
++0x000000 00007FF60B04CE60
++0x000008 0000000000000000
++0x000010 0000000100000000
++0x000018 0000000C00000000
++0x000020 0000000000000000
++0x000028 0000000000000000
++0x000030 0000000000000000
++0x000038 0000000100000001
++0x000040 550CDEBFE56C8265
++0x000048 0000000000000000
++0x000050 79188F61DF79A70A
++0x000058 453772ACDC7E118F
++0x000060 6F2C9257FF7C2639
++0x000068 E44323430439488C
++0x000070 B683FAB39B5A64A4
++0x000078 9BBCE1F790B28601
++0x000080 0000000000000101
++0x000088 00004EE5FFFFFFFF
++0x000090 0000000000000000
++0x000098 0000000100000000
++0x0000A0 0000000000000000
++0x0000A8 0000000000000000
++0x0000B0 00007FF60B0A54A8
++0x0000B8 0000000000000000
++0x0000C0 0000000000000000
++0x0000C8 0000000000000000
++0x0000D0 0000000000000000
++0x0000D8 0000000000000000
++0x0000E0 0000000000010000
++0x0000E8 0000000000000000
++0x0000F0 00007FF60B04CE70
++0x0000F8 D85E81CF16542038
+-- +0xC000 --
++0x00C000 0000000000000000
++0x00C008 0000000000000000
++0x00C010 0000000000000000
++0x00C018 0000000000000000
++0x00C020 0000000000000000
++0x00C028 0000000000000000
++0x00C030 0000000000000000
++0x00C038 00000011B654F590
++0x00C040 00000000800000D5
++0x00C048 0000000000000000
++0x00C050 0000000000000000
++0x00C058 00000011B6412E38
++0x00C060 00000011B2274140
++0x00C068 CF0A96427FC83677
++0x00C070 CE0F3FC7234BCF04
++0x00C078 0000000000000001
++0x00C080 00000000800000CE
++0x00C088 00000011B6412E20
++0x00C090 00000011B2274140
++0x00C098 BFFD97E13DCCB0DB
++0x00C0A0 CE0F3FC7234BCF04
++0x00C0A8 0000000000000001
++0x00C0B0 00000000800000CF
++0x00C0B8 0000000000000000
++0x00C0C0 0000000000000000
++0x00C0C8 0000000000000000
++0x00C0D0 0000000000000000
++0x00C0D8 0000000000000000
++0x00C0E0 0000000000000000
++0x00C0E8 0000000000000000
++0x00C0F0 0000000000000000
++0x00C0F8 0000000000000000
+-- +0xC180 --
++0x00C180 0000000000000000
++0x00C188 00000011B649E108
++0x00C190 00000011B2274260
++0x00C198 A4F7B3EEE7FB3BAE
++0x00C1A0 2250EECA30E506BA
++0x00C1A8 0000000000000001
++0x00C1B0 00000000800000D1
++0x00C1B8 0000000000000000
++0x00C1C0 0000000000000000
++0x00C1C8 0000000000000000
++0x00C1D0 0000000000000000
++0x00C1D8 00007FF60B136270
++0x00C1E0 00007FF60932A6E0
++0x00C1E8 00007FF60C447BD0
++0x00C1F0 780F9AAC56FC54BB
++0x00C1F8 00007FF60C4477D8
++0x00C200 00007FF60C447278
++0x00C208 5E22848122583AF6
++0x00C210 00007FF60C446E00
++0x00C218 00007FF60C447230
++0x00C220 8ACC5AAE69BFCC57
++0x00C228 00007FF60C447BB8
++0x00C230 00007FF60B136270
++0x00C238 00007FF60932C2F0
++0x00C240 00007FF60B136270
++0x00C248 00007FF60932C3B0
++0x00C250 00007FF60B136270
++0x00C258 00007FF60932C8C0
++0x00C260 00001FF3FFFFFFFF
++0x00C268 00007FF60B136270
++0x00C270 00007FF60932B390
++0x00C278 00007FF60C446DC0
+
+=== thunk slot resolutions ===
+slot=0x14413de40 ptr=00007FF60B136270 ?                      EXE:is-player-upgrade-unlocked-from-checkpoint-HACK?
+slot=0x14413ddf8 ptr=00007FF60B136270 ?                      EXE:is-upgrade-unlocked-any-weapon-from-checkpoint-HACK?
+slot=0x1435c9ab0 ptr=00007FF60B040A58 ?                      EXE:hud2-set-upgrade-component-upgraded
+slot=0x14413fa30 ptr=00007FF60B136270 ?                      EXE:get-post-death-tip-age
+slot=0x14413fa20 ptr=00007FF60B136270 ?                      EXE:promote-post-death-tip-collection
+slot=0x14413fa50 ptr=00007FF60B136270 ?                      EXE:promote-post-death-tip
+slot=0x1435cb190 ptr=00007FF60AE2C3F0 ?                      EXE:freeze-time-in-backpack?
+slot=0x1435cb230 ptr=00007FF60AE2A2F8 ?                      EXE:get-current-craftable-item-for-weapon
+slot=0x1435cb460 ptr=00007FF60AE2E538 ?                      EXE:get-weapon-cross-submenu-focused-item-id
+slot=0x1435cb3c0 ptr=00007FF60AFB2A90 ?                      EXE:get-weapon-cross-submenu-inv-index
+slot=0x1435cb5f0 ptr=00007FF60AE296B0 ?                      EXE:hud2-mark-weapon-cross-dirty
+slot=0x1435cb5a0 ptr=00007FF60AF4FB20 ?                      EXE:hud2-mark-weapon-cross-item-dirty
+slot=0x1435cb640 ptr=00007FF60AF4FB20 ?                      EXE:hud2-weapon-cross-clear-lines
+slot=0x1435cb820 ptr=00007FF60AFA5FD8 ?                      EXE:is-cursor-hovering-focused-slot?
+slot=0x1435cb870 ptr=00007FF60B0482F0 ?                      EXE:is-submenu-slot-path-in-submenu?
+slot=0x1435cb730 ptr=00007FF60AE2C3F0 ?                      EXE:is-weapon-cross-toggle-setting-enabled?
+slot=0x1435cb8c0 ptr=00007FF60AF4FB20 ?                      EXE:notify-input-method-change
+slot=0x1435cb1e0 ptr=00007FF60AE294F0 ?                      EXE:player-can-toggle-ammo?
+slot=0x1435cb0a0 ptr=00007FF60AF4FB48 ?                      EXE:refresh-weapon-cross-slot-highlights
+slot=0x1435cb780 ptr=00007FF60AFB1C18 ?                      EXE:set-allow-hud-container-focus
+slot=0x1435cb0f0 ptr=00007FF60AFB1C18 ?                      EXE:set-weapon-cross-accessed-via-quick-swap
+slot=0x1435cb7d0 ptr=00007FF60AFB1C18 ?                      EXE:set-weapon-cross-cursor-visible
+slot=0x1435cb140 ptr=00007FF60AFB1C18 ?                      EXE:set-weapon-cross-slot-accessed-via-slot-shortcut
+slot=0x1435cb410 ptr=00007FF60B048008 ?                      EXE:set-weapon-cross-submenu-tutorial-flashing
+slot=0x1435cb6e0 ptr=00007FF60AE2C3F0 ?                      EXE:use-clicky-mnk-controls?
+slot=0x1435cb690 ptr=00007FF60AE2C3F0 ?                      EXE:use-new-mnk-controls?
+slot=0x1435cb4b0 ptr=00007FF60AE2E538 ?                      EXE:weapon-cross-get-widget-at-inv-index
+slot=0x1435cb2d0 ptr=00007FF60AF4FB48 ?                      EXE:weapon-cross-hide-submenu
+slot=0x1435cb050 ptr=00007FF60AE2C3F0 ?                      EXE:weapon-cross-in-code?
+slot=0x1435cb500 ptr=00007FF60B048150 ?                      EXE:weapon-cross-map-slot-component-to-inv-index
+slot=0x1435cb550 ptr=00007FF60B048150 ?                      EXE:weapon-cross-map-slot-component-to-physical-index
+slot=0x1435cb320 ptr=00007FF60B048050 ?                      EXE:weapon-cross-set-submenu-disabled
+slot=0x1435cb280 ptr=00007FF60B048008 ?                      EXE:weapon-cross-show-submenu
+slot=0x14415a340 ptr=00007FF60B136270 ?                      EXE:t2r-meta-challenge-push-trial-page
+slot=0x144159d90 ptr=00007FF60B136270 ?                      EXE:t2r-meta-trial-updates-add
+slot=0x14415a7f8 ptr=00007FF60B136270 ?                      EXE:t2r-meta-trial-updates-clear
+slot=0x14415a138 ptr=00007FF60B136270 ?                      EXE:t2r-meta-trial-updates-count
+slot=0x14415a008 ptr=00007FF60B136270 ?                      EXE:t2r-meta-trial-updates-get-delay-anim-time
+slot=0x14415a118 ptr=00007FF60B136270 ?                      EXE:t2r-meta-trial-updates-get-new-trial-anim-time
+slot=0x14415a498 ptr=00007FF60B136270 ?                      EXE:t2r-meta-trial-updates-get-progress-anim-time
+slot=0x14415a670 ptr=00007FF60B136270 ?                      EXE:t2r-meta-trial-updates-get
+slot=0x144159ed8 ptr=00007FF60B136270 ?                      EXE:t2r-meta-trial-updates-init
+slot=0x14415a180 ptr=00007FF60B136270 ?                      EXE:t2r-meta-trial-updates-query-next-completion-anim
+slot=0x14415a458 ptr=00007FF60B136270 ?                      EXE:t2r-meta-trial-updates-query-next-new-track-anim
+slot=0x14415a128 ptr=00007FF60B136270 ?                      EXE:t2r-meta-trial-updates-query-next-new-trial-anim
+slot=0x144159db8 ptr=00007FF60B136270 ?                      EXE:t2r-meta-trial-updates-query-next-progress-anim
+slot=0x14415a808 ptr=00007FF60B136270 ?                      EXE:t2r-meta-trial-updates-reset-anim-index
+slot=0x14415a830 ptr=00007FF60B136270 ?                      EXE:t2r-meta-trial-updates-reward-clear
+slot=0x14415a4e8 ptr=00007FF60B136270 ?                      EXE:t2r-meta-trial-updates-reward-count
+slot=0x14415a158 ptr=00007FF60B136270 ?                      EXE:t2r-meta-trial-updates-reward-shown-count
+slot=0x144159ff8 ptr=00007FF60B136270 ?                      EXE:t2r-meta-trial-updates-show-next-completion-anim
+slot=0x144159ee8 ptr=00007FF60B136270 ?                      EXE:t2r-meta-trial-updates-show-next-new-track-anim
+slot=0x14415a148 ptr=00007FF60B136270 ?                      EXE:t2r-meta-trial-updates-show-next-new-trial-anim
+slot=0x144159ec8 ptr=00007FF60B136270 ?                      EXE:t2r-meta-trial-updates-show-next-progress-anim
+slot=0x14415a4a8 ptr=00007FF60B136270 ?                      EXE:t2r-meta-trial-updates-show-next-reward
+slot=0x14415a6b0 ptr=00007FF60B136270 ?                      EXE:t2r-meta-trial-updates-refresh-visible-list
+slot=0x144167598 ptr=00007FF60B136270 ?                      EXE:rogue-does-prng-category-exist?
+slot=0x144166e90 ptr=00007FF60B136270 ?                      EXE:rogue-init-prngs
+slot=0x1441672d0 ptr=00007FF60B136270 ?                      EXE:rogue-lookup-future-random-number-for-category
+slot=0x1441672e0 ptr=00007FF60B136270 ?                      EXE:rogue-daily-run-score-post-failed?
+slot=0x144167610 ptr=00007FF60B136270 ?                      EXE:rogue-daily-run-waiting-for-score-response?
+slot=0x1441673c0 ptr=00007FF60B136270 ?                      EXE:rogue-debug-print-prng-seeds
+slot=0x1441673e8 ptr=00007FF60B136270 ?                      EXE:rogue-get-daily-run-seed
+slot=0x1441679f0 ptr=00007FF60B136270 ?                      EXE:rogue-get-primary-seed
+slot=0x144167ab8 ptr=00007FF60B136270 ?                      EXE:rogue-set-prng-category-seed
+slot=0x144167600 ptr=00007FF60B136270 ?                      EXE:rogue-set-prng-seed
+slot=0x144167b68 ptr=00007FF60B136270 ?                      EXE:custom-run--are-dead-drops-enabled?
+slot=0x144167a78 ptr=00007FF60B136270 ?                      EXE:custom-run--filter-gambits-for-accessibility-enabled?
+slot=0x1441678f0 ptr=00007FF60B136270 ?                      EXE:custom-run--gambits-enabled?
+slot=0x144166c08 ptr=00007FF60B136270 ?                      EXE:custom-run--get-blacklisted-bosses
+slot=0x144167240 ptr=00007FF60B136270 ?                      EXE:custom-run--get-blacklisted-buddies
+slot=0x144166d90 ptr=00007FF60B136270 ?                      EXE:custom-run--get-blacklisted-characters
+slot=0x144166fa8 ptr=00007FF60B136270 ?                      EXE:custom-run--get-blacklisted-factions-ui
+slot=0x1441679e0 ptr=00007FF60B136270 ?                      EXE:custom-run--get-blacklisted-factions
+slot=0x144167338 ptr=00007FF60B136270 ?                      EXE:custom-run--get-blacklisted-modes
+slot=0x144167778 ptr=00007FF60B136270 ?                      EXE:custom-run--get-blacklisted-photo-filters
+slot=0x144167538 ptr=00007FF60B136270 ?                      EXE:custom-run--get-max-num-skulls
+slot=0x144167b58 ptr=00007FF60B136270 ?                      EXE:custom-run--get-override-seed
+slot=0x144167900 ptr=00007FF60B136270 ?                      EXE:custom-run--get-timer-preference
+slot=0x144167910 ptr=00007FF60B136270 ?                      EXE:custom-run--has-blacklisted-factions?
+slot=0x144167b48 ptr=00007FF60B136270 ?                      EXE:custom-run--is-assault-mode-enabled-ui?
+slot=0x144167250 ptr=00007FF60B136270 ?                      EXE:custom-run--is-chained-infected-blacklisted?
+slot=0x144166d28 ptr=00007FF60B136270 ?                      EXE:custom-run--is-dog-blacklisted?
+slot=0x1441676a8 ptr=00007FF60B136270 ?                      EXE:custom-run--is-vendor-enabled?
+slot=0x1441672a8 ptr=00007FF60B136270 ?                      EXE:custom-run--using-override-seed?
+slot=0x1441677b0 ptr=00007FF60B136270 ?                      EXE:custom-run--skulls-enabled?
+slot=0x144166e70 ptr=00007FF60B136270 ?                      EXE:rogue-debug-restore-backup-checkpoint
+slot=0x144167808 ptr=00007FF60B136270 ?                      EXE:debug-rogue-is-player-spawning-in-last-position?
+slot=0x144167750 ptr=00007FF60B136270 ?                      EXE:get-photo-filter-modifer-render-setting-priority
+slot=0x144166c98 ptr=00007FF60B136270 ?                      EXE:init-map-table-widget-offsets
+slot=0x144167b98 ptr=00007FF60B136270 ?                      EXE:move-between-photos
+slot=0x1441678a0 ptr=00007FF60B136270 ?                      EXE:zoom-map-table-photos
+slot=0x144166ed0 ptr=00007FF60B136270 ?                      EXE:is-rogue-menu-for-daily-run
+slot=0x144167950 ptr=00007FF60B136270 ?                      EXE:is-rogue-mode-grounded?
+slot=0x144167230 ptr=00007FF60B136270 ?                      EXE:is-rogue-mode?
+slot=0x144166e38 ptr=00007FF60B136270 ?                      EXE:rogue-check-for-prev-unlock-rewards
+slot=0x144166fb8 ptr=00007FF60B136270 ?                      EXE:track-rogue-encounter-end
+slot=0x144167698 ptr=00007FF60B136270 ?                      EXE:track-rogue-encounter-start
+slot=0x144167278 ptr=00007FF60B136270 ?                      EXE:rogue-force-remember-checkpoint
+slot=0x144166e80 ptr=00007FF60B136270 ?                      EXE:rogue-get-all-score-data
+slot=0x144167000 ptr=00007FF60B136270 ?                      EXE:rogue-get-custom-run-name
+slot=0x144166c60 ptr=00007FF60B136270 ?                      EXE:rogue-get-custom-run-name
+slot=0x144167868 ptr=00007FF60B136270 ?                      EXE:rogue-get-custom-run
+slot=0x144166d08 ptr=00007FF60B136270 ?                      EXE:rogue-get-hub-node
+slot=0x144167620 ptr=00007FF60B136270 ?                      EXE:rogue-get-hub-subnode
+slot=0x1441674b0 ptr=00007FF60B136270 ?                      EXE:rogue-get-is-resumed-run
+slot=0x1441670c8 ptr=00007FF60B136270 ?                      EXE:rogue-get-most-recent-character
+slot=0x144166d18 ptr=00007FF60B136270 ?                      EXE:rogue-get-overall-mode
+slot=0x144167648 ptr=00007FF60B136270 ?                      EXE:rogue-get-player-character-look
+slot=0x144167788 ptr=00007FF60B136270 ?                      EXE:rogue-get-player-character
+slot=0x144166c70 ptr=00007FF60B136270 ?                      EXE:rogue-get-run-active
+slot=0x144166d70 ptr=00007FF60B136270 ?                      EXE:rogue-get-run-structure
+slot=0x144167ba8 ptr=00007FF60B136270 ?                      EXE:rogue-get-run-template
+slot=0x144166fd8 ptr=00007FF60B136270 ?                      EXE:rogue-get-vendor-darray
+slot=0x144167588 ptr=00007FF60B136270 ?                      EXE:rogue-is-custom-run-valid
+slot=0x1441675f0 ptr=00007FF60B136270 ?                      EXE:rogue-player-in-encounter?
+slot=0x144166ef0 ptr=00007FF60B136270 ?                      EXE:rogue-player-in-hub?
+slot=0x144167688 ptr=00007FF60B136270 ?                      EXE:rogue-menu-get-player-character
+slot=0x144166f00 ptr=00007FF60B136270 ?                      EXE:rogue-menu-set-player-gun-skins
+slot=0x144167740 ptr=00007FF60B136270 ?                      EXE:rogue-record-high-score
+slot=0x144167ad8 ptr=00007FF60B136270 ?                      EXE:rogue-run-complete
+slot=0x144166ea0 ptr=00007FF60B136270 ?                      EXE:track-rogue-run-score
+slot=0x144167a68 ptr=00007FF60B136270 ?                      EXE:rogue-set-all-score-data
+slot=0x144166c80 ptr=00007FF60B136270 ?                      EXE:rogue-set-allow-quit
+slot=0x144167a48 ptr=00007FF60B136270 ?                      EXE:rogue-set-custom-run-name
+slot=0x144167bd0 ptr=00007FF60B136270 ?                      EXE:rogue-set-custom-run-type
+slot=0x144166fc8 ptr=00007FF60B136270 ?                      EXE:rogue-set-run-active
+slot=0x144166f80 ptr=00007FF60B136270 ?                      EXE:rogue-set-run-info
+slot=0x144166e48 ptr=00007FF60B136270 ?                      EXE:rogue-store-hub
+slot=0x144166ec0 ptr=00007FF60B136270 ?                      EXE:set-active-photo-filter
+slot=0x1441676d0 ptr=00007FF60B136270 ?                      EXE:set-gambit-stealth-kill-active
+slot=0x144167878 ptr=00007FF60B136270 ?                      EXE:set-photo-filter-modifer-active
+slot=0x144166dd8 ptr=00007FF60B136270 ?                      EXE:should-show-rogue-spoiler?
+slot=0x144166d80 ptr=00007FF60B136270 ?                      EXE:t2r-meta-trial-on-complete
+slot=0x144167ac8 ptr=00007FF60B136270 ?                      EXE:track-rogue-skin-selected
+slot=0x144166d38 ptr=00007FF60B136270 ?                      EXE:rogue-debug-backup-checkpoint
+slot=0x144167560 ptr=00007FF60B136270 ?                      EXE:rogue-update-run-checkpoint
+slot=0x144166f58 ptr=00007FF60B136270 ?                      EXE:was-previous-mode-daily
+slot=0x144167db0 ptr=00007FF60B136270 ?                      EXE:vendor-any-affordable?
+slot=0x144168190 ptr=00007FF60B136270 ?                      EXE:get-questionnaire-answer-string
+slot=0x144167ef8 ptr=00007FF60B136270 ?                      EXE:get-questionnaire-answer
+slot=0x144168070 ptr=00007FF60B136270 ?                      EXE:wait-show-questionnaire
+slot=0x14416a6c0 ptr=00007FF60B136270 ?                      EXE:collectible-objective-completed
+slot=0x14416a750 ptr=00007FF60B136270 ?                      EXE:collectible-stat-objective-completed
+slot=0x14416a6d0 ptr=00007FF60B136270 ?                      EXE:end-card-event
+slot=0x14416a818 ptr=00007FF60B136270 ?                      EXE:reset-all-card-progress-event
+slot=0x14416a7d8 ptr=00007FF60B136270 ?                      EXE:start-card-event
+slot=0x14416bde8 ptr=00007FF60B136270 ?                      EXE:add-boat-to-water-manager
+slot=0x14416aea0 ptr=00007FF60B136270 ?                      EXE:boat-calc-ap-for-blend
+slot=0x14416bea8 ptr=00007FF60B136270 ?                      EXE:boat-constrain
+slot=0x14416d818 ptr=00007FF60B136270 ?                      EXE:boat-disable-interact
+slot=0x14416c980 ptr=00007FF60B136270 ?                      EXE:boat-engines-running?
+slot=0x14416bf18 ptr=00007FF60B136270 ?                      EXE:boat-entry-blocked?
+slot=0x14416c8e0 ptr=00007FF60B136270 ?                      EXE:boat-entry-get-ground-height
+slot=0x14416c918 ptr=00007FF60B136270 ?                      EXE:boat-entry-get-water-height
+slot=0x14416be88 ptr=00007FF60B136270 ?                      EXE:boat-force-engine-on
+slot=0x14416d538 ptr=00007FF60B136270 ?                      EXE:boat-force-location
+slot=0x14416be98 ptr=00007FF60B136270 ?                      EXE:boat-get-center-of-mass-locator
+slot=0x14416d2d0 ptr=00007FF60B136270 ?                      EXE:boat-get-entry-index
+slot=0x14416d1f8 ptr=00007FF60B136270 ?                      EXE:boat-get-g-meter
+slot=0x14416d2e8 ptr=00007FF60B136270 ?                      EXE:boat-get-hull-force
+slot=0x14416ae90 ptr=00007FF60B136270 ?                      EXE:boat-get-speed
+slot=0x14416be38 ptr=00007FF60B136270 ?                      EXE:boat-motor-is-enabled?
+slot=0x14416c990 ptr=00007FF60B136270 ?                      EXE:boat-motor-set-enabled
+slot=0x14416d698 ptr=00007FF60B136270 ?                      EXE:boat-motor-override-top-speed
+slot=0x14416d558 ptr=00007FF60B136270 ?                      EXE:boat-override-camera-settings
+slot=0x14416d6f8 ptr=00007FF60B136270 ?                      EXE:boat-override-drag-coefficient
+slot=0x14416d238 ptr=00007FF60B136270 ?                      EXE:boat-self-drive-stop
+slot=0x14416aec8 ptr=00007FF60B136270 ?                      EXE:boat-self-drive
+slot=0x14416be50 ptr=00007FF60B136270 ?                      EXE:boat-set-water-mask
+slot=0x14416aed8 ptr=00007FF60B136270 ?                      
+slot=0x14416d548 ptr=00007FF60B136270 ?                      EXE:boat-steering-is-enabled?
+slot=0x14416bb90 ptr=00007FF60B136270 ?                      EXE:boat-steering-set-enabled
+slot=0x14416be28 ptr=00007FF60B136270 ?                      EXE:boat-stick-acceleration?
+slot=0x14416be60 ptr=00007FF60B136270 ?                      EXE:calculate-mine-target
+slot=0x14416d2c0 ptr=00007FF60B136270 ?                      EXE:get-closest-enemy-boat
+slot=0x14416c908 ptr=00007FF60B136270 ?                      EXE:is-driveable-boat?
+slot=0x14416d580 ptr=00007FF60B136270 ?                      EXE:set-boat-constraint-stiffness
+slot=0x14416dca8 ptr=00007FF60B136270 ?                      EXE:nav-vehicle-clear-top-speed-override
+slot=0x14416dd60 ptr=00007FF60B136270 ?                      EXE:nav-vehicle-find-reachable-location-near-locator
+slot=0x14416db60 ptr=00007FF60B136270 ?                      EXE:nav-vehicle-find-reachable-location-near-object
+slot=0x14416dc98 ptr=00007FF60B136270 ?                      EXE:nav-vehicle-is-stopped?
+slot=0x14416ddb0 ptr=00007FF60B136270 ?                      EXE:nav-vehicle-move-to
+slot=0x14416ddd0 ptr=00007FF60B136270 ?                      EXE:nav-vehicle-set-top-speed-override
+slot=0x14416ddc0 ptr=00007FF60B136270 ?                      EXE:nav-vehicle-single-frame-force-reverse
+slot=0x14416dbe8 ptr=00007FF60B136270 ?                      EXE:nav-vehicle-stop
+slot=0x14416dbc8 ptr=00007FF60B136270 ?                      EXE:nav-vehicle-update-destination
+slot=0x14416dbd8 ptr=00007FF60B136270 ?                      EXE:wait-nav-vehicle-move-to
+slot=0x14416dbf8 ptr=00007FF60B136270 ?                      EXE:wait-nav-vehicle-set-patrol-route
+slot=0x14416dfd0 ptr=00007FF60B136270 ?                      EXE:car-all-wheels-touching?
+slot=0x14416df80 ptr=00007FF60B136270 ?                      EXE:car-any-wheel-touching?
+slot=0x14416e4d8 ptr=00007FF60B136270 ?                      EXE:car-cancel-force-animated
+slot=0x14416e800 ptr=00007FF60B136270 ?                      EXE:car-driver-set-power-ragdoll-enabled
+slot=0x14416e338 ptr=00007FF60B136270 ?                      EXE:car-edge-ahead?
+slot=0x14416e740 ptr=00007FF60B136270 ?                      EXE:car-force-animated
+slot=0x14416e0f8 ptr=00007FF60B136270 ?                      EXE:car-get-driver-id
+slot=0x14416e550 ptr=00007FF60B136270 ?                      EXE:car-get-gear
+slot=0x14416e268 ptr=00007FF60B136270 ?                      EXE:car-get-lateral-wheel-speed
+slot=0x14416e238 ptr=00007FF60B136270 ?                      EXE:car-get-max-speed
+slot=0x14416e7f0 ptr=00007FF60B136270 ?                      EXE:car-get-max-water-depth
+slot=0x14416e3a0 ptr=00007FF60B136270 ?                      EXE:car-get-num-passengers
+slot=0x14416e348 ptr=00007FF60B136270 ?                      EXE:car-get-passenger-by-index
+slot=0x14416e850 ptr=00007FF60B136270 ?                      EXE:car-get-rider-by-role
+slot=0x14416e810 ptr=00007FF60B136270 ?                      EXE:car-get-rpm
+slot=0x14416e0b8 ptr=00007FF60B136270 ?                      EXE:car-get-speed
+slot=0x14416e718 ptr=00007FF60B136270 ?                      EXE:car-get-time-since-driven
+slot=0x14416e4c0 ptr=00007FF60B136270 ?                      EXE:car-get-tire-slip-percentage
+slot=0x14416e0d8 ptr=00007FF60B136270 ?                      EXE:car-get-tire-surface-type
+slot=0x14416df90 ptr=00007FF60B136270 ?                      EXE:car-get-up-angle
+slot=0x14416e590 ptr=00007FF60B136270 ?                      EXE:car-is-in-igc?
+slot=0x14416df50 ptr=00007FF60B136270 ?                      EXE:car-is-wheel-touching?
+slot=0x14416e630 ptr=00007FF60B136270 ?                      EXE:car-override-camera-settings
+slot=0x14416e258 ptr=00007FF60B136270 ?                      EXE:car-script-audio-gear
+slot=0x14416e248 ptr=00007FF60B136270 ?                      EXE:car-script-audio-rpm
+slot=0x14416e820 ptr=00007FF60B136270 ?                      EXE:car-script-audio-speedometer
+slot=0x14416e210 ptr=00007FF60B136270 ?                      EXE:car-script-audio-throttle
+slot=0x14416e5a0 ptr=00007FF60B136270 ?                      EXE:car-single-frame-force-brake
+slot=0x14416e560 ptr=00007FF60B136270 ?                      EXE:car-single-frame-override-settings-id
+slot=0x14416e000 ptr=00007FF60B136270 ?                      EXE:car-single-frame-override-winch-settings-id
+slot=0x14416e010 ptr=00007FF60B136270 ?                      EXE:sync-vehicle-settings
+slot=0x144172940 ptr=00007FF60B136270 ?                      EXE:heli-animate-gun
+slot=0x144172908 ptr=00007FF60B136270 ?                      EXE:heli-circle-to
+slot=0x144172780 ptr=00007FF60B136270 ?                      EXE:heli-fire-missile
+slot=0x144172918 ptr=00007FF60B136270 ?                      EXE:heli-move-to-spline
+slot=0x144172818 ptr=00007FF60B136270 ?                      EXE:heli-move-to
+slot=0x144172950 ptr=00007FF60B136270 ?                      EXE:heli-set-base-pitch
+slot=0x144172a08 ptr=00007FF60B136270 ?                      EXE:heli-set-firing-state
+slot=0x1441729a0 ptr=00007FF60B136270 ?                      EXE:heli-set-hover
+slot=0x144172850 ptr=00007FF60B136270 ?                      EXE:heli-set-mg-stats
+slot=0x1441729b0 ptr=00007FF60B136270 ?                      EXE:heli-set-noise
+slot=0x144172808 ptr=00007FF60B136270 ?                      EXE:heli-set-target-locator
+slot=0x144172930 ptr=00007FF60B136270 ?                      EXE:heli-find-best-target
+slot=0x144172a18 ptr=00007FF60B136270 ?                      EXE:net-heli-move-on-spline
+slot=0x144172a28 ptr=00007FF60B136270 ?                      EXE:wait-heli-circle-to
+slot=0x144172aa0 ptr=00007FF60B136270 ?                      EXE:wait-heli-fire-missile
+slot=0x1441727c8 ptr=00007FF60B136270 ?                      EXE:wait-heli-move-to-spline
+slot=0x144172840 ptr=00007FF60B136270 ?                      EXE:wait-heli-move-to
+slot=0x144173bb0 ptr=00007FF60B136270 ?                      EXE:alloc-horse-binding
+slot=0x144174040 ptr=00007FF60B136270 ?                      EXE:any-horse-exists?
+slot=0x144173f28 ptr=00007FF60B136270 ?                      EXE:get-closest-horse-to-player
+slot=0x144173e88 ptr=00007FF60B136270 ?                      EXE:get-npc-horse-id
+slot=0x144173ba0 ptr=00007FF60B136270 ?                      EXE:get-player-horse-id
+slot=0x144173b08 ptr=00007FF60B136270 ?                      EXE:get-player-owned-horse-id
+slot=0x144173830 ptr=00007FF60B136270 ?                      EXE:horse-buddy-test-script-enabled?
+slot=0x144173a68 ptr=00007FF60B136270 ?                      EXE:horse-create
+slot=0x144173cd0 ptr=00007FF60B136270 ?                      
+slot=0x144174128 ptr=00007FF60B136270 ?                      
+slot=0x144173fb0 ptr=00007FF60B136270 ?                      
