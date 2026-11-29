@@ -55,11 +55,11 @@ so findings can be reproduced, reviewed and updated after every capture.
 - Out of scope by user decision: a live in-combat kill counter. Do not spend
   further captures on it; kills may only come from validated post-encounter
   component records.
-- Open: active-mode pointer and boss identity. The full boss-process scan
-  (105,350 hits) and 117 decoded hash candidates found only the map hash; the
-  user reported the boss as Stalker, but there is no runtime slot for it, so
-  `Fighting {Boss}` must be omitted rather than inferred from the map.
-  Until validated, the resolver must omit those parts of the status line.
+- Open: active-mode pointer and runtime boss identity. Mode remains omitted.
+  Boss text can be derived from confirmed `+0xB238` map→boss lookup (#40):
+  Arcade->Bloater, Theater->Stalker, Resort Farm->Rattler Captain,
+  Garage->Bloater, Stripmall->Seraphite Elite, Hospital Basement->Rat King.
+  5 boss map hashes still need capture; Theater/infected-theater is confirmed.
 
 See `MODLOG.md` for the full evidence and exact offsets.
 

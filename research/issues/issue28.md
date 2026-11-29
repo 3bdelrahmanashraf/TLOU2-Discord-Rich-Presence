@@ -7,10 +7,11 @@ Related: #2 (Universal plan), #3 (Current build snapshots, complete), #4 (Curren
 ## Boss data
 | Field | Value |
 |---|---|
-| Boss | Garage Bloater |
+| Boss display name | Bloater |
+| Location/map | Garage |
 | Internal key (planned) | `garage-bloater` |
 | Planned asset key | `nr-boss-garage` (TBD final naming) |
-| Planned line 2 | `{location} · {mode} · {score}` (no kills, no `Fighting {Boss}`) |
+| Planned line 2 | `Fighting {Boss} · {score}` when map hash is confirmed; otherwise omit |
 | Large image hover | Location name (current plan) |
 
 ## Detection / data needed
@@ -24,11 +25,16 @@ Related: #2 (Universal plan), #3 (Current build snapshots, complete), #4 (Curren
 |---|---|---|---|
 | Large boss/location image | `nr-boss-garage` | TODO | Upload/verify in Discord Developer App; fallback to `tlou2`. |
 
+
+## Derived map lookup (user-confirmed, 2026-11-29)
+Boss text may be rendered as `Fighting {Boss}` from a confirmed `+0xB238` map hash. This is a static 1:1 map→boss lookup, not runtime boss-identity detection. Unknown/unmapped hash => omit.
+
+Tracking: #40
 ## Status formatting (planned, updated 2026-11-29)
 - Line 1: `Playing as "{character}"`
 - Line 2: `{location} · {mode} · {score}` (omit unknown parts)
 - Large image hover: `{location}`; small hover: `{character}`
-- **`Fighting {Boss}` removed from status line** because no runtime boss identity slot has been found. Boss identity is still a detection goal; until validated, it must not be rendered or inferred from the map.
+- **`Fighting {Boss}` is allowed only via confirmed map-hash lookup** (`+0xB238` -> boss table in #40). Do not infer from unconfirmed map, mode, order, or prior encounter.
 - Boss encounters show score only when known.
 
 ## Capture phases (boss identity hunt)
