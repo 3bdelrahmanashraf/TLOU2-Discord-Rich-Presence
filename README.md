@@ -65,7 +65,7 @@ small No Return placeholder (one large image and `Playing NO RETURN`).
 | Story mode (v1.1.0) | Shipped | 100% | Released build |
 | No Return placeholder (v1.2.0) | Shipped | 100% | [#6](https://github.com/3bdelrahmanashraf/tlou2-discord-rich-presence/issues/6) |
 | Universal No Return plan | Drafted | 40% | [#2](https://github.com/3bdelrahmanashraf/tlou2-discord-rich-presence/issues/2) |
-| Current-build snapshot capture | In progress | 75% | [#3](https://github.com/3bdelrahmanashraf/tlou2-discord-rich-presence/issues/3) |
+| Current-build snapshot capture | In progress | 85% | [#3](https://github.com/3bdelrahmanashraf/tlou2-discord-rich-presence/issues/3) |
 | Current-build profile & validation | Not started | 10% | [#4](https://github.com/3bdelrahmanashraf/tlou2-discord-rich-presence/issues/4) |
 | Memory resolver implementation | Not started | 0% | [#5](https://github.com/3bdelrahmanashraf/tlou2-discord-rich-presence/issues/5) |
 | Status, art, docs & release | Placeholder shipped; full support pending | 15% | [#6](https://github.com/3bdelrahmanashraf/tlou2-discord-rich-presence/issues/6) |
@@ -95,7 +95,7 @@ small No Return placeholder (one large image and `Playing NO RETURN`).
 | Full status lines (character, mode, gamble, timer) | 30% | Layout agreed; wiring waits on live-field validation. |
 | Operator auto-detection | 90% | Active skin slot (`registry + 0x40`) decoded and two-state validated; derive operator from skin-name prefix, never a fixed hash. |
 | Encounter / location auto-detection | 85% | Hub slot (`registry + 0x58`) decoded and two-state validated (`t2r-theater-hub` / `t2r-aquarium-hub`). |
-| Live score / kill field map | 80% | Score history array (`+0x6ED8`, stride `0x40`) and component records (stride `0x408`) three-state validated; kills/score are exposed at results, not during combat. |
+| Live score / kill field map | 90% | Score history array (`+0x6ED8`, stride `0x40`) and component records (stride `0x408`) four-state validated; kills/score are exposed at results, not during combat. |
 | Full location + operator art | 10% | Planned keys; only the `no_return` placeholder PNG is ready to upload. |
 | Spec, docs and release | 15% | v1.2.0 placeholder documented; full design still held. |
 

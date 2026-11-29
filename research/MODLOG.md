@@ -440,3 +440,31 @@ strings in `.rdata` around file offset `0x2b24208`-`0x2b247b8` with
 - Plan agreed with user: continue the run to the boss. Capture each remaining
   score screen, then at boss start run a fast region dump + full ~7 min scan
   to hunt boss identity and active mode.
+
+## 2026-11-29: Capture score screen (4th encounter) - score array index 3 CONFIRMED
+- `region_abby_capture_score.txt`, user returned to hub afterwards. User report:
+  completion 100, time 1 min 14 sec for 100 score, enemies killed not shown,
+  difficulty 1.50x, total score 427, multiplier 1.50x, encounter total 640,
+  grade A. (427 * 1.50 = 640.5 -> 640.)
+- Score array confirmed to index 3: `+0x6F98` high f32 427, low f32 640.
+  `+0x6FD8` and later remain 0. Four-state validated now:
+  `+0x6ED8`=426/1065, `+0x6F18`=311/528, `+0x6F58`=368/607, `+0x6F98`=427/640.
+- Completed-encounter counter `+0x19D8` low = 4 at this screen (0 -> 1 -> 2 ->
+  3 -> 4). IMPORTANT: a query that looks up key `19D8` instead of `0019D8`
+  falsely returns 0; all dump keys are 6-char zero-padded uppercase.
+- Component record for Capture at `+0x2678` holds integer 74 = the reported
+  time in seconds; `+0x2688` and `+0x26C8` hold f32 100 (completion and time
+  score). Damage `+0x26B8` = 0. For Capture, "enemies killed" is not shown.
+- Component record base is offset by one encounter from the score array:
+  Assault `+0x1A60`, Hunted #1 `+0x1E68` (7 kills / 92 dmg), Hunted #2
+  `+0x2270` (13 kills / 117 dmg), Capture `+0x2678` (74 seconds / 0 dmg).
+  Stride 0x408 confirmed across four records.
+- `+0x1978` PROGRESSION (candidate active/selected mode index, NOT yet safe):
+  Assault live 0; Assault complete/score 1; both Hunted lives 1; Hunted #1
+  score 1; Hunted #2 score 2; Capture live 2; Capture score 3. This matches
+  "current mode index during combat, next mode index at results". Alternative
+  encounter-depth reading fails because Hunted #1's score stayed at 1.
+  Do NOT use for `{mode}` until the boss live sample is captured and decoded.
+- Still open: boss identity, boss score record, confirmation that `+0x1978`
+  maps 0=Assault / 1=Hunted / 2=Capture / 3=boss-or-Holdout. Next: `in boss`
+  cue -> fast region dump + full ~7 min process scan.
