@@ -878,11 +878,12 @@ matter for the final status and the live-score index is not resolved anyway.
 - `+0x58` = `8B579F47592E5421` (`t2r-theater-hub`).
 - **MAP RE-CONFIRMED:** `+0xB238` = `C1B4574FE7B02E1B` (Gas Station), same as
   the earlier Ellie/Capture dump. Same map, different mode and operator.
-- **NEW HASH CANDIDATE (not active):** `+0x628` = `894DC97508E0F34A`, exact
-  FNV1a(`tv-station`). This is a recent-map history slot, so it is a candidate
-  for the previously unknown TV Station map — do **not** mark TV Station as
-  confirmed until `+0xB238` is observed with that hash in an active encounter.
-  `+0x728` = `F212577D0893DE4C` (Resort) is also history.
+- **HASH CANDIDATE (not active; classification corrected below):** `+0x628` =
+  `894DC97508E0F34A`, exact FNV1a(`tv-station`). This slot was initially called
+  recent-map history, but it is actually a map-ID array slot of unknown meaning.
+  TV Station is **not** confirmed and stays TODO until `+0xB238` is observed
+  with that hash in an active encounter. `+0x728` = `F212577D0893DE4C` (Resort)
+  is also an array slot.
 - Progress: `+0x19C8` high = 1, `+0x19D8` low = 0, `+0x1978` = 0;
   `+0x1540` = `8AFC05E9A3173B08`.
 - Mode cross-check: Gas Station/Capture (Ellie) read `+0xF230` = 4 / `+0xF238`
