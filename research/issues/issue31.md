@@ -33,12 +33,15 @@ Related: #2, #3, #4, #5, #6, #39 (phase tracking), and individual No Return issu
 | Shipping Yard | `3DEE6CB26FC774FF` | user ground truth | `nr-shipping-yard` | TODO | Hash not decoded from strings |
 | Theater / infected-theater | `728547A3A517790D` | `infected-theater` | `nr-boss-theater` (TBD) | TODO | Boss map; user reported Stalker, identity unresolved |
 | Hardware Store | `C3AC1A5D82CFFD39` | `hardware` (`EXE:hardware`) | `nr-hardware-store` | TODO | Confirmed 2026-11-30 at encounter start + score screen; re-confirmed Hunted, Jesse |
+| Office 2F | `E4673501293E5E42` | user ground truth, source string undecoded | `nr-office-2f` | TODO | Confirmed 2026-11-30 (Hunted, Jesse); previously an undecoded pool slot at `+0x828` |
 
 **Map-ID array — corrected 2026-11-30:** `+0x528`, `+0x628`, ... `+0xB28`
 (0x100 stride) hold a persistent set of map IDs whose meaning is unknown. They
 are **not** recent-play history and must not be used to infer which maps were
 visited. `894DC97508E0F34A` = FNV1a(`tv-station`) appeared in every inspected
 run at a different offset and has **never** been in the active `+0xB238` slot.
+`E4673501293E5E42` was confirmed as Office 2F by an active `+0xB238` run on
+2026-11-30, but its presence in the array still does not imply a visit.
 Only `+0xB238` selects the active map/large image.
 
 **Rule:** every new map encounter must record: map name, hash, dump label, decoded string (or "undecoded"), and planned large-image key.
@@ -58,7 +61,7 @@ Only `+0xB238` selects the active map/large image.
 | Motel Lobby | Encounter area | `nr-motel-lobby` | TODO | TODO | TODO | Fallback `tlou2` |
 | Nest | Encounter area | `nr-nest` | TODO | TODO | TODO | Fallback `tlou2` |
 | Office 1F | Encounter area | `nr-office-1f` | TODO | TODO | TODO | Fallback `tlou2` |
-| Office 2F | Encounter area | `nr-office-2f` | TODO | TODO | TODO | Fallback `tlou2` |
+| Office 2F | Encounter area | `nr-office-2f` | `E4673501293E5E42` | TODO | TODO | Confirmed 2026-11-30 (Hunted, Jesse); label from user ground truth, source string undecoded |
 | Overlook | Encounter area | `nr-overlook` | TODO | TODO | TODO | Fallback `tlou2` |
 | Overpass | Encounter area | `nr-overpass` | TODO | TODO | TODO | Fallback `tlou2` |
 | Resort | Encounter area | `nr-resort` | `F212577D0893DE4C` | TODO | TODO | Hash confirmed 2026-11-30 (Assault, Dina); distinct from Resort Farm boss map |

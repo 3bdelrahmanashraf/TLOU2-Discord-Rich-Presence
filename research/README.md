@@ -44,10 +44,11 @@ so findings can be reproduced, reviewed and updated after every capture.
 ## Current status (short version)
 
 - Confirmed: operator `+0x40`, hub `+0x58`, **map location `+0xB238`** (FNV1a of
-  the map name; ten maps validated with user ground truth: jackson, hospital,
+  the map name; eleven maps validated with user ground truth: jackson, hospital,
   logging-camp, streets, shipping yard, infected-theater, hardware store
   `C3AC1A5D82CFFD39`, gas station `C1B4574FE7B02E1B`, state street
-  `362FD33B64553DB0`, supermarket `AC6AD481438C9064`), score history array at
+  `362FD33B64553DB0`, supermarket `AC6AD481438C9064`, office-2f
+  `E4673501293E5E42`), score history array at
   `+0x6ED8` with stride `0x40`
   (seven encounters, through `+0x7058`; research evidence only — score was
   removed from the status line by user decision), component

@@ -1011,3 +1011,31 @@ matter for the final status and the live-score index is not resolved anyway.
   (Gas Station/Ellie) and `0000000200000002`/`0000000200000001`
   (Streets/Abby). Identical pairs across different modes confirm these offsets
   remain rejected as active-mode slots (#39). Mode stays omitted from display.
+
+## 2026-11-30 - Office 2F / Hunted / Jesse
+
+- User ground truth: **Office 2F, Hunted**, playing Jesse (inferred from the
+  confirmed `+0x40` hash, not separately reported).
+- `cue office_2f_hunted_jesse_live mode=region -> OK region=0`
+  (`region_office_2f_hunted_jesse_live.txt`, 17:43:51).
+- **NEW MAP CONFIRMED:** `+0xB238` = `E4673501293E5E42` = **Office 2F**. The
+  label comes from user ground truth: FNV1a variants and a game-string search
+  found no source string, so this is **not** claimed as a decoded name. The
+  same hash was previously an undecoded map-ID pool slot at `+0x828`; only the
+  active `+0xB238` observation makes it a confirmed map.
+- **OPERATOR RE-CONFIRMED:** `+0x40` = `40374FCFF5721B81` = FNV1a
+  (`jesse-player`). Hub `+0x58` = `8B579F47592E5421` (`t2r-theater-hub`).
+- Map-ID array: gas station, tv-station, resort, **office-2f** (`+0x828`),
+  two still-undecoded IDs `6BFE0CA1E6B8F545` (`+0x928`) and
+  `9F3CF99CC8DE6390` (`+0xA28`), supermarket. Meaning still unknown; not play
+  history. Only `+0xB238` selects the active map.
+- Progress raw values: `+0x1978` = `0000000100000001`, `+0x19C8` =
+  `0000000000000004`, `+0x19D8` = `0000000E00000003`, `+0x1540` =
+  `8BB1F131D5978CA4` (rolling history).
+- Mode cross-check: `+0xF230` = `0000000100000001` and `+0xF238` =
+  `0000000100000001`, exactly the same raw pair as Hardware Store/Hunted
+  (Jesse) and many non-Hunted samples. These offsets remain rejected as
+  active-mode slots (#39). Mode stays omitted from display.
+- #31 runtime map table and checklist updated with Office 2F. No boss change:
+  TV Station still lacks an active `+0xB238` observation and four boss hashes
+  remain open.
