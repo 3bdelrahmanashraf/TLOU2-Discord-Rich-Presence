@@ -1,11 +1,40 @@
-## v1.2.0 status update (small placeholder step)
+> **Plan update (2026-11-30):** `· {score}` is removed from the planned presence line. Normal encounters use `{location} · {mode}`; confirmed boss maps use `Fighting {Boss}`; planning board uses `No Return · planning board`. Score arrays/component records remain research evidence only.
 
-The approved minimal No Return step is shipped in v1.2.0:
+# No Return status, art, docs, and release readiness
 
-- No Return is detected automatically from the save's trailing 12-byte struct in `params.json` (bytes 4-5 `00 80`; Story uses `00 00`). No picker, config change, save edit or memory read.
-- The presence shows exactly `Playing NO RETURN` on the only text line, plus the `no_return` large image (hover `No Return`). No state line, no small image and no timer.
-- `assets\no_return.png` is a real 512×512 PNG converted from the original 400×400 WebP. It still needs a manual upload to the Discord app under the key `no_return`; until then the status is text-only and never falls back to Story's `tlou2` art.
-- The mode flag is part of the state key, so switching between Story and No Return saves updates the presence on the next poll. Story status and artwork are unchanged.
-- README, source README, shipped README, Nexus page text, changelog, `DISCORD-ASSETS.txt`, progress chart and issue templates are updated. `dist\TLOU2-Discord-Rich-Presence-1.2.0.zip` is built and smoke-tested.
+## Summary
+Once No Return live fields are reliably resolved, integrate them into Discord presence, assets, docs, and release process. No release until approved.
 
-**The planned full No Return version is unchanged and still needed.** Operator, location, mode, kills and score are not implemented in v1.2.0; the memory resolver, snapshot validation, per-location/per-boss art and full status layout remain open here and in #2-#5. The release gates below still apply to that full version; this v1.2.0 step only closes the placeholder design/asset/doc items needed to ship the single large image.
+## Depends on
+- No Return memory resolver implementation (#5)
+
+## Status layout (planned, updated 2026-11-29)
+- Line 1: `Playing as "{character}"`
+- Line 2: `{location} · {mode}` (omit unknown parts)
+- Large image hover: `{location}`
+- Small image hover: `{character}`
+- Kills and `Fighting {Boss}` are removed from the status line: no reliable runtime value was found. Boss encounters use boss name if known.
+- Planning board/no encounter: `No Return · planning board` or approved equivalent.
+
+## Art/tasks
+- Large image keys per location/boss.
+- [x] Small operator portrait keys - 12 operators uploaded/verified in Discord Developer App (512x512 PNG).
+- Fallback to `tlou2` + character portrait.
+- Update `DISCORD-ASSETS.txt` and upload checklist.
+
+## Docs/tasks
+- Update README No Return section from "in development" to actual shipped state only when true.
+- Add build/profile compatibility notes.
+- Update progress chart and changelog.
+- Add troubleshooting for unknown build/profile fallback.
+
+## Release gates
+- [ ] Spec approved.
+- [ ] Current build validated.
+- [ ] Offline tests pass.
+- [ ] Live smoke tests pass (Ellie/Abby, Hunted, Assault/Capture/Holdout, boss, planning board).
+- [ ] No wrong-value cases observed in smoke tests.
+- [ ] Art keys/fallbacks verified.
+- [ ] Docs/changelog/package updated.
+- [ ] Version bump decided/approved (v1.2.0 only proposed until approved).
+- [ ] Nexus/GitHub release prepared after approval.

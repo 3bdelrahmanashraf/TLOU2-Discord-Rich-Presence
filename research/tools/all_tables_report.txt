@@ -1,0 +1,682 @@
+
+====================================================================================================
+#40 [No Return] Boss map tracking: derived Fighting {Boss} from +0xB238
+====================================================================================================
+
+--- table 1 (L17-24) ---
+L17: Boss display name | Location/map | Hash (`+0xB238`) | Decoded | Large-image key | Capture | Status
+L18: --- | --- | --- | --- | --- | --- | ---
+L19: Bloater | Arcade | TBD | - | `nr-boss-arcade` | region start | TODO
+L20: Stalker | Theater / infected-theater | `728547A3A517790D` | `infected-theater` | `nr-boss-theater` | captured in run | MAP CONFIRMED; boss label confirmed by user
+L21: Rattler Captain | Resort Farm | `1A899F927CA630C0` | `super-slaver` | `nr-boss-resort-farm` | `region_resort_farm_rattler_boss_live` (2026-11-30, Dina) | MAP CONFIRMED; boss label confirmed by user
+L22: Bloater | Garage | TBD | - | `nr-boss-garage` | region start | TODO
+L23: Seraphite Elite | Stripmall | TBD | - | `nr-boss-stripmall` | region start | TODO
+L24: Rat King | Hospital Basement | TBD | - | `nr-boss-hospital-basement` | region start | TODO
+
+====================================================================================================
+#39 [No Return] Phase tracking: mode identity + boss identity hunts
+====================================================================================================
+
+--- table 1 (L15-22) ---
+L15: Capture | Map | Mode | State | Purpose
+L16: --- | --- | --- | --- | ---
+L17: A1 | jackson | Hunted | start + score | Same map, different mode vs prior Assault
+L18: A2 | jackson | Capture | start + score | Same map, different mode
+L19: A3 | any Holdout map | Holdout | start + score | Holdout never captured
+L20: A4 | hospital | Hunted | start + score | Same mode, different map
+L21: A5 | shipping yard | Assault | start + score | Same mode, different map (control)
+L22: A6 | any boss map | Boss | live + score (+ full scan only if needed) | Confirm whether boss is exposed as mode
+
+--- table 2 (L47-55) ---
+L47: Capture | Boss | Map | Evidence needed | Status
+L48: --- | --- | --- | --- | ---
+L49: B1 | Arcade Bloater | Arcade | region start + full scan + score | TODO
+L50: B2 | Stalker | Theater / infected-theater | region start + full scan + score | MAP HASH CONFIRMED (`728547A3A517790D`); runtime identity unresolved
+L51: B3 | Resort Farm Rattler Captain | Resort Farm | region start + full scan + score | TODO
+L52: B4 | Garage Bloater | Garage | region start + full scan + score | TODO
+L53: B5 | Stripmall Seraphite Elite | Stripmall | region start + full scan + score | TODO
+L54: B6 | Hospital Basement Rat King | Hospital Basement | region start + full scan + score | TODO
+L55: B7 | Repeat any boss | same | region start + score | TODO (rules out random per-run IDs)
+
+====================================================================================================
+#31 [No Return][Levels] Encounter areas, hideouts, bosses - asset/data checklist
+====================================================================================================
+
+--- table 1 (L23-35) ---
+L23: Map (display) | Hash | Decoded | Large-image key | Discord asset | Notes
+L24: --- | --- | --- | --- | ---: | ---
+L25: Jackson | `EBF58F494A7501A6` | `jackson` | `nr-jackson` | TODO | 
+L26: Hospital | `B54C5D3E3853F133` | `hospital` (variant) | `nr-hospital` | TODO | Re-confirmed 2026-11-30 (Assault, Dina)
+L27: Logging Camp | `ECC71E9F8DA61CF0` | `logging-camp` (variant) | `nr-logging-camp` | TODO | 
+L28: Streets | `29EF30DB2D305A17` | user ground truth, re-confirmed 2026-11-30 (Dina) | `nr-streets` | TODO | Distinct from State Street (separate `+0xB238` hashes from user-reported maps)
+L29: Gas Station | `C1B4574FE7B02E1B` | user ground truth | `nr-gas-station` | TODO | Confirmed 2026-11-30, Capture, Ellie; re-confirmed Assault, Jesse
+L30: State Street | `362FD33B64553DB0` | user ground truth | `nr-state-street` | TODO | Confirmed 2026-11-30, Holdout, Ellie; re-confirmed Holdout, Dina
+L31: Supermarket | `AC6AD481438C9064` | user ground truth | `nr-supermarket` | TODO | Confirmed 2026-11-30, Hunted, Dina
+L32: Resort | `F212577D0893DE4C` | user ground truth | `nr-resort` | TODO | Confirmed 2026-11-30, Assault, Dina; hash undecoded from strings; encounter area, not Resort Farm boss
+L33: Shipping Yard | `3DEE6CB26FC774FF` | user ground truth | `nr-shipping-yard` | TODO | Hash not decoded from strings
+L34: Theater / infected-theater | `728547A3A517790D` | `infected-theater` | `nr-boss-theater` (TBD) | TODO | Boss map; user reported Stalker, identity unresolved
+L35: Hardware Store | `C3AC1A5D82CFFD39` | `hardware` (`EXE:hardware`) | `nr-hardware-store` | TODO | Confirmed 2026-11-30 at encounter start + score screen
+
+--- table 2 (L47-80) ---
+L47: Location | Type | Planned asset key | Data ID | Discord asset | Runtime | Notes
+L48: --- | --- | --- | ---: | ---: | ---: | ---
+L49: Brewery | Encounter area | `nr-brewery` | TODO | TODO | TODO | Fallback `tlou2`
+L50: Forest | Encounter area | `nr-forest` | TODO | TODO | TODO | Fallback `tlou2`
+L51: Gas Station | Encounter area | `nr-gas-station` | `C1B4574FE7B02E1B` | TODO | TODO | Confirmed 2026-11-30 (Capture, Ellie; re-confirmed Assault, Jesse); large image key planned
+L52: Gondola Station | Encounter area | `nr-gondola-station` | TODO | TODO | TODO | Fallback `tlou2`
+L53: Hardware Store | Encounter area | `nr-hardware-store` | `C3AC1A5D82CFFD39` | TODO | TODO | Hash confirmed 2026-11-30 (Assault, Ellie); large image key planned
+L54: Hospital | Encounter area | `nr-hospital` | `B54C5D3E3853F133` | TODO | TODO | `hospital` (variant decode); re-confirmed 2026-11-30 (Assault, Dina)
+L55: Houses | Encounter area | `nr-houses` | TODO | TODO | TODO | Fallback `tlou2`
+L56: Jackson | Encounter area | `nr-jackson` | `EBF58F494A7501A6` | TODO | TODO | `jackson` (decoded)
+L57: Logging Camp | Encounter area | `nr-logging-camp` | `ECC71E9F8DA61CF0` | TODO | TODO | `logging-camp` (decoded)
+L58: Motel Lobby | Encounter area | `nr-motel-lobby` | TODO | TODO | TODO | Fallback `tlou2`
+L59: Nest | Encounter area | `nr-nest` | TODO | TODO | TODO | Fallback `tlou2`
+L60: Office 1F | Encounter area | `nr-office-1f` | TODO | TODO | TODO | Fallback `tlou2`
+L61: Office 2F | Encounter area | `nr-office-2f` | TODO | TODO | TODO | Fallback `tlou2`
+L62: Overlook | Encounter area | `nr-overlook` | TODO | TODO | TODO | Fallback `tlou2`
+L63: Overpass | Encounter area | `nr-overpass` | TODO | TODO | TODO | Fallback `tlou2`
+L64: Resort | Encounter area | `nr-resort` | `F212577D0893DE4C` | TODO | TODO | Hash confirmed 2026-11-30 (Assault, Dina); distinct from Resort Farm boss map
+L65: Restaurant | Encounter area | `nr-restaurant` | TODO | TODO | TODO | Fallback `tlou2`
+L66: School | Encounter area | `nr-school` | TODO | TODO | TODO | Fallback `tlou2`
+L67: Shipping Yard | Encounter area | `nr-shipping-yard` | `3DEE6CB26FC774FF` | TODO | TODO | Name from user ground truth, hash undecoded from strings
+L68: Subway Station | Encounter area | `nr-subway-station` | TODO | TODO | TODO | Fallback `tlou2`
+L69: Supermarket | Encounter area | `nr-supermarket` | `AC6AD481438C9064` | TODO | TODO | Hash confirmed 2026-11-30 (Hunted, Dina); large image key planned
+L70: Streets | Encounter area | `nr-streets` | `29EF30DB2D305A17` | TODO | TODO | Re-confirmed 2026-11-30 (Assault, Dina); distinct from State Street `362FD33B64553DB0`
+L71: State Street | Encounter area | `nr-state-street` | `362FD33B64553DB0` | TODO | TODO | Hash confirmed 2026-11-30 (Holdout, Ellie); re-confirmed (Holdout, Dina)
+L72: TV Station | Encounter area | `nr-tv-station` | TODO | TODO | TODO | `894DC97508E0F34A` decodes to `tv-station` but has only appeared in the `+0x528..+0xB28` map-ID array; no active `+0xB238` observation, so Data ID stays TODO
+L73: Ellie Hideout (Movie Theater maintenance room) | Hideout | `hideout-ellie` | `8B579F47592E5421` | TODO | TODO | Hub `+0x58` = `t2r-theater-hub` (Ellie-aligned)
+L74: Abby Hideout (Abandoned Aquarium 2nd floor) | Hideout | `hideout-abby` | `453772ACDC7E118F` | TODO | TODO | Hub `+0x58` = `t2r-aquarium-hub` (Abby-aligned)
+L75: Arcade (Bloater) | Boss | `nr-boss-arcade` | TODO | TODO | TODO | Boss name confirmed by user; map hash TBD; see #25 #40
+L76: Theater (Stalker) | Boss | `nr-boss-theater` | `728547A3A517790D` | TODO | TODO | `infected-theater`; boss name confirmed by user; see #26 #40
+L77: Resort Farm (Rattler Captain) | Boss | `nr-boss-resort-farm` | `1A899F927CA630C0` (`super-slaver`) | TODO | TODO | Boss map hash confirmed 2026-11-30 (`region_resort_farm_rattler_boss_live`); boss name confirmed by user; see #27 #40
+L78: Garage (Bloater) | Boss | `nr-boss-garage` | TODO | TODO | TODO | Boss name confirmed by user; map hash TBD; see #28 #40
+L79: Stripmall (Seraphite Elite) | Boss | `nr-boss-stripmall` | TODO | TODO | TODO | Boss name confirmed by user; map hash TBD; see #29 #40
+L80: Hospital Basement (Rat King) | Boss | `nr-boss-hospital-basement` | TODO | TODO | TODO | Boss name confirmed by user; map hash TBD; see #30 #40
+
+====================================================================================================
+#30 [No Return][Boss] Hospital Basement - Rat King
+====================================================================================================
+
+--- table 1 (L10-17) ---
+L10: Field | Value
+L11: --- | ---
+L12: Boss display name | Rat King
+L13: Location/map | Hospital Basement
+L14: Internal key (planned) | `hospital-basement-rat-king`
+L15: Planned asset key | `nr-boss-hospital-basement` (TBD final naming)
+L16: Planned line 2 | `Fighting {Boss} ├é┬╖ ` when map hash is confirmed; otherwise omit
+L17: Large image hover | Location name (current plan)
+
+--- table 2 (L26-28) ---
+L26: Asset | Key | Status | Notes
+L27: --- | --- | --- | ---
+L28: Large boss/location image | `nr-boss-hospital-basement` | TODO | Upload/verify in Discord Developer App; fallback to `tlou2`.
+
+--- table 3 (L45-51) ---
+L45: Phase | What to capture | Why | Status
+L46: --- | --- | --- | ---
+L47: B0 Baseline | Boss map/encounter start, region dump (2 s) | Fast candidate diff | TODO
+L48: B1 Boss live full scan | Full process scan (~7 min) during boss fight | Catch values outside 0x10000 region | TODO
+L49: B2 Boss score | Region dump at score/results screen (2 s) | Check persistence and score-record correlation | TODO
+L50: B3 Cross-boss diff | At least one different boss, same capture set | Proves slot identifies boss, not map/mode | TODO
+L51: B4 Repeat same boss | Repeat same boss on another run | Rules out random per-run IDs like `+0x1540` | TODO
+
+--- table 4 (L54-60) ---
+L54: Field | Expected / candidate | Value/hash | Source dump | State
+L55: --- | --- | --- | --- | ---
+L56: Active boss slot | unknown | - | - | unknown
+L57: Boss value/hash/enum | `hospital-basement-rat-king` | - | - | unknown
+L58: Boss display string | `Hospital Basement Rat King` | - | - | unknown
+L59: Boss map/location hash | may equal map slot | - | - | unknown
+L60: Notes |  |  |  | 
+
+====================================================================================================
+#29 [No Return][Boss] Stripmall - Seraphite Elite
+====================================================================================================
+
+--- table 1 (L10-17) ---
+L10: Field | Value
+L11: --- | ---
+L12: Boss display name | Seraphite Elite
+L13: Location/map | Stripmall
+L14: Internal key (planned) | `stripmall-seraphite-elite`
+L15: Planned asset key | `nr-boss-stripmall` (TBD final naming)
+L16: Planned line 2 | `Fighting {Boss} ├é┬╖ ` when map hash is confirmed; otherwise omit
+L17: Large image hover | Location name (current plan)
+
+--- table 2 (L26-28) ---
+L26: Asset | Key | Status | Notes
+L27: --- | --- | --- | ---
+L28: Large boss/location image | `nr-boss-stripmall` | TODO | Upload/verify in Discord Developer App; fallback to `tlou2`.
+
+--- table 3 (L45-51) ---
+L45: Phase | What to capture | Why | Status
+L46: --- | --- | --- | ---
+L47: B0 Baseline | Boss map/encounter start, region dump (2 s) | Fast candidate diff | TODO
+L48: B1 Boss live full scan | Full process scan (~7 min) during boss fight | Catch values outside 0x10000 region | TODO
+L49: B2 Boss score | Region dump at score/results screen (2 s) | Check persistence and score-record correlation | TODO
+L50: B3 Cross-boss diff | At least one different boss, same capture set | Proves slot identifies boss, not map/mode | TODO
+L51: B4 Repeat same boss | Repeat same boss on another run | Rules out random per-run IDs like `+0x1540` | TODO
+
+--- table 4 (L54-60) ---
+L54: Field | Expected / candidate | Value/hash | Source dump | State
+L55: --- | --- | --- | --- | ---
+L56: Active boss slot | unknown | - | - | unknown
+L57: Boss value/hash/enum | `stripmall-seraphite-elite` | - | - | unknown
+L58: Boss display string | `Stripmall Seraphite Elite` | - | - | unknown
+L59: Boss map/location hash | may equal map slot | - | - | unknown
+L60: Notes |  |  |  | 
+
+====================================================================================================
+#28 [No Return][Boss] Garage - Bloater
+====================================================================================================
+
+--- table 1 (L10-17) ---
+L10: Field | Value
+L11: --- | ---
+L12: Boss display name | Bloater
+L13: Location/map | Garage
+L14: Internal key (planned) | `garage-bloater`
+L15: Planned asset key | `nr-boss-garage` (TBD final naming)
+L16: Planned line 2 | `Fighting {Boss} ├é┬╖ ` when map hash is confirmed; otherwise omit
+L17: Large image hover | Location name (current plan)
+
+--- table 2 (L26-28) ---
+L26: Asset | Key | Status | Notes
+L27: --- | --- | --- | ---
+L28: Large boss/location image | `nr-boss-garage` | TODO | Upload/verify in Discord Developer App; fallback to `tlou2`.
+
+--- table 3 (L45-51) ---
+L45: Phase | What to capture | Why | Status
+L46: --- | --- | --- | ---
+L47: B0 Baseline | Boss map/encounter start, region dump (2 s) | Fast candidate diff | TODO
+L48: B1 Boss live full scan | Full process scan (~7 min) during boss fight | Catch values outside 0x10000 region | TODO
+L49: B2 Boss score | Region dump at score/results screen (2 s) | Check persistence and score-record correlation | TODO
+L50: B3 Cross-boss diff | At least one different boss, same capture set | Proves slot identifies boss, not map/mode | TODO
+L51: B4 Repeat same boss | Repeat same boss on another run | Rules out random per-run IDs like `+0x1540` | TODO
+
+--- table 4 (L54-60) ---
+L54: Field | Expected / candidate | Value/hash | Source dump | State
+L55: --- | --- | --- | --- | ---
+L56: Active boss slot | unknown | - | - | unknown
+L57: Boss value/hash/enum | `garage-bloater` | - | - | unknown
+L58: Boss display string | `Garage Bloater` | - | - | unknown
+L59: Boss map/location hash | may equal map slot | - | - | unknown
+L60: Notes |  |  |  | 
+
+====================================================================================================
+#27 [No Return][Boss] Resort Farm - Rattler Captain
+====================================================================================================
+
+--- table 1 (L8-15) ---
+L8: Field | Value
+L9: --- | ---
+L10: Boss display name | Rattler Captain
+L11: Location/map | Resort Farm
+L12: Internal key (planned) | `resort-farm-rattler-captain`
+L13: Planned asset key | `nr-boss-resort-farm` (TBD final naming)
+L14: Planned line 2 | `Fighting Rattler Captain` when map hash is confirmed; otherwise omit
+L15: Large image hover | Location name (current plan)
+
+--- table 2 (L31-33) ---
+L31: Asset | Key | Status | Notes
+L32: --- | --- | --- | ---
+L33: Large boss/location image | `nr-boss-resort-farm` | TODO | Upload/verify in Discord Developer App; fallback to `tlou2`.
+
+====================================================================================================
+#26 [No Return][Boss] Theater - Stalker
+====================================================================================================
+
+--- table 1 (L10-17) ---
+L10: Field | Value
+L11: --- | ---
+L12: Boss display name | Stalker
+L13: Location/map | Theater / infected-theater
+L14: Internal key (planned) | `theater-stalker`
+L15: Planned asset key | `nr-boss-theater` (TBD final naming)
+L16: Planned line 2 | `Fighting {Boss} ├é┬╖ ` when map hash is confirmed; otherwise omit
+L17: Large image hover | Location name (current plan)
+
+--- table 2 (L26-28) ---
+L26: Asset | Key | Status | Notes
+L27: --- | --- | --- | ---
+L28: Large boss/location image | `nr-boss-theater` | TODO | Upload/verify in Discord Developer App; fallback to `tlou2`.
+
+--- table 3 (L45-51) ---
+L45: Phase | What to capture | Why | Status
+L46: --- | --- | --- | ---
+L47: B0 Baseline | Boss map/encounter start, region dump (2 s) | Fast candidate diff | TODO
+L48: B1 Boss live full scan | Full process scan (~7 min) during boss fight | Catch values outside 0x10000 region | TODO
+L49: B2 Boss score | Region dump at score/results screen (2 s) | Check persistence and score-record correlation | TODO
+L50: B3 Cross-boss diff | At least one different boss, same capture set | Proves slot identifies boss, not map/mode | TODO
+L51: B4 Repeat same boss | Repeat same boss on another run | Rules out random per-run IDs like `+0x1540` | TODO
+
+--- table 4 (L54-60) ---
+L54: Field | Expected / candidate | Value/hash | Source dump | State
+L55: --- | --- | --- | --- | ---
+L56: Active boss slot | unknown | - | - | unknown
+L57: Boss value/hash/enum | `theater-infestation` | - | - | unknown
+L58: Boss display string | `Theater Infestation` | - | - | unknown
+L59: Boss map/location hash | may equal map slot | - | - | unknown
+L60: Notes |  |  |  | 
+
+====================================================================================================
+#25 [No Return][Boss] Arcade - Bloater
+====================================================================================================
+
+--- table 1 (L10-17) ---
+L10: Field | Value
+L11: --- | ---
+L12: Boss display name | Bloater
+L13: Location/map | Arcade
+L14: Internal key (planned) | `arcade-bloater`
+L15: Planned asset key | `nr-boss-arcade` (TBD final naming)
+L16: Planned line 2 | `Fighting {Boss} ├é┬╖ ` when map hash is confirmed; otherwise omit
+L17: Large image hover | Location name (current plan)
+
+--- table 2 (L26-28) ---
+L26: Asset | Key | Status | Notes
+L27: --- | --- | --- | ---
+L28: Large boss/location image | `nr-boss-arcade` | TODO | Upload/verify in Discord Developer App; fallback to `tlou2`.
+
+--- table 3 (L45-51) ---
+L45: Phase | What to capture | Why | Status
+L46: --- | --- | --- | ---
+L47: B0 Baseline | Boss map/encounter start, region dump (2 s) | Fast candidate diff | TODO
+L48: B1 Boss live full scan | Full process scan (~7 min) during boss fight | Catch values outside 0x10000 region | TODO
+L49: B2 Boss score | Region dump at score/results screen (2 s) | Check persistence and score-record correlation | TODO
+L50: B3 Cross-boss diff | At least one different boss, same capture set | Proves slot identifies boss, not map/mode | TODO
+L51: B4 Repeat same boss | Repeat same boss on another run | Rules out random per-run IDs like `+0x1540` | TODO
+
+--- table 4 (L54-60) ---
+L54: Field | Expected / candidate | Value/hash | Source dump | State
+L55: --- | --- | --- | --- | ---
+L56: Active boss slot | unknown | - | - | unknown
+L57: Boss value/hash/enum | `arcade-bloater` | - | - | unknown
+L58: Boss display string | `Arcade Bloater` | - | - | unknown
+L59: Boss map/location hash | may equal map slot | - | - | unknown
+L60: Notes |  |  |  | 
+
+====================================================================================================
+#24 [No Return][Hideout] Abby Hideout (Abandoned Aquarium 2nd floor)
+====================================================================================================
+
+--- table 1 (L8-14) ---
+L8: Field | Value
+L9: --- | ---
+L10: Hideout | Abby Hideout (Abandoned Aquarium 2nd floor)
+L11: Character alignment | Abby-aligned characters
+L12: In-game location | Large room on the second floor of the Abandoned Aquarium (Abby-aligned characters)
+L13: Planned asset key | `hideout-abby` (TBD final naming)
+L14: Planning board fallback | `No Return ┬╖ planning board`
+
+--- table 2 (L22-25) ---
+L22: Asset | Key | Status | Notes
+L23: --- | --- | --- | ---
+L24: Large hideout image | `hideout-abby` | TODO | Upload/verify in Discord Developer App; fallback to `tlou2`.
+L25: Small operator portrait | `abby` | Done | Uploaded/verified in Discord Developer App (512x512 PNG).
+
+====================================================================================================
+#23 [No Return][Hideout] Ellie Hideout (Movie Theater maintenance room)
+====================================================================================================
+
+--- table 1 (L8-14) ---
+L8: Field | Value
+L9: --- | ---
+L10: Hideout | Ellie Hideout (Movie Theater maintenance room)
+L11: Character alignment | Ellie-aligned characters
+L12: In-game location | Movie Theater maintenance room (Ellie-aligned characters)
+L13: Planned asset key | `hideout-ellie` (TBD final naming)
+L14: Planning board fallback | `No Return ┬╖ planning board`
+
+--- table 2 (L22-25) ---
+L22: Asset | Key | Status | Notes
+L23: --- | --- | --- | ---
+L24: Large hideout image | `hideout-ellie` | TODO | Upload/verify in Discord Developer App; fallback to `tlou2`.
+L25: Small operator portrait | `ellie` | Done | Uploaded/verified in Discord Developer App (512x512 PNG).
+
+====================================================================================================
+#22 [No Return][Character] Bill
+====================================================================================================
+
+--- table 1 (L8-14) ---
+L8: Field | Value
+L9: --- | ---
+L10: Character | Bill
+L11: Canonical key | `bill`
+L12: Small image asset key (planned) | `bill` (reuse story portrait style where possible)
+L13: Small image hover | `Bill`
+L14: Line 1 | `Playing as "Bill"`
+
+--- table 2 (L23-25) ---
+L23: Asset | Key | Status | Notes
+L24: --- | --- | --- | ---
+L25: Small operator portrait | `bill` | Done | Uploaded/verified in Discord Developer App (512x512 PNG).
+
+====================================================================================================
+#21 [No Return][Character] Marlene
+====================================================================================================
+
+--- table 1 (L8-14) ---
+L8: Field | Value
+L9: --- | ---
+L10: Character | Marlene
+L11: Canonical key | `marlene`
+L12: Small image asset key (planned) | `marlene` (reuse story portrait style where possible)
+L13: Small image hover | `Marlene`
+L14: Line 1 | `Playing as "Marlene"`
+
+--- table 2 (L23-25) ---
+L23: Asset | Key | Status | Notes
+L24: --- | --- | --- | ---
+L25: Small operator portrait | `marlene` | Done | Uploaded/verified in Discord Developer App (512x512 PNG).
+
+====================================================================================================
+#20 [No Return][Character] Yara
+====================================================================================================
+
+--- table 1 (L8-14) ---
+L8: Field | Value
+L9: --- | ---
+L10: Character | Yara
+L11: Canonical key | `yara`
+L12: Small image asset key (planned) | `yara` (reuse story portrait style where possible)
+L13: Small image hover | `Yara`
+L14: Line 1 | `Playing as "Yara"`
+
+--- table 2 (L23-25) ---
+L23: Asset | Key | Status | Notes
+L24: --- | --- | --- | ---
+L25: Small operator portrait | `yara` | Done | Uploaded/verified in Discord Developer App (512x512 PNG).
+
+====================================================================================================
+#19 [No Return][Character] Jesse
+====================================================================================================
+
+--- table 1 (L8-15) ---
+L8: Field | Value
+L9: --- | ---
+L10: Character | Jesse
+L11: Canonical key | `jesse`
+L12: Active skin hash (confirmed 2026-11-30) | `40374FCFF5721B81` = FNV1a(`jesse-player`)
+L13: Small image asset key (planned) | `jesse` (reuse story portrait style where possible)
+L14: Small image hover | `Jesse`
+L15: Line 1 | `Playing as "Jesse"`
+
+--- table 2 (L31-33) ---
+L31: Asset | Key | Status | Notes
+L32: --- | --- | --- | ---
+L33: Small operator portrait | `jesse` | Done | Uploaded/verified in Discord Developer App (512x512 PNG).
+
+====================================================================================================
+#18 [No Return][Character] Mel
+====================================================================================================
+
+--- table 1 (L8-14) ---
+L8: Field | Value
+L9: --- | ---
+L10: Character | Mel
+L11: Canonical key | `mel`
+L12: Small image asset key (planned) | `mel` (reuse story portrait style where possible)
+L13: Small image hover | `Mel`
+L14: Line 1 | `Playing as "Mel"`
+
+--- table 2 (L23-25) ---
+L23: Asset | Key | Status | Notes
+L24: --- | --- | --- | ---
+L25: Small operator portrait | `mel` | Done | Uploaded/verified in Discord Developer App (512x512 PNG).
+
+====================================================================================================
+#17 [No Return][Character] Manny
+====================================================================================================
+
+--- table 1 (L8-14) ---
+L8: Field | Value
+L9: --- | ---
+L10: Character | Manny
+L11: Canonical key | `manny`
+L12: Small image asset key (planned) | `manny` (reuse story portrait style where possible)
+L13: Small image hover | `Manny`
+L14: Line 1 | `Playing as "Manny"`
+
+--- table 2 (L23-25) ---
+L23: Asset | Key | Status | Notes
+L24: --- | --- | --- | ---
+L25: Small operator portrait | `manny` | Done | Uploaded/verified in Discord Developer App (512x512 PNG).
+
+====================================================================================================
+#16 [No Return][Character] Lev
+====================================================================================================
+
+--- table 1 (L8-14) ---
+L8: Field | Value
+L9: --- | ---
+L10: Character | Lev
+L11: Canonical key | `lev`
+L12: Small image asset key (planned) | `lev` (reuse story portrait style where possible)
+L13: Small image hover | `Lev`
+L14: Line 1 | `Playing as "Lev"`
+
+--- table 2 (L23-25) ---
+L23: Asset | Key | Status | Notes
+L24: --- | --- | --- | ---
+L25: Small operator portrait | `lev` | Done | Uploaded/verified in Discord Developer App (512x512 PNG).
+
+====================================================================================================
+#15 [No Return][Character] Dina
+====================================================================================================
+
+--- table 1 (L8-15) ---
+L8: Field | Value
+L9: --- | ---
+L10: Character | Dina
+L11: Canonical key | `dina`
+L12: Active skin hash (confirmed 2026-11-30) | `57E7AD8E62D36813` = FNV1a(`dina-player`)
+L13: Small image asset key (planned) | `dina` (reuse story portrait style where possible)
+L14: Small image hover | `Dina`
+L15: Line 1 | `Playing as "Dina"`
+
+--- table 2 (L31-33) ---
+L31: Asset | Key | Status | Notes
+L32: --- | --- | --- | ---
+L33: Small operator portrait | `dina` | Done | Uploaded/verified in Discord Developer App (512x512 PNG).
+
+====================================================================================================
+#14 [No Return][Character] Tommy
+====================================================================================================
+
+--- table 1 (L8-14) ---
+L8: Field | Value
+L9: --- | ---
+L10: Character | Tommy
+L11: Canonical key | `tommy`
+L12: Small image asset key (planned) | `tommy` (reuse story portrait style where possible)
+L13: Small image hover | `Tommy`
+L14: Line 1 | `Playing as "Tommy"`
+
+--- table 2 (L23-25) ---
+L23: Asset | Key | Status | Notes
+L24: --- | --- | --- | ---
+L25: Small operator portrait | `tommy` | Done | Uploaded/verified in Discord Developer App (512x512 PNG).
+
+====================================================================================================
+#13 [No Return][Character] Joel
+====================================================================================================
+
+--- table 1 (L8-14) ---
+L8: Field | Value
+L9: --- | ---
+L10: Character | Joel
+L11: Canonical key | `joel`
+L12: Small image asset key (planned) | `joel` (reuse story portrait style where possible)
+L13: Small image hover | `Joel`
+L14: Line 1 | `Playing as "Joel"`
+
+--- table 2 (L23-25) ---
+L23: Asset | Key | Status | Notes
+L24: --- | --- | --- | ---
+L25: Small operator portrait | `joel` | Done | Uploaded/verified in Discord Developer App (512x512 PNG).
+
+====================================================================================================
+#12 [No Return][Character] Abby
+====================================================================================================
+
+--- table 1 (L8-14) ---
+L8: Field | Value
+L9: --- | ---
+L10: Character | Abby
+L11: Canonical key | `abby`
+L12: Small image asset key (planned) | `abby` (reuse story portrait style where possible)
+L13: Small image hover | `Abby`
+L14: Line 1 | `Playing as "Abby"`
+
+--- table 2 (L23-25) ---
+L23: Asset | Key | Status | Notes
+L24: --- | --- | --- | ---
+L25: Small operator portrait | `abby` | Done | Uploaded/verified in Discord Developer App (512x512 PNG).
+
+====================================================================================================
+#11 [No Return][Character] Ellie
+====================================================================================================
+
+--- table 1 (L8-14) ---
+L8: Field | Value
+L9: --- | ---
+L10: Character | Ellie
+L11: Canonical key | `ellie`
+L12: Small image asset key (planned) | `ellie` (reuse story portrait style where possible)
+L13: Small image hover | `Ellie`
+L14: Line 1 | `Playing as "Ellie"`
+
+--- table 2 (L23-25) ---
+L23: Asset | Key | Status | Notes
+L24: --- | --- | --- | ---
+L25: Small operator portrait | `ellie` | Done | Uploaded/verified in Discord Developer App (512x512 PNG).
+
+====================================================================================================
+#10 [No Return][Mode] Holdout
+====================================================================================================
+
+--- table 1 (L10-16) ---
+L10: Field | Value
+L11: --- | ---
+L12: Mode | Holdout
+L13: Internal key (planned) | `holdout`
+L14: Objective | Protect AI ally against infected until every enemy is dead. Fails if ally dies.
+L15: Planned line 2 example | `jackson ├é┬╖ holdout ├é┬╖ 1,240 pts`
+L16: Kills/progress text | **Removed from status line.** Kills remain research-only component-record evidence.
+
+--- table 2 (L34-41) ---
+L34: Phase | What to capture | Why | Status
+L35: --- | --- | --- | ---
+L36: M0 Baseline | Planning board / no active encounter | Exclude stale/idle values | TODO
+L37: M1 Mode start | Region dump at encounter start (2 s) | Capture initial mode state before score noise | TODO
+L38: M2 Mode score | Region dump at score screen (2 s) | Check persistence/transition | TODO
+L39: M3 Cross-map same mode | Same mode on a different map | Proves slot follows mode, not map | TODO
+L40: M4 Same-map different mode | Different mode on same map (if possible) | Strongest disambiguation | TODO
+L41: M5 Full scan (only if needed) | ~7 min scan when M1-M4 isolate candidates | Resolve hash/enum outside 0x10000 region | TODO
+
+--- table 3 (L44-50) ---
+L44: Field | Expected / candidate | Value/hash | Source dump | State
+L45: --- | --- | --- | --- | ---
+L46: Active mode slot | unknown | - | - | unknown
+L47: Mode value/hash | `holdout` | - | - | unknown
+L48: Mode display string | `Holdout` | - | - | unknown
+L49: Run-active / planning-board flag | unknown | - | - | unknown
+L50: Notes |  |  |  | 
+
+====================================================================================================
+#9 [No Return][Mode] Capture
+====================================================================================================
+
+--- table 1 (L10-16) ---
+L10: Field | Value
+L11: --- | ---
+L12: Mode | Capture
+L13: Internal key (planned) | `capture`
+L14: Objective | Unlock guarded safe before timer. Reaching unseen works. If timer expires, safe locks and all enemies must be killed.
+L15: Planned line 2 example | `jackson ├é┬╖ capture ├é┬╖ 1,240 pts`
+L16: Kills/progress text | **Removed from status line.** Kills remain research-only component-record evidence.
+
+--- table 2 (L34-41) ---
+L34: Phase | What to capture | Why | Status
+L35: --- | --- | --- | ---
+L36: M0 Baseline | Planning board / no active encounter | Exclude stale/idle values | TODO
+L37: M1 Mode start | Region dump at encounter start (2 s) | Capture initial mode state before score noise | TODO
+L38: M2 Mode score | Region dump at score screen (2 s) | Check persistence/transition | TODO
+L39: M3 Cross-map same mode | Same mode on a different map | Proves slot follows mode, not map | TODO
+L40: M4 Same-map different mode | Different mode on same map (if possible) | Strongest disambiguation | TODO
+L41: M5 Full scan (only if needed) | ~7 min scan when M1-M4 isolate candidates | Resolve hash/enum outside 0x10000 region | TODO
+
+--- table 3 (L44-50) ---
+L44: Field | Expected / candidate | Value/hash | Source dump | State
+L45: --- | --- | --- | --- | ---
+L46: Active mode slot | unknown | - | - | unknown
+L47: Mode value/hash | `capture` | - | - | unknown
+L48: Mode display string | `Capture` | - | - | unknown
+L49: Run-active / planning-board flag | unknown | - | - | unknown
+L50: Notes |  |  |  | 
+
+====================================================================================================
+#8 [No Return][Mode] Hunted
+====================================================================================================
+
+--- table 1 (L10-16) ---
+L10: Field | Value
+L11: --- | ---
+L12: Mode | Hunted
+L13: Internal key (planned) | `hunted`
+L14: Objective | Survive continuous infected reinforcements until timer ends; cap on alive enemies. Supply drops after kill thresholds.
+L15: Planned line 2 example | `jackson ├é┬╖ hunted ├é┬╖ 1,240 pts`
+L16: Kills/progress text | **Removed from status line.** Kills remain research-only component-record evidence.
+
+--- table 2 (L34-41) ---
+L34: Phase | What to capture | Why | Status
+L35: --- | --- | --- | ---
+L36: M0 Baseline | Planning board / no active encounter | Exclude stale/idle values | TODO
+L37: M1 Mode start | Region dump at encounter start (2 s) | Capture initial mode state before score noise | TODO
+L38: M2 Mode score | Region dump at score screen (2 s) | Check persistence/transition | TODO
+L39: M3 Cross-map same mode | Same mode on a different map | Proves slot follows mode, not map | TODO
+L40: M4 Same-map different mode | Different mode on same map (if possible) | Strongest disambiguation | TODO
+L41: M5 Full scan (only if needed) | ~7 min scan when M1-M4 isolate candidates | Resolve hash/enum outside 0x10000 region | TODO
+
+--- table 3 (L44-50) ---
+L44: Field | Expected / candidate | Value/hash | Source dump | State
+L45: --- | --- | --- | --- | ---
+L46: Active mode slot | unknown | - | - | unknown
+L47: Mode value/hash | `hunted` | - | - | unknown
+L48: Mode display string | `Hunted` | - | - | unknown
+L49: Run-active / planning-board flag | unknown | - | - | unknown
+L50: Notes |  |  |  | 
+
+====================================================================================================
+#7 [No Return][Mode] Assault
+====================================================================================================
+
+--- table 1 (L10-16) ---
+L10: Field | Value
+L11: --- | ---
+L12: Mode | Assault
+L13: Internal key (planned) | `assault`
+L14: Objective | Three waves of a random human faction. Supply cache after each wave.
+L15: Planned line 2 example | `jackson ├é┬╖ assault ├é┬╖ 1,240 pts`
+L16: Kills/progress text | **Removed from status line.** Kills remain research-only component-record evidence.
+
+--- table 2 (L34-41) ---
+L34: Phase | What to capture | Why | Status
+L35: --- | --- | --- | ---
+L36: M0 Baseline | Planning board / no active encounter | Exclude stale/idle values | TODO
+L37: M1 Mode start | Region dump at encounter start (2 s) | Capture initial mode state before score noise | TODO
+L38: M2 Mode score | Region dump at score screen (2 s) | Check persistence/transition | TODO
+L39: M3 Cross-map same mode | Same mode on a different map | Proves slot follows mode, not map | TODO
+L40: M4 Same-map different mode | Different mode on same map (if possible) | Strongest disambiguation | TODO
+L41: M5 Full scan (only if needed) | ~7 min scan when M1-M4 isolate candidates | Resolve hash/enum outside 0x10000 region | TODO
+
+--- table 3 (L44-50) ---
+L44: Field | Expected / candidate | Value/hash | Source dump | State
+L45: --- | --- | --- | --- | ---
+L46: Active mode slot | unknown | - | - | unknown
+L47: Mode value/hash | `assault` | - | - | unknown
+L48: Mode display string | `Assault` | - | - | unknown
+L49: Run-active / planning-board flag | unknown | - | - | unknown
+L50: Notes |  |  |  | 

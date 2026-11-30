@@ -1,5 +1,35 @@
-## v1.2.0 note
+> **Plan update (2026-11-30):** `· {score}` is removed from the planned presence line. Normal encounters use `{location} · {mode}`; confirmed boss maps use `Fighting {Boss}`; planning board uses `No Return · planning board`. Score arrays/component records remain research evidence only.
 
-No memory resolver shipped in v1.2.0. The helper still reads only save metadata; it uses the `00 80` mode flag in `params.json` to publish the minimal `Playing NO RETURN` status with one large image.
+# Implement No Return memory resolver (guarded, profile-driven)
 
-All acceptance criteria here remain open for the planned full version. Nothing in v1.2.0 reads process memory, uses absolute addresses or guesses an operator, location, mode, kills or score. The guarded, profile-driven resolver is still required and the plan is unchanged.
+## Summary
+Implement the No Return memory resolver after universal plan and current-build profile are approved. Code must be profile-driven, read-only, and safe on failure.
+
+## Depends on
+- Universal No Return detection plan (#2)
+- Current build profile and validation (#4)
+
+## Scope
+- Add build fingerprinting.
+- Add profile loading (shipped + mod-folder cache; no C: cache).
+- Add layered resolver: profile -> signature -> semantic hash discovery -> fallback.
+- Add read-only memory reader with bounds/type/range validation.
+- Add No Return state model for operator, mode, location, kills, score, grade/targets as confirmed.
+
+## Implementation constraints
+- No memory writes.
+- No absolute addresses.
+- No blocking story path.
+- No wrong status values; omit/fallback on validation failure.
+- No Akane/bundled RE tooling/runtime.
+- No ASI loader changes beyond existing architecture unless separately approved.
+- Keep logs rate-limited and useful.
+
+## Acceptance criteria
+- [ ] Resolver returns validated fields or safe empty/partial result.
+- [ ] Unknown build does not crash helper.
+- [ ] Story v1.1.0 behavior unchanged.
+- [ ] Offline fixture tests pass.
+- [ ] Live smoke test on current build passes.
+- [ ] Profile/cache written only in mod folder.
+- [ ] Code and docs clearly mark No Return memory support as build-profile-based.

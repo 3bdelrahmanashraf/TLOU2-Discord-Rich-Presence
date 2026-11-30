@@ -910,3 +910,26 @@ matter for the final status and the live-score index is not resolved anyway.
   the pool slots.
 - TV Station stays unconfirmed: the hash decodes to `tv-station`, but no active
   `+0xB238` observation exists. The #31 Data ID remains TODO.
+
+## 2026-11-30 — GitHub issue-body layout/encoding cleanup
+
+- User asked to audit every table in every issue and fix incorrect layout.
+- Byte-safe audit of all 36 issues found **67 markdown tables**. Structural check
+  (valid separator row + consistent column count per table) found **0** malformed
+  tables.
+- Found a code-page corruption in 20 issue bodies: UTF-8 punctuation had been
+  decoded as OEM cp437. Replacements: `┬╖`/`├é┬╖` -> `·`, `ΓåÆ` -> `→`,
+  `ΓÇö` -> `—`, `├óΓé¼ΓÇ¥` -> `—`, `├óΓÇáΓÇÖ` -> `→`.
+- Fixed the empty inline-code artifact in the plan-update banner by naming the
+  removed field explicitly as `· {score}`.
+- Removed stale score from planned status rows: normal encounters read
+  `{location} · {mode}`; boss rows read `Fighting {Boss}` (no trailing `· `).
+  #39 now states `Fighting {Boss}` is allowed only from confirmed map→boss
+  lookups (#40); kills remain removed.
+- Affected issues: #3, #4, #5, #6, #7, #8, #9, #10, #23, #24, #25, #26, #27,
+  #28, #29, #30, #31, #32, #39, #40. All were updated via the GitHub API with
+  ASCII-only `\uXXXX` JSON payloads to avoid any further code-page corruption.
+- Post-edit byte-safe verification: 36 issues, 67 tables, **0** mojibake,
+  **0** empty banner code spans, **0** table structure problems.
+- Documentation-only change; no map/mode/operator data or detection decision
+  changed. Comment posted on #6; scripts and snapshots archived in `research/`.
