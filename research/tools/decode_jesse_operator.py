@@ -8,7 +8,7 @@ import nr_scan
 
 TARGETS = {
     0x40374FCFF5721B81: "jesse run +0x40",
-    0x894DC97508E0F34A: "unknown map-history slot +0x628",
+    0x894DC97508E0F34A: "map-ID array slot +0x628 (meaning unknown)",
 }
 FILES = [
     r"G:\The Last of Us - Part II Remastered\build\pc\main\paks.txt",

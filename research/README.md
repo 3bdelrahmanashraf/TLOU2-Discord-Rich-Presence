@@ -62,6 +62,9 @@ so findings can be reproduced, reviewed and updated after every capture.
 - Out of scope by user decision: a live in-combat kill counter. Do not spend
   further captures on it; kills may only come from validated post-encounter
   component records.
+- Corrected: the `+0x528..+0xB28` array (0x100 stride) is a persistent map-ID
+  pool of unknown meaning, **not** recent-play history. Only `+0xB238`
+  identifies the active map; array slots must not be used to infer visits.
 - Open: active-mode pointer and runtime boss identity. Mode remains omitted.
   Boss text can be derived from confirmed `+0xB238` map→boss lookup (#40):
   Arcade->Bloater, Theater->Stalker, Resort Farm->Rattler Captain,

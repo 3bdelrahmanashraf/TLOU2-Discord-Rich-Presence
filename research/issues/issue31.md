@@ -25,7 +25,7 @@ Related: #2, #3, #4, #5, #6, #39 (phase tracking), and individual No Return issu
 | Jackson | `EBF58F494A7501A6` | `jackson` | `nr-jackson` | TODO | |
 | Hospital | `B54C5D3E3853F133` | `hospital` (variant) | `nr-hospital` | TODO | Re-confirmed 2026-11-30 (Assault, Dina) |
 | Logging Camp | `ECC71E9F8DA61CF0` | `logging-camp` (variant) | `nr-logging-camp` | TODO | |
-| Streets | `29EF30DB2D305A17` | user ground truth, re-confirmed 2026-11-30 (Dina) | `nr-streets` | TODO | Distinct from State Street (confirmed: both appear together in map-history slots) |
+| Streets | `29EF30DB2D305A17` | user ground truth, re-confirmed 2026-11-30 (Dina) | `nr-streets` | TODO | Distinct from State Street (separate `+0xB238` hashes from user-reported maps) |
 | Gas Station | `C1B4574FE7B02E1B` | user ground truth | `nr-gas-station` | TODO | Confirmed 2026-11-30, Capture, Ellie; re-confirmed Assault, Jesse |
 | State Street | `362FD33B64553DB0` | user ground truth | `nr-state-street` | TODO | Confirmed 2026-11-30, Holdout, Ellie; re-confirmed Holdout, Dina |
 | Supermarket | `AC6AD481438C9064` | user ground truth | `nr-supermarket` | TODO | Confirmed 2026-11-30, Hunted, Dina |
@@ -34,13 +34,12 @@ Related: #2, #3, #4, #5, #6, #39 (phase tracking), and individual No Return issu
 | Theater / infected-theater | `728547A3A517790D` | `infected-theater` | `nr-boss-theater` (TBD) | TODO | Boss map; user reported Stalker, identity unresolved |
 | Hardware Store | `C3AC1A5D82CFFD39` | `hardware` (`EXE:hardware`) | `nr-hardware-store` | TODO | Confirmed 2026-11-30 at encounter start + score screen |
 
-**Recent-map history:** `+0x528` / `+0x628` / `+0x728` hold previous map hashes
-(observed: hardware store, streets, state street, resort, gas station). They
-are history, not the active map. Only `+0xB238` selects the large image.
-
-**Candidate from history (NOT confirmed):** `+0x628` = `894DC97508E0F34A` =
-FNV1a(`tv-station`) observed during Gas Station/Assault (Jesse). TV Station is
-still unconfirmed until that hash is seen in the active `+0xB238` slot.
+**Map-ID array — corrected 2026-11-30:** `+0x528`, `+0x628`, ... `+0xB28`
+(0x100 stride) hold a persistent set of map IDs whose meaning is unknown. They
+are **not** recent-play history and must not be used to infer which maps were
+visited. `894DC97508E0F34A` = FNV1a(`tv-station`) appeared in every inspected
+run at a different offset and has **never** been in the active `+0xB238` slot.
+Only `+0xB238` selects the active map/large image.
 
 **Rule:** every new map encounter must record: map name, hash, dump label, decoded string (or "undecoded"), and planned large-image key.
 
@@ -70,7 +69,7 @@ still unconfirmed until that hash is seen in the active `+0xB238` slot.
 | Supermarket | Encounter area | `nr-supermarket` | `AC6AD481438C9064` | TODO | TODO | Hash confirmed 2026-11-30 (Hunted, Dina); large image key planned |
 | Streets | Encounter area | `nr-streets` | `29EF30DB2D305A17` | TODO | TODO | Re-confirmed 2026-11-30 (Assault, Dina); distinct from State Street `362FD33B64553DB0` |
 | State Street | Encounter area | `nr-state-street` | `362FD33B64553DB0` | TODO | TODO | Hash confirmed 2026-11-30 (Holdout, Ellie); re-confirmed (Holdout, Dina) |
-| TV Station | Encounter area | `nr-tv-station` | TODO | TODO | TODO | Candidate `894DC97508E0F34A` = `tv-station` seen in history `+0x628`; needs active `+0xB238` confirmation before Data ID is filled |
+| TV Station | Encounter area | `nr-tv-station` | TODO | TODO | TODO | `894DC97508E0F34A` decodes to `tv-station` but has only appeared in the `+0x528..+0xB28` map-ID array; no active `+0xB238` observation, so Data ID stays TODO |
 | Ellie Hideout (Movie Theater maintenance room) | Hideout | `hideout-ellie` | `8B579F47592E5421` | TODO | TODO | Hub `+0x58` = `t2r-theater-hub` (Ellie-aligned) |
 | Abby Hideout (Abandoned Aquarium 2nd floor) | Hideout | `hideout-abby` | `453772ACDC7E118F` | TODO | TODO | Hub `+0x58` = `t2r-aquarium-hub` (Abby-aligned) |
 | Arcade (Bloater) | Boss | `nr-boss-arcade` | TODO | TODO | TODO | Boss name confirmed by user; map hash TBD; see #25 #40 |

@@ -889,3 +889,23 @@ matter for the final status and the live-score index is not resolved anyway.
   = 2; Gas Station/Assault (Jesse) reads 2 / 1. Same map, different values, but
   earlier Assault dumps also read 1/1 and 3/2, so the offsets remain rejected
   as mode (#39). No active-mode slot.
+
+## 2026-11-30 — CORRECTION: `+0x528..+0xB28` is a map-ID array, not play history
+
+- User challenged the TV Station claim: they did not play TV Station. Verified:
+  `894DC97508E0F34A` (`tv-station`) has **never** appeared in the active
+  `+0xB238` slot in any of our 34 dumps.
+- `inspect_map_pool.py` showed the 0x100-stride slots `+0x528`, `+0x628`,
+  `+0x728`, `+0x828`, `+0x928`, `+0xA28`, `+0xB28` hold a persistent set of
+  map IDs. `tv-station` appears in **all** inspected runs at *different*
+  offsets: `+0x828` (Abby run), `+0xB28` (Ellie run), `+0x928` (Dina run),
+  `+0x628` (Jesse run). The array also contains maps never played in the
+  captured runs (e.g. logging camp and shipping yard in the Dina run).
+- **Correction:** do not call these slots "recent-map history" and do not use
+  them to infer which maps were visited. They are a map-ID array/pool whose
+  meaning is still unknown. Only `+0xB238` identifies the active map.
+- The Streets vs State Street distinction is unaffected: it rests on two
+  different `+0xB238` values with different user-reported map names, not on
+  the pool slots.
+- TV Station stays unconfirmed: the hash decodes to `tv-station`, but no active
+  `+0xB238` observation exists. The #31 Data ID remains TODO.
