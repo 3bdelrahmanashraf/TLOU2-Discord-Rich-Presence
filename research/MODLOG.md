@@ -614,3 +614,26 @@ confirmed cue processing with the new process.
   changes within the same encounter/mode, so it remains rejected as mode.
 - No live mode slot found yet from this pair alone; Assault sample added to
   the mode hunt. Do not treat Hardware Store as a boss map.
+
+## 2026-11-30 — Jackson Assault (same run, live state)
+
+- `cue jackson_assault_run2_live mode=region -> OK region=0`
+  (`region_jackson_assault_run2_live.txt`, 14:00:02).
+- User ground truth: **Jackson / Assault**, Ellie.
+- Map slot `+0xB238` = `EBF58F494A7501A6` (`jackson`) — re-confirmed in a
+  second, independent run, so the large-image mapping is stable.
+- `+0x40` = `C7B0F9AD15CF8832` (ellie), `+0x58` = `8B579F47592E5421`
+  (t2r-theater-hub).
+- Progress: `+0x19C8` high = 9, `+0x19D8` low = 14, `+0x1978` = 1.
+- **CORRECTION — score array is completed-encounter history, not live score.**
+  `+0x6ED8` still held `0x43C80000` (400) / `0x44340000` (720) from the
+  just-finished Hardware Store encounter while this Jackson encounter was
+  live. The next slot `+0x7058` was 0. The resolver must not present
+  `+0x6ED8` as the current score without a validated active-index rule.
+- `+0x1540` = `B88EEA7C14A54041`, identical to the Hardware Store score dump;
+  it did not follow the new encounter, further confirming it is not a live
+  mode/encounter identity slot.
+- Static pool labels at `+0x538`/`+0x638`/`+0x6B8`/`+0x938`/`+0xAB8`/`+0xB38`
+  are `t2r-assault` and `+0x5B8`/`+0x838`/`+0xA38` are `t2r-survival`; this
+  pool does not identify the active mode (already rejected).
+- No active-mode slot found in this dump. Awaiting Jackson score screen.
