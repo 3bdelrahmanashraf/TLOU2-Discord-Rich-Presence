@@ -1,16 +1,18 @@
+> **Plan update (2026-11-30):** `` is removed from the planned presence line. Normal encounters use `{location} · {mode}`; confirmed boss maps use `Fighting {Boss}`; planning board uses `No Return · planning board`. Score arrays/component records remain research evidence only.
+
 ## Summary
-Track boss-map hashes and the derived `Fighting {Boss}` status. Each No Return boss is tied to a specific map/location. Once the map hash is confirmed via `+0xB238`, the boss name can be shown deterministically from a static map→boss table.
+Track boss-map hashes and the derived `Fighting {Boss}` status. Each No Return boss is tied to a specific map/location. Once the map hash is confirmed via `+0xB238`, the boss name can be shown deterministically from a static mapâ†’boss table.
 
 **This is a derived map lookup, not runtime boss-identity detection.** It is allowed only because the user confirmed the 1:1 boss-map mapping. If a map hash is unknown/unmapped, omit boss text.
 
 ## Planned boss status (derived from map)
 - Line 1: `Playing as "{character}"`
-- Line 2: `Fighting {Boss} · {score}` (omit score if unknown)
+- Line 2: `Fighting {Boss} Â· ` (omit score if unknown)
 - Large image: boss/location map art key
 - Large hover: location name
 - Small image/hover: character
 
-Non-boss encounters keep: `{location} · {mode} · {score}`.
+Non-boss encounters keep: `{location} Â· {mode} Â· `.
 
 ## Boss map tracking
 

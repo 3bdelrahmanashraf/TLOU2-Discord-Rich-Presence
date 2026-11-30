@@ -92,10 +92,10 @@ small No Return placeholder (one large image and `Playing NO RETURN`).
 | Save mode flag (`params.json` trailing struct) | 100% | Bytes 4-5 `00 80` = No Return, `00 00` = Story; detection is automatic. |
 | Placeholder presence + large art | 100% | `Playing NO RETURN` and the `no_return` large image; no small image, state line or timer. |
 | Save fields (difficulty, playtime, collectibles) | 100% | Decoded from `params.json`; not rendered in the placeholder status. |
-| Full status lines (character, mode, gamble, timer) | 55% | Layout agreed; operator, map, score validated. Mode remains unvalidated. Boss text can be derived from confirmed 1:1 map→boss table (#40); 5 boss map hashes still needed. |
+| Full status lines (character, mode, gamble, timer) | 55% | Layout agreed; operator and map validated. Score was validated as research evidence but removed from the status line by user decision. Mode remains unvalidated. Boss text can be derived from confirmed 1:1 map→boss table (#40); 5 boss map hashes still needed. |
 | Operator auto-detection | 90% | Active skin slot (`registry + 0x40`) decoded and two-state validated; derive operator from skin-name prefix, never a fixed hash. |
 | Encounter / location auto-detection | 95% | Hub `+0x58` and map `+0xB238` decoded; map slot six-state validated across jackson, hospital, logging-camp, streets, shipping yard and infected-theater. |
-| Score field map | 100% | Score history array (`+0x6ED8`, stride `0x40`) and component records (stride `0x408`) six-state validated through the boss; score is exposed at results, not during combat. Kills are removed from the status line entirely. |
+| Score field map | 100% (research only) | Score history array (`+0x6ED8`, stride `0x40`) and component records (stride `0x408`) validated through seven encounters; score is exposed at results, not during combat. Score and kills are both removed from the status line by user decision. |
 | Full location + operator art | 10% | Planned keys; only the `no_return` placeholder PNG is ready to upload. |
 | Spec, docs and release | 15% | v1.2.0 placeholder documented; full design still held. |
 
@@ -304,27 +304,28 @@ state key.
 
 This is the full layout for a later version, **not** what v1.2.0 renders.
 Discord gives us two text lines plus the two image hover texts. The character
-is always shown; location and mode are always in line 2, with score appended
-as soon as the game exposes a live value. Kills are no longer part of the
-status line. Hovering the large image shows the **location**.
+is always shown; line 2 is built only from location and mode (or boss name on a
+confirmed boss map). Score and kills are no longer part of the status line.
+Hovering the large image shows the **location**.
 
 | Field | Template | Example |
 |-------|----------|---------|
 | Line 1 (`details`) | `Playing as "{character}"` | `Playing as "Ellie"` |
-| Line 2 (`state`) | `{location} · {mode} · {score}` | `jackson · hunted · 1,240 pts` |
-| Line 2 - boss map (`state`) | `Fighting {Boss} · {score}` | `Fighting Stalker · 1,012 pts` |
+| Line 2 (`state`) | `{location} · {mode}` | `jackson · hunted` |
+| Line 2 - boss map (`state`) | `Fighting {Boss}` | `Fighting Stalker` |
 | Large-image hover | `{location}` | `Jackson` |
 | Small-image hover | `{character}` | `Ellie` |
 
-Line 2 is built from optional parts, so `{mode}` and `{score}` disappear on
-their own when they are not known: `jackson · 1,240 pts` is valid until a mode
-is resolved. On a **confirmed boss map**, line 2 becomes `Fighting {Boss} · {score}`
-using a static 1:1 map→boss lookup (tracking: [#40](https://github.com/3bdelrahmanashraf/TLOU2-Discord-Rich-Presence/issues/40)).
+Line 2 is built from optional parts, so `{mode}` disappears on its own when it
+is not known: `jackson` is valid until a mode is resolved. On a **confirmed boss
+map**, line 2 becomes `Fighting {Boss}` using a static 1:1 map→boss lookup
+(tracking: [#40](https://github.com/3bdelrahmanashraf/TLOU2-Discord-Rich-Presence/issues/40)).
 This is derived from `+0xB238`, not runtime boss identity; unknown/unmapped map
 hashes omit boss text. At the planning board (no encounter running) line 2
 falls back to `No Return · planning board`. Mode and location use lowercase in
-the status (`jackson · assault`). Nothing is guessed or carried over from the
-previous encounter.
+the status (`jackson · assault`). Score was deliberately removed from the
+status line by user decision; the score array remains research evidence only.
+Nothing is guessed or carried over from the previous encounter.
 
 ### What game metadata can and cannot tell us
 
@@ -489,12 +490,11 @@ and target values.
   Boss text can be derived from a confirmed 1:1 boss-map lookup (#40); runtime
   boss identity remains unvalidated. Mode is omitted until validated.
 - The full status lines beyond the v1.2.0 placeholder: `Playing as "{character}"`,
-  the `{location} · {mode} · {score}` line, and the location hover on
-  the large image. v1.2.0 renders only `Playing NO RETURN`.
-- Score and post-encounter kills: the score array and component records are
-  six-state validated and appear at results. A live in-combat kill counter is
-  explicitly out of scope, so Hunted's `7 kills` and Assault's `kills 2/6`
-  remain design text, not working output.
+  the `{location} · {mode}` line (or `Fighting {Boss}` on confirmed boss maps),
+  and the location hover on the large image. v1.2.0 renders only `Playing NO RETURN`.
+- Score and kills are removed from the status line by user decision. The score
+  array and component records remain research evidence only; a live in-combat
+  kill counter is explicitly out of scope.
 - Full No Return artwork: a large image per location/boss and a small operator
   portrait. v1.2.0 uses only the `no_return` placeholder large image and no
   small image.

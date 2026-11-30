@@ -1,3 +1,5 @@
+> **Plan update (2026-11-30):** `` is removed from the planned presence line. Normal encounters use `{location} · {mode}`; confirmed boss maps use `Fighting {Boss}`; planning board uses `No Return · planning board`. Score arrays/component records remain research evidence only.
+
 # No Return status, art, docs, and release readiness
 
 ## Summary
@@ -8,11 +10,11 @@ Once No Return live fields are reliably resolved, integrate them into Discord pr
 
 ## Status layout (planned, updated 2026-11-29)
 - Line 1: `Playing as "{character}"`
-- Line 2: `{location} · {mode} · {score}` (omit unknown parts)
+- Line 2: `{location} Â· {mode} Â· ` (omit unknown parts)
 - Large image hover: `{location}`
 - Small image hover: `{character}`
-- Kills and `Fighting {Boss}` are removed from the status line: no reliable runtime value was found. Boss encounters use score only if known.
-- Planning board/no encounter: `No Return · planning board` or approved equivalent.
+- Kills and `Fighting {Boss}` are removed from the status line: no reliable runtime value was found. Boss encounters use boss name if known.
+- Planning board/no encounter: `No Return Â· planning board` or approved equivalent.
 
 ## Art/tasks
 - Large image keys per location/boss.

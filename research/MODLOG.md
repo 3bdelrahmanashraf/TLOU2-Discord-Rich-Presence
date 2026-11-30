@@ -637,3 +637,32 @@ confirmed cue processing with the new process.
   are `t2r-assault` and `+0x5B8`/`+0x838`/`+0xA38` are `t2r-survival`; this
   pool does not identify the active mode (already rejected).
 - No active-mode slot found in this dump. Awaiting Jackson score screen.
+
+## 2026-11-30 — plan change: score removed from status line
+
+User decision: `{score}` is removed from the planned presence line; it does not
+matter for the final status and the live-score index is not resolved anyway.
+
+- Normal encounters: `{location} · {mode}` (omit unknown parts).
+- Confirmed boss maps: `Fighting {Boss}` (no score).
+- Planning board: `No Return · planning board`.
+- Images unchanged: large = map/hub, small = character.
+- The score array (`+0x6ED8`, stride `0x40`) and component records stay in the
+  research archive as evidence only; they are not resolver inputs for display.
+- Updated: README, issues #3 #4 #5 #6 #7 #8 #9 #10 #25 #26 #27 #28 #29 #30
+  #31 #39 #40 and the research archive.
+
+## 2026-11-30 — Jackson Assault score screen (final state of that encounter)
+
+- `cue jackson_assault_run2_score mode=region -> OK region=0`
+  (`region_jackson_assault_run2_score.txt`).
+- User ground truth (ignored for display now): total 461, multiplier 1.45x,
+  encounter total 668, rank S. Score is no longer a status-line field.
+- Map `+0xB238` = `EBF58F494A7501A6` (jackson) again — stable across live and
+  score states in the new run.
+- Progress: `+0x19C8` high = 10, `+0x19D8` low = 14, `+0x1978` = 2.
+- `+0x1540` changed again (`4EF14C6A3D4DCAB7`); still rolling history, not mode.
+- Score slots `+0x6ED8` (400/720) and `+0x7058` (0) do not reflect the reported
+  461/668, so the completed-score index rule remains unresolved. This is now
+  harmless because score was removed from the display plan.
+- No active-mode slot found. Mode hunt continues on future encounters.

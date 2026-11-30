@@ -44,7 +44,8 @@ so findings can be reproduced, reviewed and updated after every capture.
   the map name; seven maps validated with user ground truth: jackson, hospital,
   logging-camp, streets, shipping yard, infected-theater, hardware store
   `C3AC1A5D82CFFD39`), score history array at `+0x6ED8` with stride `0x40`
-  (seven encounters, through `+0x7058`), component
+  (seven encounters, through `+0x7058`; research evidence only — score was
+  removed from the status line by user decision), component
   records at bases `+0x1A60`/`+0x1E68`/`+0x2270`/`+0x2678`/`+0x2A80`/`+0x2E88`
   (stride `0x408`), encounter/stage index `+0x19D8` low dword (0 -> 5).
 - Rejected: the 12/13-slot mode track as live mode, `+0xF238` as kills,
