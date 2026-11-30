@@ -9,12 +9,13 @@ Related: #2, #3, #4, #5, #6, #39 (phase tracking), and individual No Return issu
 - **Discord asset**: uploaded and named correctly in Discord Developer App
 - **Runtime**: detected and shown correctly in presence
 
-## Planned status line (updated 2026-11-29)
+## Planned status line (updated 2026-11-30)
 - Line 1: `Playing as "{character}"`
-- Line 2: `{location} · {mode} · {score}` (omit unknown parts)
+- Line 2: `{location} · {mode}` (omit unknown parts); confirmed boss maps: `Fighting {Boss}`; planning board: `No Return · planning board`
 - **Large image = map/location** (Discord asset key per map/boss). Large hover = location name.
 - Small image = character. Small hover = character name.
-- **Kills removed.** **`Fighting {Boss}` removed** — no runtime boss identity slot found; do not infer from map.
+- **Kills and score removed** from the status line by user decision; score arrays remain research evidence only.
+- **`Fighting {Boss}`** only from the confirmed 1:1 map→boss lookup (#40); never infer a boss from an unconfirmed map. Runtime boss identity remains unresolved.
 
 ## Runtime map identity (confirmed slot `+0xB238`)
 `+0xB238` holds FNV1a of the current map name. It is constant within a map, changes across maps, and persists at the results screen. Use it as the large-image selector once mapped.
@@ -24,13 +25,17 @@ Related: #2, #3, #4, #5, #6, #39 (phase tracking), and individual No Return issu
 | Jackson | `EBF58F494A7501A6` | `jackson` | `nr-jackson` | TODO | |
 | Hospital | `B54C5D3E3853F133` | `hospital` (variant) | `nr-hospital` | TODO | |
 | Logging Camp | `ECC71E9F8DA61CF0` | `logging-camp` (variant) | `nr-logging-camp` | TODO | |
-| Streets | `29EF30DB2D305A17` | user ground truth (2026-11-29) | `nr-streets` | TODO | Hash not decoded from strings. Relation to State Street below is unclear — keep both until disambiguated. |
+| Streets | `29EF30DB2D305A17` | user ground truth, re-confirmed 2026-11-30 (Dina) | `nr-streets` | TODO | Distinct from State Street (confirmed: both appear together in map-history slots) |
 | Gas Station | `C1B4574FE7B02E1B` | user ground truth | `nr-gas-station` | TODO | Confirmed 2026-11-30, Capture, Ellie |
 | State Street | `362FD33B64553DB0` | user ground truth | `nr-state-street` | TODO | Confirmed 2026-11-30, Holdout, Ellie |
 | Supermarket | `AC6AD481438C9064` | user ground truth | `nr-supermarket` | TODO | Confirmed 2026-11-30, Hunted, Dina |
 | Shipping Yard | `3DEE6CB26FC774FF` | user ground truth | `nr-shipping-yard` | TODO | Hash not decoded from strings |
 | Theater / infected-theater | `728547A3A517790D` | `infected-theater` | `nr-boss-theater` (TBD) | TODO | Boss map; user reported Stalker, identity unresolved |
 | Hardware Store | `C3AC1A5D82CFFD39` | `hardware` (`EXE:hardware`) | `nr-hardware-store` | TODO | Confirmed 2026-11-30 at encounter start + score screen |
+
+**Recent-map history:** `+0x528` / `+0x628` / `+0x728` hold previous map hashes
+(observed: hardware store, streets, state street). They are history, not the
+active map. Only `+0xB238` selects the large image.
 
 **Rule:** every new map encounter must record: map name, hash, dump label, decoded string (or "undecoded"), and planned large-image key.
 
@@ -56,10 +61,9 @@ Related: #2, #3, #4, #5, #6, #39 (phase tracking), and individual No Return issu
 | Restaurant | Encounter area | `nr-restaurant` | TODO | TODO | TODO | Fallback `tlou2` |
 | School | Encounter area | `nr-school` | TODO | TODO | TODO | Fallback `tlou2` |
 | Shipping Yard | Encounter area | `nr-shipping-yard` | partial | TODO | TODO | Map hash `3DEE6CB26FC774FF` = Shipping yard (user ground truth, hash undecoded from strings) |
-| State Street | Encounter area | `nr-state-street` | TODO | TODO | TODO | Fallback `tlou2` |
 | Subway Station | Encounter area | `nr-subway-station` | TODO | TODO | TODO | Fallback `tlou2` |
 | Supermarket | Encounter area | `nr-supermarket` | `AC6AD481438C9064` | TODO | TODO | Hash confirmed 2026-11-30 (Hunted, Dina); large image key planned |
-| Streets | Encounter area | `nr-streets` | partial | TODO | TODO | Map hash `29EF30DB2D305A17` = Streets (2026-11-29 user ground truth); a separate `State Street` hash `362FD33B64553DB0` was captured 2026-11-30 — do not merge until disambiguated |
+| Streets | Encounter area | `nr-streets` | `29EF30DB2D305A17` | TODO | TODO | Re-confirmed 2026-11-30 (Assault, Dina); distinct from State Street `362FD33B64553DB0` |
 | State Street | Encounter area | `nr-state-street` | `362FD33B64553DB0` | TODO | TODO | Hash confirmed 2026-11-30 (Holdout, Ellie) |
 | TV Station | Encounter area | `nr-tv-station` | TODO | TODO | TODO | Fallback `tlou2` |
 | Ellie Hideout (Movie Theater maintenance room) | Hideout | `hideout-ellie` | partial | TODO | TODO | Hub `+0x58` = `8B579F47592E5421` `t2r-theater-hub` (Ellie-aligned) |
@@ -74,7 +78,7 @@ Related: #2, #3, #4, #5, #6, #39 (phase tracking), and individual No Return issu
 ## Rules
 - Large image hover shows location name.
 - Missing/unknown assets fall back to `tlou2`.
-- Boss identity must not be inferred from map; omit until a runtime slot is validated.
+- Boss text is allowed only from a confirmed 1:1 map→boss lookup (#40); never infer from an unconfirmed map. Otherwise omit.
 - No wrong location; omit/fallback on validation failure.
 
 ## Acceptance criteria

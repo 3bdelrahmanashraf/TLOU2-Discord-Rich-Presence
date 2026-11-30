@@ -750,3 +750,21 @@ matter for the final status and the live-score index is not resolved anyway.
   run, so still rolling/persistent history, not an active-mode slot.
 - Hunted sample added on a second operator (Dina); still no validated mode
   slot. Cross-mode/cross-map work continues.
+
+## 2026-11-30 — Streets / Assault (Dina): map disambiguation resolved
+
+- `cue streets_assault_live mode=region -> OK region=0`
+  (`region_streets_assault_live.txt`, 14:44:24).
+- User ground truth: **Streets / Assault**, Dina.
+- `+0x00B238` = `29EF30DB2D305A17` — the earlier Streets hash re-confirmed on
+  a different operator/run. It is stable and distinct from State Street.
+- **DISAMBIGUATION:** Streets (`29EF30DB2D305A17`) and State Street
+  (`362FD33B64553DB0`) are different maps. In this dump `+0x628` =
+  `29EF30DB2D305A17` (current Streets) and `+0x728` = `362FD33B64553DB0`
+  (previous State Street). Together with the earlier `+0x528` = Hardware
+  Store observation, `+0x528`/`+0x628`/`+0x728` are a rolling **recent-map
+  history**. Only `+0xB238` is the active map selector.
+- `+0x40` = `57E7AD8E62D36813` (dina-player), `+0x58` = `8B579F47592E5421`
+  (t2r-theater-hub).
+- `+0x1540` = `E4704B1DCEF1FDEC` — changed again; rolling history, not mode.
+- Assault sample added on Dina; still no active-mode slot.
