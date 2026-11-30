@@ -66,7 +66,8 @@ so findings can be reproduced, reviewed and updated after every capture.
   Boss text can be derived from confirmed `+0xB238` map→boss lookup (#40):
   Arcade->Bloater, Theater->Stalker, Resort Farm->Rattler Captain,
   Garage->Bloater, Stripmall->Seraphite Elite, Hospital Basement->Rat King.
-  5 boss map hashes still need capture; Theater/infected-theater is confirmed.
+  4 boss map hashes still need capture; Theater/infected-theater and Resort
+  Farm/`super-slaver` are confirmed.
 
 See `MODLOG.md` for the full evidence and exact offsets.
 

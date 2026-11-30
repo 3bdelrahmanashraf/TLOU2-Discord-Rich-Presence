@@ -844,3 +844,25 @@ matter for the final status and the live-score index is not resolved anyway.
   dumps (1/1). Further confirmation that these offsets are not mode (#39).
 - Third Assault capture on Dina (Streets, Hospital, Resort); no active-mode
   slot validated.
+
+## 2026-11-30 — Resort Farm / Rattler Captain boss: map hash confirmed
+
+- User ground truth: **Resort Farm / Rattler Captain boss**, Dina.
+- `cue resort_farm_rattler_boss_live mode=region -> OK region=0`
+  (`region_resort_farm_rattler_boss_live.txt`, 15:35:56). No score dump needed
+  (score screens are not needed by user decision; boss text comes from the
+  map lookup).
+- **BOSS MAP CONFIRMED (2nd of 6):** `+0x00B238` = `1A899F927CA630C0`,
+  labelled `EXE:super-slaver`. Verified exactly:
+  FNV1a(`super-slaver`) = `1A899F927CA630C0`. This is the Resort Farm boss
+  map hash for the 1:1 map→boss lookup (#40). It is distinct from the Resort
+  encounter-area hash `F212577D0893DE4C` captured minutes earlier.
+- Derived display for this hash: `Fighting Rattler Captain`; large-image key
+  `nr-boss-resort-farm`, Discord asset TODO. Runtime boss identity remains
+  unresolved and is not required for this text.
+- `+0x40` = `57E7AD8E62D36813` (`dina-player`), `+0x58` =
+  `8B579F47592E5421` (t2r-theater-hub).
+- Progress: `+0x19C8` high = 29, `+0x19D8` low = 4, `+0x1978` = 5;
+  `+0x1540` = `4EF14C6A3D4DCAB7` (rolling history).
+- No score screen and no full scan were taken; a full scan is only useful for
+  the abandoned runtime-identity hunt, not for the map-derived boss text.

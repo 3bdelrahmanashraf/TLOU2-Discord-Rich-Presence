@@ -71,7 +71,7 @@ active map. Only `+0xB238` selects the large image.
 | Abby Hideout (Abandoned Aquarium 2nd floor) | Hideout | `hideout-abby` | partial | TODO | TODO | Hub `+0x58` = `453772ACDC7E118F` `t2r-aquarium-hub` (Abby-aligned) |
 | Arcade (Bloater) | Boss | `nr-boss-arcade` | TODO | TODO | TODO | Boss name confirmed by user; map hash TBD; see #25 #40 |
 | Theater (Stalker) | Boss | `nr-boss-theater` | partial | TODO | TODO | Map hash `728547A3A517790D` = `infected-theater`; boss name confirmed by user; see #26 #40 |
-| Resort Farm (Rattler Captain) | Boss | `nr-boss-resort-farm` | TODO | TODO | TODO | Boss name confirmed by user; map hash TBD; see #27 #40 |
+| Resort Farm (Rattler Captain) | Boss | `nr-boss-resort-farm` | `1A899F927CA630C0` (`super-slaver`) | TODO | TODO | Boss map hash confirmed 2026-11-30 (`region_resort_farm_rattler_boss_live`); boss name confirmed by user; see #27 #40 |
 | Garage (Bloater) | Boss | `nr-boss-garage` | TODO | TODO | TODO | Boss name confirmed by user; map hash TBD; see #28 #40 |
 | Stripmall (Seraphite Elite) | Boss | `nr-boss-stripmall` | TODO | TODO | TODO | Boss name confirmed by user; map hash TBD; see #29 #40 |
 | Hospital Basement (Rat King) | Boss | `nr-boss-hospital-basement` | TODO | TODO | TODO | Boss name confirmed by user; map hash TBD; see #30 #40 |
