@@ -1,81 +1,83 @@
-> **Plan update (2026-11-30):** `` is removed from the planned presence line. Normal encounters use `{location} · {mode}`; confirmed boss maps use `Fighting {Boss}`; planning board uses `No Return · planning board`. Score arrays/component records remain research evidence only.
+## Summary
+Master checklist for No Return levels/areas, hideouts, and bosses. Track data identification, Discord Developer App asset upload status, and runtime detection status.
 
-## Summary
-Master checklist for No Return levels/areas, hideouts, and bosses. Track data identification, Discord Developer App asset upload status, and runtime detection status.
-
-Source: https://thelastofus.fandom.com/wiki/No_Return
-Related: #2, #3, #4, #5, #6, #39 (phase tracking), and individual No Return issues.
-
-## Status legend
-- **Data ID**: hash/name/address/source identified
-- **Discord asset**: uploaded and named correctly in Discord Developer App
-- **Runtime**: detected and shown correctly in presence
-
-## Planned status line (updated 2026-11-29)
-- Line 1: `Playing as "{character}"`
-- Line 2: `{location} Â· {mode} Â· ` (omit unknown parts)
-- **Large image = map/location** (Discord asset key per map/boss). Large hover = location name.
-- Small image = character. Small hover = character name.
-- **Kills removed.** **`Fighting {Boss}` removed** â€” no runtime boss identity slot found; do not infer from map.
-
-## Runtime map identity (confirmed slot `+0xB238`)
-`+0xB238` holds FNV1a of the current map name. It is constant within a map, changes across maps, and persists at the results screen. Use it as the large-image selector once mapped.
-
-| Map (display) | Hash | Decoded | Large-image key | Discord asset | Notes |
-|---|---|---|---|---:|---|
-| Jackson | `EBF58F494A7501A6` | `jackson` | `nr-jackson` | TODO | |
-| Hospital | `B54C5D3E3853F133` | `hospital` (variant) | `nr-hospital` | TODO | |
-| Logging Camp | `ECC71E9F8DA61CF0` | `logging-camp` (variant) | `nr-logging-camp` | TODO | |
-| Streets | `29EF30DB2D305A17` | user ground truth | `nr-streets` | TODO | Hash not decoded from strings |
-| Shipping Yard | `3DEE6CB26FC774FF` | user ground truth | `nr-shipping-yard` | TODO | Hash not decoded from strings |
-| Theater / infected-theater | `728547A3A517790D` | `infected-theater` | `nr-boss-theater` (TBD) | TODO | Boss map; user reported Stalker, identity unresolved |
-
-**Rule:** every new map encounter must record: map name, hash, dump label, decoded string (or "undecoded"), and planned large-image key.
-
-## Checklist
-| Location | Type | Planned asset key | Data ID | Discord asset | Runtime | Notes |
-|---|---|---|---:|---:|---:|---|
-| Brewery | Encounter area | `nr-brewery` | TODO | TODO | TODO | Fallback `tlou2` |
-| Forest | Encounter area | `nr-forest` | TODO | TODO | TODO | Fallback `tlou2` |
-| Gas Station | Encounter area | `nr-gas-station` | TODO | TODO | TODO | Fallback `tlou2` |
-| Gondola Station | Encounter area | `nr-gondola-station` | TODO | TODO | TODO | Fallback `tlou2` |
-| Hardware Store | Encounter area | `nr-hardware-store` | TODO | TODO | TODO | Fallback `tlou2` |
-| Hospital | Encounter area | `nr-hospital` | partial | TODO | TODO | Map hash `B54C5D3E3853F133` = `hospital` (user ground truth + variant decode) |
-| Houses | Encounter area | `nr-houses` | TODO | TODO | TODO | Fallback `tlou2` |
-| Jackson | Encounter area | `nr-jackson` | partial | TODO | TODO | Map hash `EBF58F494A7501A6` = `jackson` (decoded) |
-| Logging Camp | Encounter area | `nr-logging-camp` | partial | TODO | TODO | Map hash `ECC71E9F8DA61CF0` = `logging-camp` (decoded) |
-| Motel Lobby | Encounter area | `nr-motel-lobby` | TODO | TODO | TODO | Fallback `tlou2` |
-| Nest | Encounter area | `nr-nest` | TODO | TODO | TODO | Fallback `tlou2` |
-| Office 1F | Encounter area | `nr-office-1f` | TODO | TODO | TODO | Fallback `tlou2` |
-| Office 2F | Encounter area | `nr-office-2f` | TODO | TODO | TODO | Fallback `tlou2` |
-| Overlook | Encounter area | `nr-overlook` | TODO | TODO | TODO | Fallback `tlou2` |
-| Overpass | Encounter area | `nr-overpass` | TODO | TODO | TODO | Fallback `tlou2` |
-| Resort | Encounter area | `nr-resort` | TODO | TODO | TODO | Fallback `tlou2` |
-| Restaurant | Encounter area | `nr-restaurant` | TODO | TODO | TODO | Fallback `tlou2` |
-| School | Encounter area | `nr-school` | TODO | TODO | TODO | Fallback `tlou2` |
-| Shipping Yard | Encounter area | `nr-shipping-yard` | partial | TODO | TODO | Map hash `3DEE6CB26FC774FF` = Shipping yard (user ground truth, hash undecoded from strings) |
-| State Street | Encounter area | `nr-state-street` | TODO | TODO | TODO | Fallback `tlou2` |
-| Subway Station | Encounter area | `nr-subway-station` | TODO | TODO | TODO | Fallback `tlou2` |
-| Supermarket | Encounter area | `nr-supermarket` | TODO | TODO | TODO | Fallback `tlou2` |
-| Streets | Encounter area | `nr-streets` | partial | TODO | TODO | Map hash `29EF30DB2D305A17` = Streets (user ground truth, hash undecoded from strings) |
-| TV Station | Encounter area | `nr-tv-station` | TODO | TODO | TODO | Fallback `tlou2` |
-| Ellie Hideout (Movie Theater maintenance room) | Hideout | `hideout-ellie` | partial | TODO | TODO | Hub `+0x58` = `8B579F47592E5421` `t2r-theater-hub` (Ellie-aligned) |
-| Abby Hideout (Abandoned Aquarium 2nd floor) | Hideout | `hideout-abby` | partial | TODO | TODO | Hub `+0x58` = `453772ACDC7E118F` `t2r-aquarium-hub` (Abby-aligned) |
-| Arcade (Bloater) | Boss | `nr-boss-arcade` | TODO | TODO | TODO | Boss name confirmed by user; map hash TBD; see #25 #40 |
-| Theater (Stalker) | Boss | `nr-boss-theater` | partial | TODO | TODO | Map hash `728547A3A517790D` = `infected-theater`; boss name confirmed by user; see #26 #40 |
-| Resort Farm (Rattler Captain) | Boss | `nr-boss-resort-farm` | TODO | TODO | TODO | Boss name confirmed by user; map hash TBD; see #27 #40 |
-| Garage (Bloater) | Boss | `nr-boss-garage` | TODO | TODO | TODO | Boss name confirmed by user; map hash TBD; see #28 #40 |
-| Stripmall (Seraphite Elite) | Boss | `nr-boss-stripmall` | TODO | TODO | TODO | Boss name confirmed by user; map hash TBD; see #29 #40 |
-| Hospital Basement (Rat King) | Boss | `nr-boss-hospital-basement` | TODO | TODO | TODO | Boss name confirmed by user; map hash TBD; see #30 #40 |
-
-## Rules
-- Large image hover shows location name.
-- Missing/unknown assets fall back to `tlou2`.
-- Boss identity must not be inferred from map; omit until a runtime slot is validated.
-- No wrong location; omit/fallback on validation failure.
-
-## Acceptance criteria
-- [ ] All locations have confirmed data identifiers or explicit TBD.
-- [ ] All asset keys finalized and documented.
-- [ ] Discord Developer App assets uploaded/verified.
-- [ ] Runtime detection validated per location/boss/hideout.
+Source: https://thelastofus.fandom.com/wiki/No_Return
+Related: #2, #3, #4, #5, #6, #39 (phase tracking), and individual No Return issues.
+
+## Status legend
+- **Data ID**: hash/name/address/source identified
+- **Discord asset**: uploaded and named correctly in Discord Developer App
+- **Runtime**: detected and shown correctly in presence
+
+## Planned status line (updated 2026-11-29)
+- Line 1: `Playing as "{character}"`
+- Line 2: `{location} · {mode} · {score}` (omit unknown parts)
+- **Large image = map/location** (Discord asset key per map/boss). Large hover = location name.
+- Small image = character. Small hover = character name.
+- **Kills removed.** **`Fighting {Boss}` removed** — no runtime boss identity slot found; do not infer from map.
+
+## Runtime map identity (confirmed slot `+0xB238`)
+`+0xB238` holds FNV1a of the current map name. It is constant within a map, changes across maps, and persists at the results screen. Use it as the large-image selector once mapped.
+
+| Map (display) | Hash | Decoded | Large-image key | Discord asset | Notes |
+|---|---|---|---|---:|---|
+| Jackson | `EBF58F494A7501A6` | `jackson` | `nr-jackson` | TODO | |
+| Hospital | `B54C5D3E3853F133` | `hospital` (variant) | `nr-hospital` | TODO | |
+| Logging Camp | `ECC71E9F8DA61CF0` | `logging-camp` (variant) | `nr-logging-camp` | TODO | |
+| Streets | `29EF30DB2D305A17` | user ground truth (2026-11-29) | `nr-streets` | TODO | Hash not decoded from strings. Relation to State Street below is unclear — keep both until disambiguated. |
+| Gas Station | `C1B4574FE7B02E1B` | user ground truth | `nr-gas-station` | TODO | Confirmed 2026-11-30, Capture, Ellie |
+| State Street | `362FD33B64553DB0` | user ground truth | `nr-state-street` | TODO | Confirmed 2026-11-30, Holdout, Ellie |
+| Shipping Yard | `3DEE6CB26FC774FF` | user ground truth | `nr-shipping-yard` | TODO | Hash not decoded from strings |
+| Theater / infected-theater | `728547A3A517790D` | `infected-theater` | `nr-boss-theater` (TBD) | TODO | Boss map; user reported Stalker, identity unresolved |
+| Hardware Store | `C3AC1A5D82CFFD39` | `hardware` (`EXE:hardware`) | `nr-hardware-store` | TODO | Confirmed 2026-11-30 at encounter start + score screen |
+
+**Rule:** every new map encounter must record: map name, hash, dump label, decoded string (or "undecoded"), and planned large-image key.
+
+## Checklist
+| Location | Type | Planned asset key | Data ID | Discord asset | Runtime | Notes |
+|---|---|---|---:|---:|---:|---|
+| Brewery | Encounter area | `nr-brewery` | TODO | TODO | TODO | Fallback `tlou2` |
+| Forest | Encounter area | `nr-forest` | TODO | TODO | TODO | Fallback `tlou2` |
+| Gas Station | Encounter area | `nr-gas-station` | `C1B4574FE7B02E1B` | TODO | TODO | Hash confirmed 2026-11-30 (Capture, Ellie); large image key planned |
+| Gondola Station | Encounter area | `nr-gondola-station` | TODO | TODO | TODO | Fallback `tlou2` |
+| Hardware Store | Encounter area | `nr-hardware-store` | `C3AC1A5D82CFFD39` | TODO | TODO | Hash confirmed 2026-11-30 (Assault, Ellie); large image key planned |
+| Hospital | Encounter area | `nr-hospital` | partial | TODO | TODO | Map hash `B54C5D3E3853F133` = `hospital` (user ground truth + variant decode) |
+| Houses | Encounter area | `nr-houses` | TODO | TODO | TODO | Fallback `tlou2` |
+| Jackson | Encounter area | `nr-jackson` | partial | TODO | TODO | Map hash `EBF58F494A7501A6` = `jackson` (decoded) |
+| Logging Camp | Encounter area | `nr-logging-camp` | partial | TODO | TODO | Map hash `ECC71E9F8DA61CF0` = `logging-camp` (decoded) |
+| Motel Lobby | Encounter area | `nr-motel-lobby` | TODO | TODO | TODO | Fallback `tlou2` |
+| Nest | Encounter area | `nr-nest` | TODO | TODO | TODO | Fallback `tlou2` |
+| Office 1F | Encounter area | `nr-office-1f` | TODO | TODO | TODO | Fallback `tlou2` |
+| Office 2F | Encounter area | `nr-office-2f` | TODO | TODO | TODO | Fallback `tlou2` |
+| Overlook | Encounter area | `nr-overlook` | TODO | TODO | TODO | Fallback `tlou2` |
+| Overpass | Encounter area | `nr-overpass` | TODO | TODO | TODO | Fallback `tlou2` |
+| Resort | Encounter area | `nr-resort` | TODO | TODO | TODO | Fallback `tlou2` |
+| Restaurant | Encounter area | `nr-restaurant` | TODO | TODO | TODO | Fallback `tlou2` |
+| School | Encounter area | `nr-school` | TODO | TODO | TODO | Fallback `tlou2` |
+| Shipping Yard | Encounter area | `nr-shipping-yard` | partial | TODO | TODO | Map hash `3DEE6CB26FC774FF` = Shipping yard (user ground truth, hash undecoded from strings) |
+| State Street | Encounter area | `nr-state-street` | TODO | TODO | TODO | Fallback `tlou2` |
+| Subway Station | Encounter area | `nr-subway-station` | TODO | TODO | TODO | Fallback `tlou2` |
+| Supermarket | Encounter area | `nr-supermarket` | TODO | TODO | TODO | Fallback `tlou2` |
+| Streets | Encounter area | `nr-streets` | partial | TODO | TODO | Map hash `29EF30DB2D305A17` = Streets (2026-11-29 user ground truth); a separate `State Street` hash `362FD33B64553DB0` was captured 2026-11-30 — do not merge until disambiguated |
+| State Street | Encounter area | `nr-state-street` | `362FD33B64553DB0` | TODO | TODO | Hash confirmed 2026-11-30 (Holdout, Ellie) |
+| TV Station | Encounter area | `nr-tv-station` | TODO | TODO | TODO | Fallback `tlou2` |
+| Ellie Hideout (Movie Theater maintenance room) | Hideout | `hideout-ellie` | partial | TODO | TODO | Hub `+0x58` = `8B579F47592E5421` `t2r-theater-hub` (Ellie-aligned) |
+| Abby Hideout (Abandoned Aquarium 2nd floor) | Hideout | `hideout-abby` | partial | TODO | TODO | Hub `+0x58` = `453772ACDC7E118F` `t2r-aquarium-hub` (Abby-aligned) |
+| Arcade (Bloater) | Boss | `nr-boss-arcade` | TODO | TODO | TODO | Boss name confirmed by user; map hash TBD; see #25 #40 |
+| Theater (Stalker) | Boss | `nr-boss-theater` | partial | TODO | TODO | Map hash `728547A3A517790D` = `infected-theater`; boss name confirmed by user; see #26 #40 |
+| Resort Farm (Rattler Captain) | Boss | `nr-boss-resort-farm` | TODO | TODO | TODO | Boss name confirmed by user; map hash TBD; see #27 #40 |
+| Garage (Bloater) | Boss | `nr-boss-garage` | TODO | TODO | TODO | Boss name confirmed by user; map hash TBD; see #28 #40 |
+| Stripmall (Seraphite Elite) | Boss | `nr-boss-stripmall` | TODO | TODO | TODO | Boss name confirmed by user; map hash TBD; see #29 #40 |
+| Hospital Basement (Rat King) | Boss | `nr-boss-hospital-basement` | TODO | TODO | TODO | Boss name confirmed by user; map hash TBD; see #30 #40 |
+
+## Rules
+- Large image hover shows location name.
+- Missing/unknown assets fall back to `tlou2`.
+- Boss identity must not be inferred from map; omit until a runtime slot is validated.
+- No wrong location; omit/fallback on validation failure.
+
+## Acceptance criteria
+- [ ] All locations have confirmed data identifiers or explicit TBD.
+- [ ] All asset keys finalized and documented.
+- [ ] Discord Developer App assets uploaded/verified.
+- [ ] Runtime detection validated per location/boss/hideout.

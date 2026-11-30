@@ -666,3 +666,54 @@ matter for the final status and the live-score index is not resolved anyway.
   461/668, so the completed-score index rule remains unresolved. This is now
   harmless because score was removed from the display plan.
 - No active-mode slot found. Mode hunt continues on future encounters.
+
+## 2026-11-30 — Gas Station / Capture (Ellie, new run)
+
+- `cue gas_station_capture_live mode=region -> OK region=0`
+  (`region_gas_station_capture_live.txt`, 14:11:53).
+- User ground truth: **Gas Station / Capture**, Ellie.
+- **MAP SLOT CONFIRMED (8th map):** `+0x00B238` =
+  `C1B4574FE7B02E1B` (no `EXE:` label; user ground truth supplies the name).
+  Large-image key `nr-gas-station`, Discord asset TODO.
+- `+0x40` = `C7B0F9AD15CF8832` (ellie), `+0x58` = `8B579F47592E5421`
+  (t2r-theater-hub).
+- Progress: `+0x19C8` high = 14, `+0x19D8` low = 14, `+0x1978` = 2.
+- `+0x1540` = `4EF14C6A3D4DCAB7` (same as Jackson score) — rolling history,
+  not mode.
+- `+0x528` = `C3AC1A5D82CFFD39` (Hardware Store map hash from two encounters
+  ago): this is a previous-map/history slot, not the active map. Active map is
+  only `+0xB238`.
+- **MODE SLOT SEARCH — controlled new-run diff:** compared this Capture dump
+  against all four new-run Assault dumps (Hardware Store live/score, Jackson
+  live/score; same character, hub and run). Only two qword differences exist in
+  the whole 0x10000 region: `+0x6F60`/`+0x6F68` score sentinels. A byte-level
+  diff produced 19 candidates, all traceable to map/history/random GUID-like
+  values (`+0x490`, `+0x6F60`, `+0x82F0`, `+0xC1C0`). None is a mode slot.
+- Rejected candidate `+0x96B8`: looked like capture=1/assault=0/hunted=2 when
+  mixing old and new runs, but new-run Capture is 0, same as new-run Assault.
+  It followed the old Abby run, not mode.
+- A full process scan (`gas_station_capture_scan`) was queued while staying in
+  Capture mode; this is the M5 step from #39.
+
+## 2026-11-30 — State Street / Holdout, game crash, mixed-state scan
+
+- A second elevated worker (`elevated_dump_worker_fast.py`, separate
+  `cues_fast/`) was started so region dumps could run in parallel with the
+  full scan. `cue state_street_holdout_live -> OK region=0`
+  (`region_state_street_holdout_live.txt`, 14:18:28).
+- User ground truth: **State Street / Holdout**, Ellie.
+- **MAP SLOT CONFIRMED (9th map):** `+0x00B238` =
+  `362FD33B64553DB0` (no `EXE:` label; user ground truth supplies the name).
+  Large-image key `nr-state-street`, Discord asset TODO.
+- `+0x40` = `C7B0F9AD15CF8832` (ellie), `+0x58` = `8B579F47592E5421`
+  (t2r-theater-hub).
+- Progress: `+0x19C8` high = 19, `+0x19D8` low = 14, `+0x1978` = 1.
+- `+0x1540` = `7B4644DA446B65E1` — rolling history again, not mode.
+- The game crashed shortly after this dump (two `tlou-ii` processes appeared,
+  then exited). No writes were made by the dump tools; this is recorded only
+  so the capture sequence is reproducible.
+- `gas_station_capture_scan` completed with 75,393 hits over ~5,031 MB, but
+  the user transitioned Gas Station -> State Street during the scan. It is a
+  **MIXED-STATE scan** and must not be used as evidence for a mode slot.
+- Holdout is now captured once (Ellie/State Street); more Holdout samples are
+  still needed for cross-map validation.
