@@ -933,3 +933,24 @@ matter for the final status and the live-score index is not resolved anyway.
   **0** empty banner code spans, **0** table structure problems.
 - Documentation-only change; no map/mode/operator data or detection decision
   changed. Comment posted on #6; scripts and snapshots archived in `research/`.
+
+## 2026-11-30 — Hardware Store / Hunted (Jesse)
+
+- User ground truth: **Hardware Store, Hunted**, playing Jesse (inferred from
+  the confirmed operator hash, not separately reported).
+- `cue hardware_store_hunted_live mode=region -> OK region=0`
+  (`region_hardware_store_hunted_live.txt`, 17:14:35).
+- **MAP RE-CONFIRMED:** `+0xB238` = `C3AC1A5D82CFFD39`, labelled
+  `EXE:hardware` — same hash as the earlier Hardware Store/Assault sample,
+  now on a different mode and operator.
+- **OPERATOR:** `+0x40` = `40374FCFF5721B81` = FNV1a(`jesse-player`) (Jesse).
+  Hub `+0x58` = `8B579F47592E5421` (`t2r-theater-hub`).
+- Map-ID array: `+0x528` gas station, `+0x628` tv-station, `+0x728` resort,
+  `+0x828`/`+0x928`/`+0xA28` unknown, `+0xB28` supermarket. These are pool
+  slots of unknown meaning, not play history (see correction above).
+- Progress: `+0x1978` = 1, `+0x19C8` high = 2, `+0x19D8` low = 1;
+  `+0x1540` = `406F1DE4DB5AA882` (rolling history).
+- Mode cross-check: `+0xF230`/`+0xF238` = 1/1 here. Other Hunted dumps read
+  3/2 (live) and 1/1, 1/3 (score); Assault/Capture dumps also vary within
+  mode. The offsets remain rejected as active-mode slots (#39). Mode stays
+  omitted from display.

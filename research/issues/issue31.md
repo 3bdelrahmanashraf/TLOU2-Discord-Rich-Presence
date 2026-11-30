@@ -32,7 +32,7 @@ Related: #2, #3, #4, #5, #6, #39 (phase tracking), and individual No Return issu
 | Resort | `F212577D0893DE4C` | user ground truth | `nr-resort` | TODO | Confirmed 2026-11-30, Assault, Dina; hash undecoded from strings; encounter area, not Resort Farm boss |
 | Shipping Yard | `3DEE6CB26FC774FF` | user ground truth | `nr-shipping-yard` | TODO | Hash not decoded from strings |
 | Theater / infected-theater | `728547A3A517790D` | `infected-theater` | `nr-boss-theater` (TBD) | TODO | Boss map; user reported Stalker, identity unresolved |
-| Hardware Store | `C3AC1A5D82CFFD39` | `hardware` (`EXE:hardware`) | `nr-hardware-store` | TODO | Confirmed 2026-11-30 at encounter start + score screen |
+| Hardware Store | `C3AC1A5D82CFFD39` | `hardware` (`EXE:hardware`) | `nr-hardware-store` | TODO | Confirmed 2026-11-30 at encounter start + score screen; re-confirmed Hunted, Jesse |
 
 **Map-ID array — corrected 2026-11-30:** `+0x528`, `+0x628`, ... `+0xB28`
 (0x100 stride) hold a persistent set of map IDs whose meaning is unknown. They
@@ -50,7 +50,7 @@ Only `+0xB238` selects the active map/large image.
 | Forest | Encounter area | `nr-forest` | TODO | TODO | TODO | Fallback `tlou2` |
 | Gas Station | Encounter area | `nr-gas-station` | `C1B4574FE7B02E1B` | TODO | TODO | Confirmed 2026-11-30 (Capture, Ellie; re-confirmed Assault, Jesse); large image key planned |
 | Gondola Station | Encounter area | `nr-gondola-station` | TODO | TODO | TODO | Fallback `tlou2` |
-| Hardware Store | Encounter area | `nr-hardware-store` | `C3AC1A5D82CFFD39` | TODO | TODO | Hash confirmed 2026-11-30 (Assault, Ellie); large image key planned |
+| Hardware Store | Encounter area | `nr-hardware-store` | `C3AC1A5D82CFFD39` | TODO | TODO | Hash confirmed 2026-11-30 (Assault, Ellie); re-confirmed Hunted, Jesse; large image key planned |
 | Hospital | Encounter area | `nr-hospital` | `B54C5D3E3853F133` | TODO | TODO | `hospital` (variant decode); re-confirmed 2026-11-30 (Assault, Dina) |
 | Houses | Encounter area | `nr-houses` | TODO | TODO | TODO | Fallback `tlou2` |
 | Jackson | Encounter area | `nr-jackson` | `EBF58F494A7501A6` | TODO | TODO | `jackson` (decoded) |
