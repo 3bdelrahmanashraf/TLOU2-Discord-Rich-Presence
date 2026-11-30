@@ -823,3 +823,24 @@ matter for the final status and the live-score index is not resolved anyway.
   different map) both read `+0xF230` = 1 and `+0xF238` = 1, but earlier Assault
   live dumps read 2 or 3, so the offsets remain rejected as mode (#39).
 - Assault now has cross-map samples on Dina; active-mode slot still unresolved.
+
+## 2026-11-30 — Resort / Assault (Dina): new map hash
+
+- `cue resort_assault_dina mode=region -> OK region=0`
+  (`region_resort_assault_dina.txt`, 15:32:19).
+- User ground truth: **Resort / Assault**, Dina. This is the encounter area
+  `Resort`, not the `Resort Farm` boss map (#27/#40).
+- **MAP SLOT CONFIRMED (11th map):** `+0x00B238` = `F212577D0893DE4C`.
+  No exact FNV1a match in `akane_strings.txt`, so the name comes from user
+  ground truth. Large-image key `nr-resort`, Discord asset TODO.
+- `+0x40` = `57E7AD8E62D36813` (`dina-player`), `+0x58` =
+  `8B579F47592E5421` (t2r-theater-hub).
+- Recent-map history again lags (`+0x528` supermarket, `+0x628` streets,
+  `+0x728` state street); only `+0xB238` is active.
+- Progress: `+0x19C8` high = 24, `+0x19D8` low = 3, `+0x1978` = 4;
+  `+0x1540` = `E4704B1DCEF1FDEC` (repeat value, still rolling history).
+- Mode cross-check: this **Assault** dump reads `+0xF230` = 3 / `+0xF238` = 2,
+  the same pair seen in Hunted dumps and different from the other Dina Assault
+  dumps (1/1). Further confirmation that these offsets are not mode (#39).
+- Third Assault capture on Dina (Streets, Hospital, Resort); no active-mode
+  slot validated.

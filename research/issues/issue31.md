@@ -29,6 +29,7 @@ Related: #2, #3, #4, #5, #6, #39 (phase tracking), and individual No Return issu
 | Gas Station | `C1B4574FE7B02E1B` | user ground truth | `nr-gas-station` | TODO | Confirmed 2026-11-30, Capture, Ellie |
 | State Street | `362FD33B64553DB0` | user ground truth | `nr-state-street` | TODO | Confirmed 2026-11-30, Holdout, Ellie; re-confirmed Holdout, Dina |
 | Supermarket | `AC6AD481438C9064` | user ground truth | `nr-supermarket` | TODO | Confirmed 2026-11-30, Hunted, Dina |
+| Resort | `F212577D0893DE4C` | user ground truth | `nr-resort` | TODO | Confirmed 2026-11-30, Assault, Dina; hash undecoded from strings; encounter area, not Resort Farm boss |
 | Shipping Yard | `3DEE6CB26FC774FF` | user ground truth | `nr-shipping-yard` | TODO | Hash not decoded from strings |
 | Theater / infected-theater | `728547A3A517790D` | `infected-theater` | `nr-boss-theater` (TBD) | TODO | Boss map; user reported Stalker, identity unresolved |
 | Hardware Store | `C3AC1A5D82CFFD39` | `hardware` (`EXE:hardware`) | `nr-hardware-store` | TODO | Confirmed 2026-11-30 at encounter start + score screen |
@@ -57,7 +58,7 @@ active map. Only `+0xB238` selects the large image.
 | Office 2F | Encounter area | `nr-office-2f` | TODO | TODO | TODO | Fallback `tlou2` |
 | Overlook | Encounter area | `nr-overlook` | TODO | TODO | TODO | Fallback `tlou2` |
 | Overpass | Encounter area | `nr-overpass` | TODO | TODO | TODO | Fallback `tlou2` |
-| Resort | Encounter area | `nr-resort` | TODO | TODO | TODO | Fallback `tlou2` |
+| Resort | Encounter area | `nr-resort` | `F212577D0893DE4C` | TODO | TODO | Hash confirmed 2026-11-30 (Assault, Dina); distinct from Resort Farm boss map |
 | Restaurant | Encounter area | `nr-restaurant` | TODO | TODO | TODO | Fallback `tlou2` |
 | School | Encounter area | `nr-school` | TODO | TODO | TODO | Fallback `tlou2` |
 | Shipping Yard | Encounter area | `nr-shipping-yard` | partial | TODO | TODO | Map hash `3DEE6CB26FC774FF` = Shipping yard (user ground truth, hash undecoded from strings) |
