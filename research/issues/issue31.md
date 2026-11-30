@@ -23,7 +23,7 @@ Related: #2, #3, #4, #5, #6, #39 (phase tracking), and individual No Return issu
 | Map (display) | Hash | Decoded | Large-image key | Discord asset | Notes |
 |---|---|---|---|---:|---|
 | Jackson | `EBF58F494A7501A6` | `jackson` | `nr-jackson` | TODO | |
-| Hospital | `B54C5D3E3853F133` | `hospital` (variant) | `nr-hospital` | TODO | |
+| Hospital | `B54C5D3E3853F133` | `hospital` (variant) | `nr-hospital` | TODO | Re-confirmed 2026-11-30 (Assault, Dina) |
 | Logging Camp | `ECC71E9F8DA61CF0` | `logging-camp` (variant) | `nr-logging-camp` | TODO | |
 | Streets | `29EF30DB2D305A17` | user ground truth, re-confirmed 2026-11-30 (Dina) | `nr-streets` | TODO | Distinct from State Street (confirmed: both appear together in map-history slots) |
 | Gas Station | `C1B4574FE7B02E1B` | user ground truth | `nr-gas-station` | TODO | Confirmed 2026-11-30, Capture, Ellie |
@@ -47,7 +47,7 @@ active map. Only `+0xB238` selects the large image.
 | Gas Station | Encounter area | `nr-gas-station` | `C1B4574FE7B02E1B` | TODO | TODO | Hash confirmed 2026-11-30 (Capture, Ellie); large image key planned |
 | Gondola Station | Encounter area | `nr-gondola-station` | TODO | TODO | TODO | Fallback `tlou2` |
 | Hardware Store | Encounter area | `nr-hardware-store` | `C3AC1A5D82CFFD39` | TODO | TODO | Hash confirmed 2026-11-30 (Assault, Ellie); large image key planned |
-| Hospital | Encounter area | `nr-hospital` | partial | TODO | TODO | Map hash `B54C5D3E3853F133` = `hospital` (user ground truth + variant decode) |
+| Hospital | Encounter area | `nr-hospital` | `B54C5D3E3853F133` | TODO | TODO | `hospital` (variant decode); re-confirmed 2026-11-30 (Assault, Dina) |
 | Houses | Encounter area | `nr-houses` | TODO | TODO | TODO | Fallback `tlou2` |
 | Jackson | Encounter area | `nr-jackson` | partial | TODO | TODO | Map hash `EBF58F494A7501A6` = `jackson` (decoded) |
 | Logging Camp | Encounter area | `nr-logging-camp` | partial | TODO | TODO | Map hash `ECC71E9F8DA61CF0` = `logging-camp` (decoded) |

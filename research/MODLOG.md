@@ -803,3 +803,23 @@ matter for the final status and the live-score index is not resolved anyway.
 - Holdout now has two samples, both on State Street but on two operators
   (Ellie, Dina). Another Holdout on a different map is still needed if a mode
   candidate is found.
+
+## 2026-11-30 — Hospital / Assault (Dina): cross-map Assault sample
+
+- `cue hospital_assault_dina mode=region -> OK region=0`
+  (`region_hospital_assault_dina.txt`, 14:55:51).
+- User ground truth: **Hospital / Assault**, Dina.
+- **MAP RE-CONFIRMED:** `+0x00B238` = `B54C5D3E3853F133` (`hospital`, decoded
+  earlier) on a second operator. Large-image key `nr-hospital`, Discord asset
+  TODO.
+- `+0x40` = `57E7AD8E62D36813` (`dina-player`), `+0x58` =
+  `8B579F47592E5421` (t2r-theater-hub).
+- Recent-map history is unchanged from the previous dump (`+0x528` supermarket,
+  `+0x628` streets, `+0x728` state street) — history slots lag the active map,
+  so do not use them as the current map.
+- Progress: `+0x19C8` high = 19, `+0x19D8` low = 2, `+0x1978` = 3;
+  `+0x1540` = `9FB4332DA5B50E8B` (changed again).
+- Mode cross-check: this dump and Streets/Assault (same operator, same run,
+  different map) both read `+0xF230` = 1 and `+0xF238` = 1, but earlier Assault
+  live dumps read 2 or 3, so the offsets remain rejected as mode (#39).
+- Assault now has cross-map samples on Dina; active-mode slot still unresolved.
