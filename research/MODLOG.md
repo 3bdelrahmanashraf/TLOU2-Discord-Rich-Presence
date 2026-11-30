@@ -768,3 +768,38 @@ matter for the final status and the live-score index is not resolved anyway.
   (t2r-theater-hub).
 - `+0x1540` = `E4704B1DCEF1FDEC` — changed again; rolling history, not mode.
 - Assault sample added on Dina; still no active-mode slot.
+
+## 2026-11-30 — State Street / Holdout (Dina) + `+0xF230` rejected as mode
+
+- `cue state_street_holdout_dina mode=region -> OK region=0`
+  (`region_state_street_holdout_dina.txt`, 14:49:57).
+- User ground truth: **State Street / Holdout**, Dina.
+- **MAP RE-CONFIRMED:** `+0x00B238` = `362FD33B64553DB0` (State Street),
+  identical to the earlier Ellie dump — stable across operators/runs.
+- Recent-map history in this dump: `+0x528` = `AC6AD481438C9064`
+  (supermarket), `+0x628` = `29EF30DB2D305A17` (streets), `+0x728` =
+  `362FD33B64553DB0` (state street). Confirms the history-slot classification;
+  only `+0xB238` is the active map.
+- `+0x40` = `57E7AD8E62D36813` (`dina-player`), `+0x58` =
+  `8B579F47592E5421` (t2r-theater-hub).
+- Progress: `+0x19C8` high = 14, `+0x19D8` low = 2, `+0x1978` = 2;
+  `+0x1540` = `2E9B14849D434E35` (changed again).
+- **MODE HUNT — candidate rejected:** `compare_dina_modes.py` compared the
+  board, Hunted, Assault and Holdout dumps from this same Dina run and found
+  `+0xF230` / `+0xF238` / `+0x1530` initially promising: `+0xF230` was
+  `3`(hunted), `1`(assault), `2`(holdout), and matched the earlier Ellie
+  Holdout dump (`2`). `validate_f230_mode.py` then checked all 34 region dumps:
+  - `+0xF230` is **1 on every planning-board and results-screen dump**, and
+    varies *within* one mode (Assault live dumps read 1, 2 and 3; Capture
+    reads 2 and 4; Hunted reads 1 and 3). It is a state/progress value, not
+    mode.
+  - `+0xF238` varies the same way and was already rejected as kills.
+  - `+0x1530` is a per-encounter hash shared across different modes
+    (e.g. `C75D8AF215327058` appears in Assault score, Hunted score and both
+    Holdout dumps) — rolling history, not mode.
+  - `+0x1978`, `+0x19D8`, `+0x19C8`, `+0x72B0` track encounter progress/index.
+  - **Result:** no active-mode slot; mode stays omitted. Do not reuse these
+    offsets as evidence.
+- Holdout now has two samples, both on State Street but on two operators
+  (Ellie, Dina). Another Holdout on a different map is still needed if a mode
+  candidate is found.

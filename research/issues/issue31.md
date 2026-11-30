@@ -27,7 +27,7 @@ Related: #2, #3, #4, #5, #6, #39 (phase tracking), and individual No Return issu
 | Logging Camp | `ECC71E9F8DA61CF0` | `logging-camp` (variant) | `nr-logging-camp` | TODO | |
 | Streets | `29EF30DB2D305A17` | user ground truth, re-confirmed 2026-11-30 (Dina) | `nr-streets` | TODO | Distinct from State Street (confirmed: both appear together in map-history slots) |
 | Gas Station | `C1B4574FE7B02E1B` | user ground truth | `nr-gas-station` | TODO | Confirmed 2026-11-30, Capture, Ellie |
-| State Street | `362FD33B64553DB0` | user ground truth | `nr-state-street` | TODO | Confirmed 2026-11-30, Holdout, Ellie |
+| State Street | `362FD33B64553DB0` | user ground truth | `nr-state-street` | TODO | Confirmed 2026-11-30, Holdout, Ellie; re-confirmed Holdout, Dina |
 | Supermarket | `AC6AD481438C9064` | user ground truth | `nr-supermarket` | TODO | Confirmed 2026-11-30, Hunted, Dina |
 | Shipping Yard | `3DEE6CB26FC774FF` | user ground truth | `nr-shipping-yard` | TODO | Hash not decoded from strings |
 | Theater / infected-theater | `728547A3A517790D` | `infected-theater` | `nr-boss-theater` (TBD) | TODO | Boss map; user reported Stalker, identity unresolved |
@@ -64,7 +64,7 @@ active map. Only `+0xB238` selects the large image.
 | Subway Station | Encounter area | `nr-subway-station` | TODO | TODO | TODO | Fallback `tlou2` |
 | Supermarket | Encounter area | `nr-supermarket` | `AC6AD481438C9064` | TODO | TODO | Hash confirmed 2026-11-30 (Hunted, Dina); large image key planned |
 | Streets | Encounter area | `nr-streets` | `29EF30DB2D305A17` | TODO | TODO | Re-confirmed 2026-11-30 (Assault, Dina); distinct from State Street `362FD33B64553DB0` |
-| State Street | Encounter area | `nr-state-street` | `362FD33B64553DB0` | TODO | TODO | Hash confirmed 2026-11-30 (Holdout, Ellie) |
+| State Street | Encounter area | `nr-state-street` | `362FD33B64553DB0` | TODO | TODO | Hash confirmed 2026-11-30 (Holdout, Ellie); re-confirmed (Holdout, Dina) |
 | TV Station | Encounter area | `nr-tv-station` | TODO | TODO | TODO | Fallback `tlou2` |
 | Ellie Hideout (Movie Theater maintenance room) | Hideout | `hideout-ellie` | partial | TODO | TODO | Hub `+0x58` = `8B579F47592E5421` `t2r-theater-hub` (Ellie-aligned) |
 | Abby Hideout (Abandoned Aquarium 2nd floor) | Hideout | `hideout-abby` | partial | TODO | TODO | Hub `+0x58` = `453772ACDC7E118F` `t2r-aquarium-hub` (Abby-aligned) |

@@ -54,8 +54,11 @@ so findings can be reproduced, reviewed and updated after every capture.
   `+0x3698` as melee kills, `+0x6ED8` as the only/current score slot,
   `+0x1540`'s per-encounter hashes as mode.
 - Rejected as mode: `+0x1978` (the first Assault read 0 but the pre-boss
-  Assault read 3; it tracks encounter progress, not mode), and `+0x1540`
-  (changes per encounter even for the same mode).
+  Assault read 3; it tracks encounter progress, not mode), `+0x1540`
+  (changes per encounter even for the same mode), and `+0xF230`/`+0xF238`
+  (always 1 on board/results dumps and varying within one mode: Assault live
+  reads 1, 2 and 3; Capture reads 2 and 4) plus `+0x1530` (per-encounter hash
+  shared across modes).
 - Out of scope by user decision: a live in-combat kill counter. Do not spend
   further captures on it; kills may only come from validated post-encounter
   component records.
