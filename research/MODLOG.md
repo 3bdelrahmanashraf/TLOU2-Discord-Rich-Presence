@@ -954,3 +954,34 @@ matter for the final status and the live-score index is not resolved anyway.
   3/2 (live) and 1/1, 1/3 (score); Assault/Capture dumps also vary within
   mode. The offsets remain rejected as active-mode slots (#39). Mode stays
   omitted from display.
+
+## 2026-11-30 - universal-modder recon: install, scan, route pinning
+
+- User asked for the exact OpenCode 2 install command:
+  `opencode plugin add 'github:rehan-remade/universal-modder#main::path:plugins/opencode'`
+  (um tool + fal MCP), with skills added separately using Skills only.
+- Bundled OpenCode CLI v2.2.6 was used. Config/cache/data/state, npm, uv and
+  UM_HOME were redirected under `discord-rpc/opencode-xdg`, `discord-rpc/uv-xdg`
+  and `discord-rpc/um-home`. The first `um kb search` created a small C: KB cache
+  before UM_HOME was redirected; future runs use the redirected home. No game,
+  save or mod artifacts were changed.
+- Installed universal-modder 0.2.0 at upstream commit
+  `a34eae75732d7fd5e7810abde188063e72829525`; 13 skills were copied under
+  `.agents/skills/`. The plugin config points at the local `um.exe`. `um_run`
+  and the fal MCP need an OpenCode restart to load in this session; the `um`
+  CLI worked directly.
+- `um kb search` found no TLOU2 / Naughty Dog field note. This project's recon
+  is written up in `MODDING_PLAN.md` instead of claiming an upstream note.
+- Read-only `um scan`: native x64, "Unknown native engine" (confidence 10), no
+  anti-cheat and no managed runtime. `winmm.dll` is Ultimate-ASI-Loader-x64
+  7.7.0, `modloader.asi` is present, ReShade is installed, and `mods/` holds
+  `.psarc` packages. Local build from crash dumps: v1.0.10402.1014. Save root,
+  registry config and log paths are documented in `MODDING_PLAN.md`.
+- Route pinned: shipped v1.2.0 stays metadata-only. Full No Return remains
+  read-only native research; only 1:1 runtime-validated fields may display,
+  Akane is never bundled or depended on, and there is no manual picker or save
+  edit. Active mode and runtime boss identity stay omitted.
+- Archived `MODDING_PLAN.md`, `UNIVERSAL_MODDER_SETUP.md`, the UTF-8-converted
+  `tlou2_scan.json` and this comment snapshot in `research/`. No detection
+  decision changed; next captures still prioritize TV Station as active
+  `+0xB238`, the four missing boss hashes, and same-map mode contrasts.

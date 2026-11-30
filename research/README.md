@@ -9,6 +9,9 @@ so findings can be reproduced, reviewed and updated after every capture.
 | Path | Contents |
 | --- | --- |
 | `MODLOG.md` | Chronological findings, classifications, accepted/rejected slots and next steps. **This is the source of truth.** |
+| `MODDING_PLAN.md` | universal-modder recon: engine, loader, version, saves, anti-cheat and the chosen native route. |
+| `UNIVERSAL_MODDER_SETUP.md` | OpenCode 2 plugin, CLI, Skills-only install and redirected config/cache/data paths. |
+| `tlou2_scan.json` | Read-only `um scan` report for this install, converted to UTF-8. |
 | `dumps/` | Raw labelled memory dumps (`region_*.txt`, `nr_*.txt`, `global_*.txt`) plus telemetry/registry text extracts. |
 | `tools/` | Read-only dumper, scanner and analysis scripts used to produce and decode the dumps. |
 | `logs/` | Worker/capture logs and cue-status receipts proving each dump completed. |
