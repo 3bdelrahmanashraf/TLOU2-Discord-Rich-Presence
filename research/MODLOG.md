@@ -866,3 +866,26 @@ matter for the final status and the live-score index is not resolved anyway.
   `+0x1540` = `4EF14C6A3D4DCAB7` (rolling history).
 - No score screen and no full scan were taken; a full scan is only useful for
   the abandoned runtime-identity hunt, not for the map-derived boss text.
+
+## 2026-11-30 — new run: Jesse identified; Gas Station / Assault
+
+- User ground truth: playing **Jesse**, in **Gas Station / Assault**.
+- `cue jesse_gas_station_assault_live mode=region -> OK region=0`
+  (`region_jesse_gas_station_assault_live.txt`, 16:07:43).
+- **OPERATOR CONFIRMED:** `+0x40` = `40374FCFF5721B81`. `decode_jesse_operator.py`
+  found exact FNV1a matches in `akane_strings.txt`: `jesse-player` -> **Jesse**.
+  Distinct from Ellie/Abby/Dina; the `{character}-player` prefix rule holds.
+- `+0x58` = `8B579F47592E5421` (`t2r-theater-hub`).
+- **MAP RE-CONFIRMED:** `+0xB238` = `C1B4574FE7B02E1B` (Gas Station), same as
+  the earlier Ellie/Capture dump. Same map, different mode and operator.
+- **NEW HASH CANDIDATE (not active):** `+0x628` = `894DC97508E0F34A`, exact
+  FNV1a(`tv-station`). This is a recent-map history slot, so it is a candidate
+  for the previously unknown TV Station map — do **not** mark TV Station as
+  confirmed until `+0xB238` is observed with that hash in an active encounter.
+  `+0x728` = `F212577D0893DE4C` (Resort) is also history.
+- Progress: `+0x19C8` high = 1, `+0x19D8` low = 0, `+0x1978` = 0;
+  `+0x1540` = `8AFC05E9A3173B08`.
+- Mode cross-check: Gas Station/Capture (Ellie) read `+0xF230` = 4 / `+0xF238`
+  = 2; Gas Station/Assault (Jesse) reads 2 / 1. Same map, different values, but
+  earlier Assault dumps also read 1/1 and 3/2, so the offsets remain rejected
+  as mode (#39). No active-mode slot.

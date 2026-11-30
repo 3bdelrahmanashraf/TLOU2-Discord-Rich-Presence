@@ -1,0 +1,1 @@
+Additional same-map contrast for the mode hunt (2026-11-30): Gas Station/Assault (Jesse) reads `+0xF230` = 2 / `+0xF238` = 1, while Gas Station/Capture (Ellie) reads 4 / 2. Same map, different modes, but earlier Assault dumps read 1/1, 3/2 and 2/3, so the offsets are still rejected as mode slots. No active-mode slot; mode remains omitted.
