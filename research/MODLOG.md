@@ -585,3 +585,32 @@ strings in `.rdata` around file offset `0x2b24208`-`0x2b247b8` with
 - ACTIVE MODE remains unresolved too. Run capture is complete; next step is
   issue #4 profile/spec with confirmed fields only and explicit omissions,
   unless the user wants another run to hunt mode/boss.
+
+## 2026-11-30 — new run, Hardware Store Assault (Ellie)
+
+Fresh game process (PID 9020). Elevated worker was restarted; the worker now
+catches `SystemExit` at startup (`except BaseException`) so it survives being
+started before the game is running. Cue `worker_alive_check` -> `OK region=0`
+confirmed cue processing with the new process.
+
+- `cue hardware_store_assault_live mode=region -> OK region=0`
+  (`region_hardware_store_assault_live.txt`, 13:48:58).
+- `cue hardware_store_assault_score mode=region -> OK region=0`
+  (`region_hardware_store_assault_score.txt`, 13:52:33).
+- User ground truth: **Hardware Store / Assault**, encounter finished with
+  total score 400, multiplier 1.80x, encounter total 720, rank **A**.
+- **MAP SLOT CONFIRMED (7th map):** `+0x00B238` =
+  `C3AC1A5D82CFFD39`, labelled `EXE:hardware`, at both live and score states.
+  This is the Hardware Store large-image selector (`nr-hardware-store`).
+- Operator `+0x40` = `C7B0F9AD15CF8832` (`ellie`); hub `+0x58` =
+  `8B579F47592E5421` (`t2r-theater-hub`) in both dumps.
+- Progress at live state: `+0x19C8` high = 4, `+0x19D8` low = 14,
+  `+0x1978` = 0. At score state: high = 5, low = 15, `+0x1978` = 1.
+- **SCORE ARRAY EXTENDED:** `+0x6ED8` (index 6, stride `0x40`) holds
+  `0x43C80000` (400.0) / `0x44340000` (720.0), matching user ground truth.
+  Confirmed seven states now: 426/1065, 311/528, 368/607, 427/640, 454/681,
+  506/1012, 400/720.
+- `+0x1540` = `5C7AF24EDCDBEAC9` (live) and `B88EEA7C14A54041` (score):
+  changes within the same encounter/mode, so it remains rejected as mode.
+- No live mode slot found yet from this pair alone; Assault sample added to
+  the mode hunt. Do not treat Hardware Store as a boss map.

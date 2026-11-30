@@ -27,6 +27,7 @@ Related: #2, #3, #4, #5, #6, #39 (phase tracking), and individual No Return issu
 | Streets | `29EF30DB2D305A17` | user ground truth | `nr-streets` | TODO | Hash not decoded from strings |
 | Shipping Yard | `3DEE6CB26FC774FF` | user ground truth | `nr-shipping-yard` | TODO | Hash not decoded from strings |
 | Theater / infected-theater | `728547A3A517790D` | `infected-theater` | `nr-boss-theater` (TBD) | TODO | Boss map; user reported Stalker, identity unresolved |
+| Hardware Store | `C3AC1A5D82CFFD39` | `hardware` (`EXE:hardware`) | `nr-hardware-store` | TODO | Confirmed 2026-11-30 at encounter start + score screen |
 
 **Rule:** every new map encounter must record: map name, hash, dump label, decoded string (or "undecoded"), and planned large-image key.
 
@@ -37,7 +38,7 @@ Related: #2, #3, #4, #5, #6, #39 (phase tracking), and individual No Return issu
 | Forest | Encounter area | `nr-forest` | TODO | TODO | TODO | Fallback `tlou2` |
 | Gas Station | Encounter area | `nr-gas-station` | TODO | TODO | TODO | Fallback `tlou2` |
 | Gondola Station | Encounter area | `nr-gondola-station` | TODO | TODO | TODO | Fallback `tlou2` |
-| Hardware Store | Encounter area | `nr-hardware-store` | TODO | TODO | TODO | Fallback `tlou2` |
+| Hardware Store | Encounter area | `nr-hardware-store` | `C3AC1A5D82CFFD39` | TODO | TODO | Hash confirmed 2026-11-30 (Assault, Ellie); large image key planned |
 | Hospital | Encounter area | `nr-hospital` | partial | TODO | TODO | Map hash `B54C5D3E3853F133` = `hospital` (user ground truth + variant decode) |
 | Houses | Encounter area | `nr-houses` | TODO | TODO | TODO | Fallback `tlou2` |
 | Jackson | Encounter area | `nr-jackson` | partial | TODO | TODO | Map hash `EBF58F494A7501A6` = `jackson` (decoded) |

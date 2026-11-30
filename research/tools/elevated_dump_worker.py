@@ -91,7 +91,7 @@ def main():
     try:
         pid, count, readable = mem_check()
         log("mem_check pid=%d regions=%d readable=%s" % (pid, count, readable))
-    except Exception as exc:
+    except BaseException as exc:
         log("mem_check FAILED %s: %s" % (type(exc).__name__, exc))
     while True:
         stop = os.path.join(CUES, "stop.cue")
