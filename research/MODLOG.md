@@ -717,3 +717,19 @@ matter for the final status and the live-score index is not resolved anyway.
   **MIXED-STATE scan** and must not be used as evidence for a mode slot.
 - Holdout is now captured once (Ellie/State Street); more Holdout samples are
   still needed for cross-map validation.
+
+## 2026-11-30 — new run after crash: Dina identified
+
+- Game relaunched (PID 19256); both dump workers still alive.
+- `cue new_run_identify mode=region -> OK region=0`
+  (`region_new_run_identify.txt`, 14:27:45).
+- `+0x00B238` = 0 -> planning board / no active map.
+- `+0x58` = `8B579F47592E5421` (`t2r-theater-hub`, Ellie-aligned hub).
+- **OPERATOR CONFIRMED:** `+0x40` = `57E7AD8E62D36813`. `decode_new_operator.py`
+  found an exact FNV1a match: `dina-player` -> **Dina**. This is a new operator
+  hash, distinct from Ellie `C7B0F9AD15CF8832` and Abby `550CDEBFE56C8265`.
+- Dump also contains Ellie/Jesse skin hashes at history slots (`+0x1D8`,
+  `+0x748`, etc.); those are not the active operator. Only `+0x40` is active.
+- This confirms the skin-name-prefix rule can identify additional operators:
+  `dina-player` follows the `{character}-player` naming pattern, so no
+  hardcoded hash is needed for Dina in the profile.
