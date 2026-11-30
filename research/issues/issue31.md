@@ -27,6 +27,7 @@ Related: #2, #3, #4, #5, #6, #39 (phase tracking), and individual No Return issu
 | Streets | `29EF30DB2D305A17` | user ground truth (2026-11-29) | `nr-streets` | TODO | Hash not decoded from strings. Relation to State Street below is unclear — keep both until disambiguated. |
 | Gas Station | `C1B4574FE7B02E1B` | user ground truth | `nr-gas-station` | TODO | Confirmed 2026-11-30, Capture, Ellie |
 | State Street | `362FD33B64553DB0` | user ground truth | `nr-state-street` | TODO | Confirmed 2026-11-30, Holdout, Ellie |
+| Supermarket | `AC6AD481438C9064` | user ground truth | `nr-supermarket` | TODO | Confirmed 2026-11-30, Hunted, Dina |
 | Shipping Yard | `3DEE6CB26FC774FF` | user ground truth | `nr-shipping-yard` | TODO | Hash not decoded from strings |
 | Theater / infected-theater | `728547A3A517790D` | `infected-theater` | `nr-boss-theater` (TBD) | TODO | Boss map; user reported Stalker, identity unresolved |
 | Hardware Store | `C3AC1A5D82CFFD39` | `hardware` (`EXE:hardware`) | `nr-hardware-store` | TODO | Confirmed 2026-11-30 at encounter start + score screen |
@@ -57,7 +58,7 @@ Related: #2, #3, #4, #5, #6, #39 (phase tracking), and individual No Return issu
 | Shipping Yard | Encounter area | `nr-shipping-yard` | partial | TODO | TODO | Map hash `3DEE6CB26FC774FF` = Shipping yard (user ground truth, hash undecoded from strings) |
 | State Street | Encounter area | `nr-state-street` | TODO | TODO | TODO | Fallback `tlou2` |
 | Subway Station | Encounter area | `nr-subway-station` | TODO | TODO | TODO | Fallback `tlou2` |
-| Supermarket | Encounter area | `nr-supermarket` | TODO | TODO | TODO | Fallback `tlou2` |
+| Supermarket | Encounter area | `nr-supermarket` | `AC6AD481438C9064` | TODO | TODO | Hash confirmed 2026-11-30 (Hunted, Dina); large image key planned |
 | Streets | Encounter area | `nr-streets` | partial | TODO | TODO | Map hash `29EF30DB2D305A17` = Streets (2026-11-29 user ground truth); a separate `State Street` hash `362FD33B64553DB0` was captured 2026-11-30 — do not merge until disambiguated |
 | State Street | Encounter area | `nr-state-street` | `362FD33B64553DB0` | TODO | TODO | Hash confirmed 2026-11-30 (Holdout, Ellie) |
 | TV Station | Encounter area | `nr-tv-station` | TODO | TODO | TODO | Fallback `tlou2` |

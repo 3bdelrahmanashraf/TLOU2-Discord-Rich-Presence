@@ -733,3 +733,20 @@ matter for the final status and the live-score index is not resolved anyway.
 - This confirms the skin-name-prefix rule can identify additional operators:
   `dina-player` follows the `{character}-player` naming pattern, so no
   hardcoded hash is needed for Dina in the profile.
+
+## 2026-11-30 — Supermarket / Hunted (Dina, new run)
+
+- `cue supermarket_hunted_live mode=region -> OK region=0`
+  (`region_supermarket_hunted_live.txt`, 14:39:20).
+- User ground truth: **Supermarket / Hunted**, Dina.
+- **MAP SLOT CONFIRMED (10th map):** `+0x00B238` =
+  `AC6AD481438C9064`. No exact FNV1a match in `akane_strings.txt`, so the
+  name comes from user ground truth. Large-image key `nr-supermarket`,
+  Discord asset TODO.
+- `+0x40` = `57E7AD8E62D36813` (`dina-player`); `+0x58` =
+  `8B579F47592E5421` (t2r-theater-hub) — Dina's first encounter in this run.
+- Progress: `+0x19C8` high = 4, `+0x19D8` low = 14, `+0x1978` = 0.
+- `+0x1540` = `6B33EA01C71AEF1F` — same as the planning-board dump in this
+  run, so still rolling/persistent history, not an active-mode slot.
+- Hunted sample added on a second operator (Dina); still no validated mode
+  slot. Cross-mode/cross-map work continues.
