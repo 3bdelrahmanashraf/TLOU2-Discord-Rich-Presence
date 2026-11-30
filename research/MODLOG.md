@@ -985,3 +985,29 @@ matter for the final status and the live-score index is not resolved anyway.
   `tlou2_scan.json` and this comment snapshot in `research/`. No detection
   decision changed; next captures still prioritize TV Station as active
   `+0xB238`, the four missing boss hashes, and same-map mode contrasts.
+
+## 2026-11-30 - Logging Camp / Capture / Jesse
+
+- User ground truth: **Logging Camp, Capture**, playing Jesse (inferred from
+  the confirmed `+0x40` hash, not separately reported).
+- `cue logging_camp_capture_jesse_live mode=region -> OK region=0`
+  (`region_logging_camp_capture_jesse_live.txt`, 17:36:51).
+- **MAP RE-CONFIRMED:** `+0xB238` = `ECC71E9F8DA61CF0`, labelled
+  `logging-camp`. This is now confirmed on a second mode and operator (earlier
+  logging-camp dumps were Hunted with Abby).
+- **OPERATOR RE-CONFIRMED:** `+0x40` = `40374FCFF5721B81` = FNV1a
+  (`jesse-player`). Hub `+0x58` = `8B579F47592E5421` (`t2r-theater-hub`).
+- Map-ID array (meaning still unknown, not play history): `+0x528` gas station,
+  `+0x628` tv-station, `+0x728` resort, `+0x828` `E4673501293E5E42`,
+  `+0x928` `6BFE0CA1E6B8F545`, `+0xA28` `9F3CF99CC8DE6390` (the last three
+  remain undecoded; an FNV1a search over game strings found no source),
+  `+0xB28` supermarket. Only `+0xB238` identifies the active map.
+- Progress raw values: `+0x1978` = `0000000000000002`, `+0x19C8` =
+  `0000000000000003`, `+0x19D8` = `0000000E00000002`, `+0x1540` =
+  `08105494073DDB5E` (rolling history).
+- Mode cross-check: `+0xF230` = `0000000300000003` and `+0xF238` =
+  `0000000300000004`. Hardware Store/Assault (Ellie) had the **same** raw pair,
+  while other Capture samples read `0000000400000004`/`0000000400000002`
+  (Gas Station/Ellie) and `0000000200000002`/`0000000200000001`
+  (Streets/Abby). Identical pairs across different modes confirm these offsets
+  remain rejected as active-mode slots (#39). Mode stays omitted from display.
