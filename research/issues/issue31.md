@@ -50,8 +50,8 @@ active map. Only `+0xB238` selects the large image.
 | Hardware Store | Encounter area | `nr-hardware-store` | `C3AC1A5D82CFFD39` | TODO | TODO | Hash confirmed 2026-11-30 (Assault, Ellie); large image key planned |
 | Hospital | Encounter area | `nr-hospital` | `B54C5D3E3853F133` | TODO | TODO | `hospital` (variant decode); re-confirmed 2026-11-30 (Assault, Dina) |
 | Houses | Encounter area | `nr-houses` | TODO | TODO | TODO | Fallback `tlou2` |
-| Jackson | Encounter area | `nr-jackson` | partial | TODO | TODO | Map hash `EBF58F494A7501A6` = `jackson` (decoded) |
-| Logging Camp | Encounter area | `nr-logging-camp` | partial | TODO | TODO | Map hash `ECC71E9F8DA61CF0` = `logging-camp` (decoded) |
+| Jackson | Encounter area | `nr-jackson` | `EBF58F494A7501A6` | TODO | TODO | `jackson` (decoded) |
+| Logging Camp | Encounter area | `nr-logging-camp` | `ECC71E9F8DA61CF0` | TODO | TODO | `logging-camp` (decoded) |
 | Motel Lobby | Encounter area | `nr-motel-lobby` | TODO | TODO | TODO | Fallback `tlou2` |
 | Nest | Encounter area | `nr-nest` | TODO | TODO | TODO | Fallback `tlou2` |
 | Office 1F | Encounter area | `nr-office-1f` | TODO | TODO | TODO | Fallback `tlou2` |
@@ -61,16 +61,16 @@ active map. Only `+0xB238` selects the large image.
 | Resort | Encounter area | `nr-resort` | `F212577D0893DE4C` | TODO | TODO | Hash confirmed 2026-11-30 (Assault, Dina); distinct from Resort Farm boss map |
 | Restaurant | Encounter area | `nr-restaurant` | TODO | TODO | TODO | Fallback `tlou2` |
 | School | Encounter area | `nr-school` | TODO | TODO | TODO | Fallback `tlou2` |
-| Shipping Yard | Encounter area | `nr-shipping-yard` | partial | TODO | TODO | Map hash `3DEE6CB26FC774FF` = Shipping yard (user ground truth, hash undecoded from strings) |
+| Shipping Yard | Encounter area | `nr-shipping-yard` | `3DEE6CB26FC774FF` | TODO | TODO | Name from user ground truth, hash undecoded from strings |
 | Subway Station | Encounter area | `nr-subway-station` | TODO | TODO | TODO | Fallback `tlou2` |
 | Supermarket | Encounter area | `nr-supermarket` | `AC6AD481438C9064` | TODO | TODO | Hash confirmed 2026-11-30 (Hunted, Dina); large image key planned |
 | Streets | Encounter area | `nr-streets` | `29EF30DB2D305A17` | TODO | TODO | Re-confirmed 2026-11-30 (Assault, Dina); distinct from State Street `362FD33B64553DB0` |
 | State Street | Encounter area | `nr-state-street` | `362FD33B64553DB0` | TODO | TODO | Hash confirmed 2026-11-30 (Holdout, Ellie); re-confirmed (Holdout, Dina) |
 | TV Station | Encounter area | `nr-tv-station` | TODO | TODO | TODO | Fallback `tlou2` |
-| Ellie Hideout (Movie Theater maintenance room) | Hideout | `hideout-ellie` | partial | TODO | TODO | Hub `+0x58` = `8B579F47592E5421` `t2r-theater-hub` (Ellie-aligned) |
-| Abby Hideout (Abandoned Aquarium 2nd floor) | Hideout | `hideout-abby` | partial | TODO | TODO | Hub `+0x58` = `453772ACDC7E118F` `t2r-aquarium-hub` (Abby-aligned) |
+| Ellie Hideout (Movie Theater maintenance room) | Hideout | `hideout-ellie` | `8B579F47592E5421` | TODO | TODO | Hub `+0x58` = `t2r-theater-hub` (Ellie-aligned) |
+| Abby Hideout (Abandoned Aquarium 2nd floor) | Hideout | `hideout-abby` | `453772ACDC7E118F` | TODO | TODO | Hub `+0x58` = `t2r-aquarium-hub` (Abby-aligned) |
 | Arcade (Bloater) | Boss | `nr-boss-arcade` | TODO | TODO | TODO | Boss name confirmed by user; map hash TBD; see #25 #40 |
-| Theater (Stalker) | Boss | `nr-boss-theater` | partial | TODO | TODO | Map hash `728547A3A517790D` = `infected-theater`; boss name confirmed by user; see #26 #40 |
+| Theater (Stalker) | Boss | `nr-boss-theater` | `728547A3A517790D` | TODO | TODO | `infected-theater`; boss name confirmed by user; see #26 #40 |
 | Resort Farm (Rattler Captain) | Boss | `nr-boss-resort-farm` | `1A899F927CA630C0` (`super-slaver`) | TODO | TODO | Boss map hash confirmed 2026-11-30 (`region_resort_farm_rattler_boss_live`); boss name confirmed by user; see #27 #40 |
 | Garage (Bloater) | Boss | `nr-boss-garage` | TODO | TODO | TODO | Boss name confirmed by user; map hash TBD; see #28 #40 |
 | Stripmall (Seraphite Elite) | Boss | `nr-boss-stripmall` | TODO | TODO | TODO | Boss name confirmed by user; map hash TBD; see #29 #40 |
